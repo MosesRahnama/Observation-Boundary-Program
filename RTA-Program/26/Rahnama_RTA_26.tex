@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=26mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[final,expansion=false]{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A negative answer to RTA Problem 26},pdfauthor={Moses Rahnama}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parindent}{1.15em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\owner}{Moses Rahnama}
+\title{\vspace{-1.4em}A negative answer to RTA Problem 26\\[3pt]
+\large A cycle with decreasing redexes in first-order rewriting}
+\author{\owner\\[2pt]\normalsize Mina Analytics\\[-1pt]
+\small\href{mailto:moses@minaanalytics.com}{\texttt{moses@minaanalytics.com}}}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Problem~26 on the RTA list has a negative answer for first-order
+rewriting. The rules \(b\to a\) and \(F(a,b,x)\to F(x,x,x)\) admit a
+two-step cycle. A degree of one on \(b\) and zero on the other redexes
+satisfies both conditions of the problem. A second example is confluent
+and copies each variable at most twice. One degree alone forces
+termination in finite left-linear systems. A weighted count of redex
+positions gives a length bound attained at every nesting depth.
+Two further sufficient conditions concern nonduplication and creation
+above a contraction. Lean~4 checks the two-rule example in all contexts.
+\end{abstract}
+
+\section{Two rules}
+
+Klop's Problem~26 asks whether the condition on degrees below suffices
+for termination outside orthogonal rewriting~\cite{Klop26}. The comment by
+van Oostrom on the problem page reports a counterexample of
+Melli\`es for orthogonal combinatory reduction systems. The present
+answer uses finite first-order terms. The duplication rule comes from
+Toyama's example on modularity~\cite{Toyama}. The point here is the
+behavior of the individual redexes under copying.
+
+A redex is an occurrence of the left side of a rule after substitution.
+The occurrence records the rule and its position. A system is left-linear
+if each variable occurs at most once in each left side. In a step at position \(p\), a redex disjoint from \(p\) survives
+at the same address. A redex above \(p\) survives if the step takes
+place in a substituted variable of its left side. A redex inside an
+instance of a variable of the contracted rule has one residual at the
+corresponding position in each copy of that instance on the right.
+An erased instance leaves none. The contracted occurrence has no
+residual. Overlaps in fixed symbols destroy the conflicting match.
+
+A target redex is \emph{created} if it has no predecessor among the
+source redexes in this residual relation. The decreasing redexes
+property \(\mathrm{DR}\) asks for a degree map into a well-founded
+linear order satisfying
+\[
+ \begin{aligned}
+ d(r')&\le d(r) &&\text{for each residual \(r'\) of \(r\)},\\
+ d(r')&< d(r) &&\text{for each \(r'\) created by contraction of \(r\)}.
+ \end{aligned}
+\]
+A redex copied into three positions has three residuals. The first
+inequality applies to each of them.
+
+\begin{theorem}\label{thm:loop}
+A finite left-linear first-order system with one rule at each
+redex position can satisfy \(\mathrm{DR}\) and admit an infinite reduction.
+Two rules and two degrees suffice.
+\end{theorem}
+\begin{proof}
+Take distinct constants \(a,b\), a ternary symbol \(F\) and the rules
+\[
+ \begin{array}{lll}
+     b\to a                 &\qquad& d=1,\\
+     F(a,b,x)\to F(x,x,x)   && d=0 .
+ \end{array}
+\]
+The fixed second argument \(b\) of the second rule gives a proper
+overlap. The ground reduction
+\[
+ F(a,b,b)\longrightarrow F(b,b,b)\longrightarrow F(a,b,b)
+\]
+uses the root rule and then changes the first \(b\). Repetition gives
+an infinite reduction.
+
+For a step \(b\to a\), the new constant is normal. A redex created
+above it must have head \(F\), hence degree zero. All surviving
+redexes keep their head symbols and degrees.
+
+For a step \(F(a,b,u)\to F(u,u,u)\), the new root cannot be a redex.
+That would require \(u=a\) and \(u=b\). Every redex below the new
+root lies in a copy of \(u\) and has its old degree. The head at
+the contracted position is \(F\) on both sides. The replacement
+cannot supply a fixed argument \(a\) or \(b\) to an enclosing pattern.
+It creates no redex above it. This covers every position
+of every term, including terms with variables.
+\end{proof}
+
+In the first step of the cycle, the second argument of \(F(a,b,b)\)
+is part of the pattern. The third argument is the instance of \(x\).
+All three occurrences of \(b\) on the right descend from the third
+argument. Counting equal symbols alone would miss this distinction.
+
+Toyama used the rule \(F(0,1,x)\to F(x,x,x)\) with the projections
+\(G(x,y)\to x\) and \(G(x,y)\to y\)~\cite{Toyama}.
+That system also admits degrees one on the projections and zero on
+the copying rule. Each projection retains one argument and may expose
+an \(F\)-redex above it. A \(G\)-redex in the retained argument is
+a residual even if it moves to the root. The same grading applies to
+the variant of Schmidt-Schau\ss, Marchiori and Panitz~\cite{SMP}
+with a constant that reduces to either of two distinct constants.
+Theorem~\ref{thm:loop} needs just one direction \(b\to a\).
+
+\section{Confluence does not suffice}
+
+\begin{theorem}\label{thm:confluent}
+A confluent left-linear first-order system can satisfy \(\mathrm{DR}\)
+and contain a cycle even if every term has a normal form, each redex
+position admits just one rule and each variable occurs at most twice
+on the right.
+\end{theorem}
+\begin{proof}
+Use five distinct constants \(a,b,s,t,e\), a four-place \(F\) and a
+binary \(G\). The degrees appear on the right.
+\[
+\begin{array}{rcl@{\qquad}c}
+ b&\to&a&4\\
+ F(a,b,x,s)&\to&G(x,x)&3\\
+ G(x,y)&\to&F(x,x,y,s)&2\\
+ s&\to&t&1\\
+ F(u,v,w,t)&\to&e&0
+\end{array}
+\]
+The fourth argument distinguishes the two \(F\)-patterns. The cycle is
+\[
+ F(a,b,b,s)\to G(b,b)\to F(b,b,b,s)\to F(a,b,b,s).
+\]
+Every residual keeps the rule and the degree. A \(b\)-step can create
+an enclosing redex of degree three. A step of degree three creates the
+root \(G\)-redex of degree two. A \(G\)-step creates the displayed
+\(s\) of degree one. Its result cannot match either \(F\)-pattern
+because the first two arguments agree and the last is \(s\).
+An \(s\)-step can create a redex of degree zero. A step of degree zero
+creates none. This list is exhaustive because the only fixed arguments
+in the left sides are constants, and the heads \(G,F,e\) introduced
+by the other steps are distinct from them.
+
+For confluence, define \(N\) by recursion on terms. It fixes variables,
+maps \(b\) to \(a\) and \(s\) to \(t\), and fixes the other constants.
+It sends every \(G\)-term to \(e\). To evaluate an \(F\)-term, apply
+\(N\) to all four arguments, then return \(e\) if the fourth result
+is \(t\). Otherwise return the \(F\)-term on those four results.
+Only \(s,t\) have value \(t\). Each rule preserves \(N\) at the
+root, and the recursive definition extends this equality to contexts.
+
+Every term reduces to its value. For an \(F\)-term, induction reduces
+the arguments and the last rule applies if needed. For a \(G\)-term
+the third rule, a step on the new \(s\) and the last rule suffice.
+The values are normal, since no value contains \(b\) or \(s\), a
+\(G\)-term or an \(F\)-term with fourth argument \(t\). Any two
+reducts of a term therefore reduce to its common value.
+\end{proof}
+
+\section{Termination criteria}
+
+This section concerns finite left-linear first-order systems. Each
+left side has a function symbol at the root. Every variable on the
+right also occurs on the left.
+
+\begin{theorem}\label{thm:one}
+Suppose no step creates a redex. Let \(B\geq1\) bound the number
+of occurrences of each variable in any right side. For a redex
+position \(p\) of \(u\), let \(h_u(p)\) count its proper ancestors
+that are redex positions. Every reduction from \(u\) has length at most
+\[
+                 W(u)=\sum_{p\text{ a redex position of }u}
+                             B^{h_u(p)} .
+\]
+The estimate is attained at every nesting depth. In particular, one
+degree in \(\mathrm{DR}\) implies termination.
+\end{theorem}
+\begin{proof}
+Count each position once, even if different rules match there.
+Fix a step at \(p\). By hypothesis each redex position in the result
+comes from a redex position in the source. Disjoint positions and
+surviving ancestors contribute at most once and gain no redex ancestor.
+Consider a redex inside a substituted variable. Its copies have lost
+\(p\) as a redex ancestor. Every redex ancestor of such a copy either
+lies above the contraction or comes from the same variable instance,
+since no redex is created in the new pattern. Its ancestors thus come
+from distinct old ancestors other than \(p\). A position of old depth
+\(h\) in this count contributes at most \(B\) copies of weight at most
+\(B^{h-1}\) each. The contracted position contributes nothing through
+its old root. This remains true for a collapsing step, since the
+new root in that case comes from the retained argument. The weight therefore drops by at least \(B^{h_u(p)}\geq1\).
+
+For equality take \(H(x)\to J(x,\ldots,x)\) with \(B\) copies,
+a \(B\)-ary constructor \(J\) and a constant \(a\). From \(H^m(a)\),
+contraction from the outside in takes \(1+B+\cdots+B^{m-1}\) steps,
+the initial weight. With \(m=0\) both numbers are zero.
+A single degree forbids creation, since a created redex would need
+a smaller degree.
+\end{proof}
+
+\begin{proposition}\label{prop:nodup}
+Every left-linear nonduplicating system satisfying \(\mathrm{DR}\)
+terminates.
+\end{proposition}
+\begin{proof}
+Nonduplication means that no variable occurs more often in a right side
+than in its left side. Count redexes by position and matching rule.
+Each old redex has at most one residual. Each residual has degree at
+most its old degree. The contracted redex disappears, and each created
+redex has degree below it. Identify
+the degree order with an ordinal. Form the sum of \(\omega^{d(r)}\)
+over all redexes \(r\), in nonincreasing degree order. This ordinal decreases at each step.
+If a count above the contracted degree changes, consider the greatest
+such degree. The counts above it agree. Since no new redex has that
+degree or a higher one, its count must drop. If all counts above the
+contracted degree agree, the loss of the contracted redex forces a
+drop at its own degree. Ordinals admit no infinite
+descent.
+\end{proof}
+
+\begin{proposition}\label{prop:above}
+Suppose no step creates a redex at a proper ancestor of its position.
+Then \(\mathrm{DR}\) implies termination, even with duplication.
+For left-linear rules a sufficient test is that no right side
+unifies, after renaming variables apart, with any proper nonvariable
+subterm of a left side.
+\end{proposition}
+\begin{proof}
+Call a term divergent if it admits an infinite reduction. In a divergent
+term choose a divergent subterm all of whose proper subterms terminate.
+Any infinite reduction of this subterm must contract its root after
+a finite number of inner steps. Otherwise one of the arguments would have an infinite reduction,
+since the root has finite arity. The proper subterms still
+terminate just before that root step.
+
+Contract the root along the chosen reduction. Its result is divergent.
+Within the result choose another divergent subterm minimal in the
+same sense. Its root must in turn be contracted after a finite number
+of inner steps along an infinite reduction of this subterm. Work inside
+the enclosing term throughout. Along the inner steps the root redex
+about to be contracted traces back to a redex at that same position,
+since no proper ancestor redex is created. Its degree cannot increase
+along these steps. This redex could not have been a residual of the preceding contraction. A residual at or below the contracted
+position would lie in a substituted argument of the preceding rule,
+hence in a terminating term. The selected subterm is divergent.
+The redex was therefore created by the preceding contraction and has
+lower degree. Repeating this choice gives an infinite descent.
+
+For the test, an enclosing match after a step either contains that step
+inside a variable instance or has a nonvariable pattern at the step
+position. In the first case left-linearity gives the same match before
+the step with the old variable instance. In the second case the
+contractum is a common instance of the right side and that proper
+subpattern. The test excludes this case.
+\end{proof}
+
+\section{Formalization}
+
+The file \path{DecreasingRedexes.lean} uses Lean~4 and its standard
+library. It formalizes Theorem~\ref{thm:loop}. The type \path{Term}
+includes variables. The definition \path{Step} closes the two rules
+under all one-hole contexts. The theorem \path{atPos_iff} relates
+the position test to the occurrence of a rule instance. The function
+\path{origin} traces each of the three children of a copied term to
+the third child of the source. Neither rule leaves a redex at the
+contracted root. The only fixed-symbol overlap below a root is at
+the fixed second argument \(b\) and destroys the upper match.
+Thus the origin test on redexes implements the stated residual
+convention for these rules.
+
+The theorem \path{transport} covers all contexts and target positions.
+The declarations \path{residual_grade} and \path{created_lt} prove
+the two degree clauses. The theorem \path{answer} combines them with
+the infinite run. Theorem~\ref{thm:confluent}, Theorem~\ref{thm:one}
+and Propositions~\ref{prop:nodup} and~\ref{prop:above} have written
+proofs above.
+
+\noindent\href{https://github.com/MosesRahnama/Observation-Boundary-Program/tree/main/RTA-Program/26}{Source, proof and reproduction instructions on GitHub.}
+
+\section*{Use of AI}
+
+Moses Rahnama directed the research and takes responsibility for the paper and the code. Generative AI assisted with parts of the proof development and writing. It also helped implement, stress test and correct the formal proofs in Lean 4, and helped edit the manuscript for wording and grammar.
+
+\begin{thebibliography}{9}
+\bibitem{Klop26}
+J.~W.~Klop. Problem~26, April 1991. In \emph{The RTA List of Open Problems}.
+The page includes the comment by V.~van Oostrom on the higher-order case.
+\url{https://www.cs.tau.ac.il/~nachum/rtaloop/problems/26.html}.
+
+\bibitem{Toyama}
+Y.~Toyama. Counterexamples to termination for the direct sum of term
+rewriting systems. \emph{Information Processing Letters} 25(3),
+141\textendash{}143, 1987. \href{https://doi.org/10.1016/0020-0190(87)90122-0}{doi:10.1016/0020-0190(87)90122-0}.
+
+\bibitem{SMP}
+M.~Schmidt-Schau\ss, M.~Marchiori and S.~E.~Panitz. Modular termination
+of r-consistent and left-linear term rewriting systems.
+\emph{Theoretical Computer Science} 149(2), 361\textendash{}374, 1995.
+\href{https://doi.org/10.1016/0304-3975(95)00080-G}{doi:10.1016/0304-3975(95)00080-G}.
+The example occurs on page~11 of the \href{https://www.w3.org/People/Massimo/papers/tcs95.pdf}{authors' manuscript}.
+\end{thebibliography}
+\end{document}
