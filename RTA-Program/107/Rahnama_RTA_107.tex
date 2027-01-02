@@ -1,0 +1,686 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=26mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[final,expansion=false]{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A characterization of polynomial derivational complexity},pdfauthor={Moses Rahnama}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parindent}{1.15em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\owner}{Moses Rahnama}
+\title{\vspace{-1.4em}A characterization of polynomial derivational complexity\\[3pt]
+\large An answer to RTA Problem 107}
+\author{\owner\\[2pt]\normalsize Mina Analytics\\[-1pt]
+\small\href{mailto:moses@minaanalytics.com}{\texttt{moses@minaanalytics.com}}}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+RTA Problem~107 asks for a characterization of polynomial derivational
+complexity with no direct reference to that complexity. For finite
+first-order systems, a finite list of formulas on labelled trees
+gives such a characterization. Each formula marks
+tuples of nodes. Every rule must admit, in every context and under
+every assignment, an injection from the marks on the right to those
+on the left that misses at least one mark. Existential second-order
+formulas suffice. The least possible maximum tuple arity is the least
+integer degree of a polynomial bound. At that arity the least list
+length gives the least integer coefficient valid at all positive sizes.
+For each \(\varepsilon>0\) some unary system has complexity
+\(O(n^{1+\varepsilon})\) yet admits no such list in monadic
+second-order logic, even with free set variables. A second characterization
+uses monotone algebras and injections of finite sets. Lean~4 checks the
+semantic characterization and the coefficient for each degree. The logical
+description and its lower bound have written proofs.
+\end{abstract}
+
+\section{A test on trees}
+
+Moser and Zankl~\cite{RTA} ask for a complete characterization of the
+rewrite systems with polynomial derivational complexity. They specify
+resource freeness as the absence of a direct reference to polynomial
+derivational complexity in the characterization. An order on an algebra
+can prove termination without counting steps. The difficulty is to
+place a restriction on the algebra that also captures the rate of growth.
+
+Hirokawa and Moser~\cite[Definition~3.3, Lemma~3.4 and the remark
+following it]{HM} use a decreasing natural number to bound the
+length of reductions. They observe that the maximum length itself
+serves this purpose under finite branching and termination.
+As they point out, this observation alone gives no independent estimate.
+The converse proof below uses the maximum length to construct a list,
+but a list offered for a given system need not compute that length.
+For example, the first test below uses only three node labels.
+Avanzini and Moser~\cite[Section~4]{AM13} use such maps in a framework
+for combining complexity bounds. Here the issue is the form of a
+description of the map. A finite list of formulas suffices. Its
+free variables determine the degree, and the restriction to monadic
+quantifiers loses completeness.
+
+Consider their example \(g(x,x)\to g(a,b)\), with distinct constants
+\(a,b\). Mark a \(g\)-node if the roots of its two children have the
+same label. Every instance of the left side has a mark at the root.
+The right side has none. The root label remains \(g\), so the change
+leaves all marks above the step intact. One test on single nodes
+suffices for this rule. For general systems the tests concern tuples
+of nodes, and they may inspect the whole tree.
+
+Fix a finite first-order term rewriting system \(R\) over a finite
+ranked signature. Left sides are nonvariable and all variables of a
+right side occur on the left. Terms are finite and may contain variables.
+A step replaces one occurrence of a substituted left side by the
+corresponding right side. All positions are available. The size
+\(|t|\) counts all occurrences, including variables. The derivational
+complexity \(\mathrm{dc}_R(n)\) is the supremum of the lengths of
+finite reductions starting at terms of size at most \(n\). An unbounded
+set of lengths has supremum \(+\infty\).
+
+Use trees over the signature with one extra leaf label \(\ast\).
+It represents one fixed variable. A tree is a finite structure on its
+node occurrences, with a predicate for each label, the ordered child
+relations, and the preorder of the nodes in a traversal from the root,
+visiting children from left to right. The traversal order is fixed by the tree. An \emph{existential second-order} formula first guesses
+a finite list of relations of fixed arities on this domain and then tests
+a first-order condition. Its free variables name nodes. The only
+input is the labelled ordered tree and the specified tuple.
+
+Write \(\operatorname{Pos}(t)\) for the set of nodes of \(t\).
+A finite list \(\Phi=(\varphi_i)_{i\in I}\) of these formulas defines
+\[
+ M_\Phi(t)=\{(i,\bar p)\mid \bar p\in\operatorname{Pos}(t)^{d_i},
+                       \ t\models\varphi_i(\bar p)\},
+\]
+with \(d_i\) the number of free node variables of \(\varphi_i\).
+The list may be empty. Repeated positions are permitted and there is
+one empty tuple. If several choices of the guessed relations satisfy
+the formula for the same tuple, the tuple still counts only once.
+
+\paragraph{Criterion.}
+There is a finite list \(\Phi\) such that for each rule
+\(\ell\to r\), each assignment \(\sigma\) of its variables to trees
+over the signature with \(\ast\), and every one-hole context \(C\)
+over this same alphabet, including the empty context, there is an
+injection
+\begin{equation}\label{eq:test}
+   \{\bullet\}\sqcup M_\Phi(C[r\sigma])
+              \ \lhook\joinrel\longrightarrow\ M_\Phi(C[\ell\sigma]).
+\end{equation}
+Here \(\bullet\) denotes one extra element. The list is the same for
+all these comparisons. The injection may depend on the comparison.
+
+For example, take the unary rule \(a(b(x))\to b(a(x))\). One formula
+marks each pair consisting of an \(a\) before a \(b\) in the traversal.
+An adjacent exchange removes one such pair. Every other pair survives
+under the bijection that follows the two exchanged letters.
+The word \(a^m b^m\) above a variable takes \(m^2\) steps to reach
+\(b^m a^m\). Thus pairs are necessary here, since a finite list of
+tests on single nodes can mark at most a constant times the word length.
+
+\begin{theorem}\label{thm:answer}
+The criterion holds if and only if \(R\) has polynomial derivational
+complexity. For integers \(c,d\geq0\), fix the format of a list to
+be \(c\) formulas of arity \(d\). Then
+\[
+ \exists\,\Phi\text{ of this format satisfying the criterion}
+ \quad\Longleftrightarrow\quad
+ \forall n\geq1,\qquad \mathrm{dc}_R(n)\leq c n^d.
+\]
+\end{theorem}
+
+The criterion compares the marks on two trees. It contains no
+reduction length. The proof of
+completeness uses the maximum reduction length. Its main
+point is that finite formulas on the \emph{initial} tree suffice even
+if the intermediate trees are much larger.
+
+The description is finite. The existence of a suitable list is undecidable. For fixed
+formulas an individual comparison is decidable by exhaustive search
+on the two finite structures. The universal condition on assignments
+and contexts is a different matter. Schnabl and Simonsen
+\cite[Theorem~19]{SS} prove \(\Sigma^0_2\)-completeness of the
+polynomial bound problem. In particular, no algorithm can enumerate
+all and only the systems that pass the criterion. The quantifiers here
+give the same upper bound in the arithmetical hierarchy. A finite
+formula list is chosen first, then every finite instance is tested.
+
+\section{One observation of the variables}\label{sec:observe}
+
+For a term \(t\) write \(q(t)\) for the tree in which every variable
+occurrence has label \(\ast\). Two equal subtrees become two equal
+subtrees after this operation. The converse can fail. For example,
+\(g(x,y)\) with distinct variables acquires a match for \(g(z,z)\).
+
+\begin{lemma}\label{lem:obs}
+The relation on observations
+\[
+       \{(q(s),q(t))\mid s\to_R t\}
+\]
+is the ordinary rewrite relation restricted to the trees with the one
+variable \(\ast\). The supremum of lengths from trees of each given
+size is unchanged.
+\end{lemma}
+\begin{proof}
+Identifying variables is a substitution. It maps each step to a step
+at the same position, even if the two resulting trees happen to agree.
+Every tree with the marker is itself a term, on reading the marker as
+one fixed variable. Each step between such terms is its own image.
+Thus a sequence on observations consists of actual steps on those
+terms. In the other direction, applying \(q\) at each step preserves the length
+of any sequence and the size of the initial term.
+\end{proof}
+
+For the forward bound in Theorem~\ref{thm:answer}, apply~\eqref{eq:test}
+at every step after this substitution. Along a reduction of length
+\(m\) from \(s\) to \(t\) one obtains
+\[
+       m+|M_\Phi(q(t))|\leq |M_\Phi(q(s))|
+                               \leq c\,|s|^d .
+\]
+The first inequality counts the extra element at each step. The second
+counts the available tagged tuples. If the arities differ, take their
+maximum, or zero for the empty list. One can also pad each
+shorter tuple with copies of the root, requiring those entries to equal
+the root. This preserves the number of marks.
+
+\section{A finite description of the marks}\label{sec:finite}
+
+The following lemma records the computational point in the proof.
+It uses the distinction between a node in a shared representation
+and an occurrence in the term. Avanzini and Moser give an implementation
+by folding and unfolding in term graphs~\cite[Theorem~4.15 and
+Lemma~5.4]{AM}. Here an immutable graph suffices.
+
+\begin{lemma}\label{lem:pathcopy}
+For a fixed finite \(R\), existence of a reduction of length \(m\)
+from a given tree \(t\), with \(m\) in unary, belongs to \(\mathrm{NP}\).
+The same holds with the endpoint prescribed.
+\end{lemma}
+\begin{proof}
+The certificate specifies a rule and a path from the root for each
+step. Store \(t\) as an acyclic graph of labelled nodes with ordered
+child pointers. The term represented by a node is its unfolding.
+If \(H\) bounds the heights of the right sides, one step increases
+the height by at most \(H\). Indeed, a path in the replacement first
+follows the right side and can then enter only a substitution term
+already present below the old redex. After \(j\) steps every path
+has length at most \(|t|+jH\).
+
+Follow the chosen path. Inspect the fixed left pattern and bind each
+pattern variable to a pointer at its first occurrence. Repeated
+occurrences require equality of the unfolded subtrees. Compute this by
+assigning the same integer to two nodes if and only if their labels
+and their ordered lists of child integers agree, processing children
+before parents. Induction on height proves the equality test. Comparing
+pointers alone would reject equal trees stored at different nodes.
+
+Build the right side from fresh symbol nodes and the pointers for
+its variables. A variable right side uses the pointer alone. Copy
+the ancestors along the chosen path up to the root, changing only
+the child pointer on that path. No old node changes. For example,
+if \(f(u,u)\) stores two pointers to one node for \(u\), a step in
+the first occurrence leaves the second occurrence intact. Induction
+up the path proves that the new root represents the result of one
+tree step. Each choice in a tree reduction is available by the
+corresponding path in the graph.
+
+If \(B\) bounds right-side sizes, the total number of nodes ever
+allocated is at most
+\[
+              |t|+m(B+|t|)+H\,m(m-1)/2 .
+\]
+Thus all pointers, all paths and the repeated equality tests fit a
+polynomial time check. If an endpoint is specified, the same equality
+test compares it with the last root.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:answer}]
+Assume the stated bound with \(c,d\) fixed. On a tree \(t\) of size
+\(n\) order all \(c\) copies of the \(d\)-tuples in lexicographic
+order, first by list index and then by node preorder. Number them
+from \(1\) to \(c n^d\). For index \(i\), select a tuple if a
+reduction from \(t\) has length equal to its number \(j\).
+The predicate for each fixed \(i\) is in \(\mathrm{NP}\). From the
+distinguished nodes one can compute \(j\) and write it in unary in
+polynomial time. Lemma~\ref{lem:pathcopy} supplies the test. This
+also works for \(d=0\), with one tuple per index.
+
+By Fagin's theorem~\cite[Theorem~6]{Fagin} each of these predicates
+has an existential second-order definition. To apply the theorem
+to a sentence, mark each distinguished node by a fresh singleton
+predicate. The resulting language is invariant under isomorphism of
+the ordered structures. Malformed inputs can be rejected in polynomial
+time. Replace each singleton test in the sentence by equality to the
+corresponding free variable. This permits equal entries in a tuple.
+One-node trees can also be handled by a finite disjunction on their
+root labels.
+
+Write \(D(t)\) for the greatest length of a reduction from \(t\).
+The bound and the empty reduction give existence. Taking prefixes
+shows that the selected tuples form the initial segment of length
+\(D(t)\). For a step \(s\to_R t\), prepending that step gives
+\(D(s)\geq D(t)+1\). The two finite sets therefore admit the injection
+in~\eqref{eq:test}. For \(c=0\) the bound excludes every step and
+the empty list works.
+
+A polynomial bound gives a bound \(c n^d\) for \(n\geq1\) by increasing
+the integer coefficient if necessary. Under an asymptotic bound,
+monotonicity of \(\mathrm{dc}_R\) supplies finite bounds also at the
+smaller input sizes. The preceding construction then supplies
+the list.
+\end{proof}
+
+\begin{corollary}\label{cor:least}
+Suppose the complexity is polynomial. The least possible maximum arity of a list is the least nonnegative
+integer degree of a polynomial bound. At fixed arity \(d\) the
+least list length is the least integer \(c\) valid for all \(n\geq1\),
+provided a bound of that degree exists. The empty list has maximum
+arity zero by convention. One list minimizes the number of marks at
+every marker tree at once.
+\end{corollary}
+
+\begin{proof}
+Padding and Theorem~\ref{thm:answer} give the two minima. Every list
+has at least \(D(t)\) marks at \(t\), by applying the injection along
+a longest reduction. The list constructed above has \(D(t)\) marks
+at each \(t\).
+\end{proof}
+
+\paragraph{A list constructed before the bound is known.}
+There is no need to search for the formulas once \(R,c,d\) are fixed.
+The test in Lemma~\ref{lem:pathcopy} and the translation to formulas
+work for every \(R\), even if \(R\) has an infinite reduction.
+Write \(b(t)=c|t|^d\). The number of marks in this list is
+\[
+     m(t)=\max\{j\leq b(t)\mid
+         \text{there is a reduction of length }j\text{ from }t\}.
+\]
+For a step \(s\to_R t\), failure has the following test.
+\begin{equation}\label{eq:fail}
+ m(s)\leq m(t)
+ \quad\Longleftrightarrow\quad
+ b(s)\leq b(t)\ \text{and a reduction of length }b(s)
+                      \text{ starts at }t .
+\end{equation}
+Indeed, if \(m(t)<b(s)\), prepending the step to a reduction of
+length \(m(t)\) gives \(m(s)\geq m(t)+1\). Thus failure requires
+\(m(t)\geq b(s)\). Taking a prefix gives the two conditions on the right.
+Those conditions in turn give \(m(t)\geq b(s)\geq m(s)\).
+A failed comparison therefore supplies a reduction from its own source
+with one more step than the proposed bound. In the other direction, any reduction
+exceeding the proposed bound must have a failed comparison somewhere
+along it. This last statement follows by counting the decreases in
+\(m\) along the reduction.
+
+\paragraph{A definable order.}
+An equivalent form uses a strict transitive relation \(>\) defined
+by an existential second-order sentence on pairs of trees. Encode
+a pair by a disjoint union with two unary predicates for the components,
+retaining their labels, child relations and internal orders. The
+relation must be monotone in each argument of every operation and
+must orient \(\ell\sigma>r\sigma\) under every assignment. Require
+\[
+ s>t\quad\Longrightarrow\quad
+          \{\bullet\}\sqcup M_\Phi(t)\hookrightarrow M_\Phi(s).
+\]
+Monotonicity puts each rule instance in context, so these conditions
+give~\eqref{eq:test}. For the converse, take nonempty reachability
+under \(R\) on marker trees. This relation is transitive and monotone.
+Its membership test guesses a positive length up to the bound from
+the source, then uses Lemma~\ref{lem:pathcopy} with the prescribed
+target. Fagin's theorem gives a sentence. The extra point in the
+injection is available since the comparison includes at least one step.
+
+\section{Monotone algebras with finite sets}\label{sec:algebra}
+
+The formula criterion has a semantic counterpart. It uses an ordinary
+nonempty algebra with operations \(f_A\) and a transitive strict order
+\(>\) that is monotone in each argument. Every rule must have its left
+side greater than its right side under every valuation. One fixed
+valuation \(\eta\) is used for the leaf condition below.
+
+Associate to each element \(a\) a finite set \(P(a)\) of places and
+a finite set \(M(a)\) of marks. Choose a finite set \(K\) of colors
+and a finite set \(J\) of coordinates. Require the following injections,
+with one fresh point denoted by \(\bullet\).
+\[
+\begin{aligned}
+ P(\eta(x)) &\hookrightarrow \{\bullet\},\\
+ P(f_A(a_1,\ldots,a_m)) &\hookrightarrow
+       \{\bullet\}\sqcup\bigsqcup_{i=1}^m P(a_i),\\
+ M(a) &\hookrightarrow K\times P(a)^J,\\
+ \{\bullet\}\sqcup M(b) &\hookrightarrow M(a)
+       &&\text{if }a>b .
+\end{aligned}
+\]
+The disjoint union uses different copies even for equal arguments.
+Here \(P(a)^J\) denotes functions from \(J\) to \(P(a)\). The sets
+vary with the element. The algebra itself may be infinite.
+
+\begin{theorem}\label{thm:algebra}
+An algebra satisfying these conditions exists if and only if the
+system has polynomial derivational complexity. With \(|K|=c\) and
+\(|J|=d\) the condition is equivalent to the uniform bound \(c n^d\).
+\end{theorem}
+\begin{proof}
+Write \([t]\) for evaluation under \(\eta\). Induction on \(t\) gives
+\(|P([t])|\leq |t|\). Every rewrite decreases the interpreted term
+in the order, by rule orientation under all valuations and monotonicity.
+Thus it also decreases the number of marks. The initial number is at
+most \(c|t|^d\). This also proves well-foundedness of the order on
+the whole algebra, by the last injection.
+
+For necessity take the term algebra with the order of nonempty reduction
+and \(\eta(x)=x\). A uniform bound rules out cycles. The operations
+are monotone by context closure and every valuation is a substitution.
+Take the places of a term to be its positions. Give a term \(D(t)\)
+marks. The uniform bound and the strict decrease of \(D\) supply the
+last two injections. The first two follow from the decomposition of
+the tree at its root.
+\end{proof}
+
+The semantic statement needs no effectiveness hypothesis. In the
+proof of the converse only the existence of a maximum of a bounded
+nonempty set of natural numbers is used. Thus the algebraic equivalence
+for a uniform bound applies even to infinite sets of rules.
+The finite description by formulas in Section~\ref{sec:finite} uses
+finiteness of the system.
+
+For the example of Section~1, the algebra stores the root label and
+the number of marked nodes. Compare two values with equal root label
+by the second coordinate. An operation adds the child counts and
+one for a marked root. The same argument, marking a node if all its children have equal
+root labels, applies to \(g(x,\ldots,x)\to g(a_1,\ldots,a_m)\) for any tuple of constants
+with two distinct entries. A nonnegative affine matrix interpretation
+with a positive decrease in a designated coordinate cannot orient
+this rule. At the zero valuation the left side has value equal to
+the constant vector of \(g\), and the right side adds only nonnegative
+entries to that vector. The node test uses a distinction between child
+labels that the affine comparison at zero cannot express.
+
+\section{A limit of monadic formulas}\label{sec:mso}
+
+One might try to replace the guessed relations in the criterion by
+sets of nodes. Even with arbitrary quantifier alternation this gives
+\emph{monadic second-order} logic, abbreviated MSO. A free node
+variable selects one node. For the lower bound, a free set variable
+may also select any subset of the nodes. Each satisfying assignment
+contributes one mark. This enlargement removes even the restriction
+to a polynomial number of marks. In the polynomial case, Gallot,
+Lhote and Nguyen~\cite[Theorem~3.12]{GLN} give a definable map from
+the answers to an MSO set query to tuples of nodes with bounded
+fibers. The argument below covers all growth rates on words.
+
+Waldmann~\cite[Section~6, Proposition~6.2]{Waldmann} uses a head
+moving between boundary symbols and an injection on walks for upper
+triangular natural matrices. Middeldorp and coauthors~\cite[Lemma~34]{Joint}
+give a system of linear complexity that admits a matrix interpretation
+but none of polynomial growth. A subsequent construction~\cite[Lemma~3 and
+Theorem~4]{Walk} inserts closed walks for matrix interpretations of polynomial
+growth. The insertion below works in any finite directed graph and
+applies to set assignments as well as to matrices.
+
+Talambutsa~\cite{Tal} constructed string systems for all rational
+exponents greater than one. The exponents in the next theorem are
+irrational. Indeed, a rational value \(r/s\) with \(r,s>0\) would
+give \(p^r=(p+1)^s\), contrary to coprimality. The same four rules
+up to the choice of \(p\) give both the growth estimate and the
+obstruction to monadic marks.
+
+\begin{theorem}\label{thm:separation}
+For each integer \(p\geq2\) there is a four-rule unary system of
+derivational complexity \(\Theta(n^{\alpha_p})\), with
+\(\alpha_p=\log_p(p+1)\), that admits no finite list of MSO
+mark formulas of any arities, even with free set variables. No affine
+matrix interpretation over the natural numbers can give a strict
+decrease in a fixed coordinate for every step in every context.
+\end{theorem}
+
+\begin{proof}
+Use the six unary symbols \(L,E,h,k,a,b\) and a constant \(o\).
+Words denote compositions on a common tail, a variable on both sides
+of each rule. The rules are
+\begin{equation}\label{eq:round}
+  ha^p\to b^{p+1}h,\qquad bhE\to kaE,\qquad
+  bk\to ka,\qquad Lk\to Lh.
+\end{equation}
+A head means an occurrence of \(h\) or \(k\). Each step retains
+the order and number of the heads. The two boundary symbols \(L,E\)
+stay in place relative to them.
+
+\paragraph{One round.}
+For \(j\geq1\) the rules give
+\[
+ Lha^{pj}E\ \longrightarrow^{j}\ Lb^{(p+1)j}hE
+ \ \longrightarrow\ Lb^{(p+1)j-1}kaE
+ \ \longrightarrow^{(p+1)j-1}\ Lka^{(p+1)j}E
+ \ \longrightarrow\ Lha^{(p+1)j}E .
+\]
+The round takes \((p+2)j+1\) steps. A positive block of length \(N\)
+admits a round if and only if \(p\) divides \(N\). The condition
+\(bhE\) prevents a round on an empty block. After \(r\) complete
+rounds the length is \(N((p+1)/p)^r\). Since \(p\) and \(p+1\)
+are coprime, \(p^r\) divides \(N\). The final length is at most
+\(N^{\alpha_p}\). The lengths form a geometric progression, so the
+sum of the round costs and the cost of a last incomplete round are
+\(O_p(N^{\alpha_p})\). Starting with \(N=p^r\) gives final length
+\((p+1)^r\). A step increases length by at most one, giving the
+matching lower bound on this subsequence, hence for all large sizes
+by monotonicity and the bounded ratio of successive input sizes.
+
+\paragraph{Arbitrary starting words.}
+Split a word at every occurrence of \(L\) or \(E\), retaining the
+boundary symbols for the tests in~\eqref{eq:round}. In each interval
+an \(h\) consumes \(a\)'s to its right and writes \(b\)'s to its left.
+A \(k\) consumes \(b\)'s to its left and writes \(a\)'s to its right.
+The change \(bhE\to kaE\) follows the same convention as a move of
+\(k\). Between two consecutive heads a new \(b\) can be read only
+by the head on its right, and a new \(a\) only by the head on its
+left. That head is the one that wrote the letter. Heads never cross.
+Each occurrence can be consumed only once. A written letter
+can be consumed only by its own head after a change of direction.
+
+In an interval with at least two heads, only the last can change
+from \(h\) to \(k\) and only the first can change from \(k\) to \(h\).
+No head can change twice. Between changes, each move consumes at least
+one letter and writes at most \(p+1\) letters. Charging each move to
+a consumed letter, and each change to its head, gives a linear bound
+for the whole interval. This bound also covers a lone head without
+both a left \(L\) and a right \(E\).
+
+With one head between \(L\) and \(E\), the work up to the first
+\(Lk\to Lh\), or to stopping before it, is linear by the same argument.
+At this point the interval has the form \(LhwE\), with \(w\) over
+\(a,b\) and of length at most a constant times the initial interval
+size. A further round needs \(w=a^{pj}\) for \(j\geq1\). Otherwise
+the head stops after at most one pass. The round estimate applies.
+Summing over intervals of sizes \(n_i\) uses
+\(\sum_i n_i^{\alpha_p}\leq(\sum_i n_i)^{\alpha_p}\).
+This proves the upper bound for every term and every choice of steps.
+
+\paragraph{Inserting a closed walk.}
+Consider a finite directed graph, parallel edges permitted.
+Call a vertex cyclic if a nonempty walk starts and ends there.
+For each cyclic vertex choose one such walk. Fix a common multiple
+\(q>0\) of their lengths, taking \(q=1\) if there are none.
+For any \(j\) divisible by \(q\) and any \(N\) at least the number
+of vertices, the paths of length \(N\) inject into the paths of length
+\(N+j\) with the same endpoints. Paths here may repeat vertices and
+record the edges taken.
+
+Indeed, a path of length \(N\) repeats a vertex and hence meets a
+cyclic vertex. At its first cyclic vertex insert the chosen walk,
+repeated to length \(j\). The prefix up to this vertex is unchanged.
+Thus the first cyclic vertex of the result occurs at the same index.
+Deleting the next \(j\) edges recovers the path. For a finite family
+of graphs one can take a common multiple and a common size threshold.
+
+\paragraph{No monadic marking.}
+For each formula encode an assignment by extra bits on the input
+word, one track per free variable. A node track has a single set bit.
+A set track may have any pattern. Several tracks can mark the same
+position. The final leaf is a letter. A finite automaton recognizes
+the valid annotated words that satisfy the formula. Indeed, equality,
+order, labels, the child relation and membership in a set have
+finite-state tests. Boolean operations use products and complement on
+valid encodings. An existential set quantifier projects away one track.
+A node quantifier does the same after restricting the track to a
+singleton. Determinization gives the assertion by induction.
+
+For each deterministic automaton take the graph of transitions on
+\(a\) with all possible bit patterns. Keep the edges for different
+patterns distinct, even if they have the same endpoints. Choose a
+positive common multiple \(j\) as above, large enough that \(pj\)
+is at least the number of states in every automaton. In each accepting
+run on an annotation of \(Lha^{pj}E(o)\), perform the insertion in
+the block of \(a\)'s. Copy all annotations outside that block. The
+endpoints agree, so the resulting run accepts and all singleton
+conditions still hold. Determinism recovers the run from the new
+annotation. Deletion then recovers the old annotation. Keeping the
+formula index gives an injection
+\[
+ M_\Phi(Lha^{pj}E(o))\hookrightarrow M_\Phi(Lha^{(p+1)j}E(o)).
+\]
+The nonempty round forces a strict decrease, a contradiction.
+
+\paragraph{Natural matrices.}
+For any square matrix \(A\) over the natural numbers take \(A_{rs}\)
+edges from vertex \(r\) to vertex \(s\). The path injection gives
+\(A^{pj}\leq A^{(p+1)j}\) entry by entry for a suitable \(j>0\).
+Write an affine interpretation of a unary letter \(x\mapsto Bx+b\)
+in homogeneous coordinates, appending a final coordinate equal to one.
+The matrix has upper blocks \(B,b\) and final row \((0,\ldots,0,1)\).
+Apply the inequality to the matrix of \(a\). Multiplication by the
+fixed prefix matrices and the fixed suffix vector preserves the
+inequality. No coordinate of the interpreted word can decrease across
+the round. This contradicts any orientation requiring a strict
+decrease in that coordinate at each step, including steps in context.
+\end{proof}
+
+Since \(\log_p(p+1)\) tends to one from above, MSO already fails on
+systems with exponents as close to one as desired.
+
+\section{Formal proof and scope}\label{sec:formal}
+
+The Lean~4 development uses the first-order terms of
+\path{MatrixTermination.FixedDimension} and the natural ranks of
+\path{OrientationClosure.ObserverRanks}. The latter file defines an
+observed step by the existence of an actual step between representatives.
+The constructors of \path{Step} are rule instantiation at the root
+and a step in one argument. Their closure gives the pairs of terms
+in~\eqref{eq:test}, by induction on context depth in one direction
+and on the step in the other. Lemma~\ref{lem:obs} restricts the
+assignments and contexts to the marker alphabet.
+Counting marks on each observed state gives such a rank. The rank
+inequality keeps track of the marks left at the endpoint as well
+as the number of steps already taken.
+
+\begin{itemize}
+\item In \path{TupleMarks.lean}, \path{observed_iff},
+\path{runs_observed} and \path{observed_runs} give
+Lemma~\ref{lem:obs}. The declarations \path{used_plus_left} and
+\path{coefficient_iff} prove the path inequality and the equivalence
+for arbitrary sets of marked tuples at fixed \(c,d\). In this file
+the marks are finite types with injections into slots, so their images
+are subsets of the tagged tuples. The theorem \path{least_marks}
+proves simultaneous minimality on the observed trees.
+The declarations \path{clip_failure} and \path{clip_iff} prove
+\eqref{eq:fail} and the equivalence for the bounded counts.
+\item In \path{LocalAlgebra.lean}, \path{degree_iff} and
+\path{polynomial_iff} prove the algebraic characterization.
+The construction in \path{incidence_complete} uses the given coefficient
+as the size of the color set. The proof of \path{Incidence.sound}
+returns the same coefficient. The theorem
+\path{TupleMarks.incidence_iff} equates the two semantic conditions.
+\item The declarations \path{linear} and \path{no_matrix} in
+\path{DiagonalExample.lean} treat the diagonal rule for all arities
+and for every tuple of output constants with at least two distinct
+entries.
+\end{itemize}
+
+The existence of a finite formula list in Theorem~\ref{thm:answer}
+uses Lemma~\ref{lem:pathcopy} and Fagin's theorem. That part, the
+formula for comparison of pairs and Theorem~\ref{thm:separation} have
+written proofs. The files and their theorem index are available
+\href{https://github.com/MosesRahnama/Observation-Boundary-Program/tree/main/RTA-Program/107}{on GitHub}.
+
+\section*{Use of AI}
+
+Moses Rahnama directed the research and takes responsibility for the paper and the code. Generative AI assisted with parts of the proof development and writing. It also helped implement, stress test and correct the formal proofs in Lean 4, and helped edit the manuscript for wording and grammar.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{AM}
+M.~Avanzini and G.~Moser.
+Closing the gap between runtime complexity and polytime computability.
+In \emph{Rewriting Techniques and Applications}, LIPIcs 6,
+33\textendash{}48, 2010.
+\href{https://doi.org/10.4230/LIPIcs.RTA.2010.33}{doi:10.4230/LIPIcs.RTA.2010.33}.
+
+\bibitem{AM13}
+M.~Avanzini and G.~Moser.
+A combination framework for complexity.
+\href{https://arxiv.org/abs/1302.0973v1}{arXiv:1302.0973v1}, 2013.
+
+\bibitem{Fagin}
+R.~Fagin.
+Generalized first-order spectra and polynomial-time recognizable sets.
+In R.~M.~Karp, editor, \emph{Complexity of Computation},
+SIAM\textendash{}AMS Proceedings 7, 43\textendash{}73, 1974.
+\href{https://s3.us.cloud-object-storage.appdomain.cloud/res-files/500-genspec.pdf}{Author's copy}.
+
+\bibitem{GLN}
+P.~Gallot, N.~Lhote and L.~T.~D.~Nguyen.
+The structure of polynomial growth for tree automata/transducers
+and MSO set queries.
+\emph{TheoretiCS} 5, Article~20, 1\textendash{}60, 2026.
+\href{https://arxiv.org/abs/2501.10270}{arXiv:2501.10270}.
+
+\bibitem{HM}
+N.~Hirokawa and G.~Moser.
+Automated complexity analysis based on the dependency pair method.
+\href{https://arxiv.org/abs/1102.3129v2}{arXiv:1102.3129v2}, 2011.
+
+\bibitem{Joint}
+A.~Middeldorp, G.~Moser, F.~Neurauter, J.~Waldmann and H.~Zankl.
+Joint spectral radius theory for automated complexity analysis of
+rewrite systems. In \emph{Algebraic Informatics}, LNCS 6742,
+1\textendash{}20, 2011.
+\href{https://doi.org/10.1007/978-3-642-21493-6_1}{doi:10.1007/978-3-642-21493-6\_1}.
+
+\bibitem{RTA}
+G.~Moser and H.~Zankl.
+Problem~107, 2010. In \emph{The RTA List of Open Problems}.
+\url{https://www.cs.tau.ac.il/~nachum/rtaloop/problems/107.html}.
+
+\bibitem{SS}
+A.~Schnabl and J.~G.~Simonsen.
+The exact hardness of deciding derivational and runtime complexity.
+In \emph{Computer Science Logic}, LIPIcs 12,
+481\textendash{}495, 2011.
+\href{https://doi.org/10.4230/LIPIcs.CSL.2011.481}{doi:10.4230/LIPIcs.CSL.2011.481}.
+\bibitem{Tal}
+A.~Talambutsa. On subquadratic derivational complexity of semi-Thue
+systems. In \emph{Computer Science: Theory and Applications}, LNCS 12159,
+379\textendash{}392, 2020.
+\href{https://doi.org/10.1007/978-3-030-50026-9_28}{doi:10.1007/978-3-030-50026-9\_28}.
+
+\bibitem{Waldmann}
+J.~Waldmann. Polynomially bounded matrix interpretations.
+In \emph{Rewriting Techniques and Applications}, LIPIcs 6,
+357\textendash{}372, 2010.
+\href{https://doi.org/10.4230/LIPIcs.RTA.2010.357}{doi:10.4230/LIPIcs.RTA.2010.357}.
+
+\bibitem{Walk}
+\texttt{kolinhuang0427}. A string rewriting system with cubic derivational
+complexity and no polynomially bounded matrix interpretation.
+\href{https://github.com/kolinhuang0427/open-math-results/blob/main/targets/waldmann-rta2010.357-poly-srs-no-poly-matrix/COUNTEREXAMPLE.md}{Open Math Results}, December 2026.
+\end{thebibliography}
+\end{document}
