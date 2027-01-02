@@ -2,6 +2,8 @@
 
 [Paper](Rahnama_RTA_49.pdf) · [Source](Rahnama_RTA_49.tex) · [Problem](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/49.html)
 
+[An earlier answer by sntntHb](https://github.com/Okidoki9903/unsolved-science/pull/5045) covers both readings of Problem 49. It was public on 23 December 2026. The construction here uses rules that each shorten a word by one symbol. It also determines the shortest failure at every cutoff and rules out finite convergent presentations by strictly shortening word rules.
+
 From AC → C and CDD → DC, ordinary completion adds one rule at each positive overlap depth and stops after d additions under a cutoff d.
 
 | Paper result | Evidence |
