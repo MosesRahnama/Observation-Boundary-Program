@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=28mm,top=24mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[final,expansion=false]{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A negative answer to RTA Problem 49},pdfauthor={Moses Rahnama}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parindent}{1.15em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\owner}{Moses Rahnama}
+\title{\vspace{-1.4em}A negative answer to RTA Problem 49\\[3pt]
+\large Unbounded overlap depth in completion of two unary equations}
+\author{\owner\\[2pt]\normalsize Mina Analytics\\[-1pt]
+\small\href{mailto:moses@minaanalytics.com}{\texttt{moses@minaanalytics.com}}}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Problem~49 on the RTA list has a negative answer. Ordinary completion of
+the two unary equations \(AC(x)=C(x)\) and \(CDD(x)=DC(x)\) adds a new
+rule at each positive overlap depth. With the same ordering and the same
+strategy, a depth bound \(d\) stops the run after \(d\) additions.
+Every rule shortens its input by one symbol. The first omitted overlap
+gives a shortest term with two distinct normal forms for the truncated
+system. A Lean~4 proof checks the overlap classification, the normalized
+rule additions and the stopping law for every \(d\).
+\end{abstract}
+
+\section{A fixed strategy}
+
+Miki Hermann asked in December 1991 whether an infinite run of ordinary
+completion has a threshold beyond which every finite overlap-depth cutoff still
+gives an infinite run~\cite{Hermann49}. The depth is measured in the
+left side into which the other rule overlaps. The root has depth zero.
+Only the generation of critical pairs is restricted.
+
+Let \(A,C,D\) be unary symbols and \(e\) a constant. A word \(U\) stands
+for \(U(x)\), with the outermost symbol first. Thus \(AC\) stands for
+\(A(C(x))\). A rule between words has the same variable at both ends.
+On terms, its applications replace a contiguous factor of the word above
+the final variable or constant. The number of unary symbols is the length.
+Strict decrease in length is well founded and closed under contexts and
+substitution on these word rules. For a reduction order on the entire
+term algebra, take the strict comparison of the number of unary symbols
+for all assignments of natural numbers to variables. Each unary operation
+adds one and \(e\) has value zero.
+
+The input equations orient as
+\[
+       P_0:\ AC\longrightarrow C,\qquad
+       Q:\ CDD\longrightarrow DC.
+\]
+The strategy orients the two input equations first. It processes overlaps
+of left sides at nonvariable positions, with variables renamed apart.
+It reduces both sides of a critical pair to normal form, deletes equal
+sides and orients unequal sides by the fixed order. All unequal pairs in this run are comparable. It interreduces the
+rules after each addition. These are the ordinary completion operations
+of~\cite[Section~3]{HMSW}. For definiteness, a queue takes each new
+ordered pair of rules once, including self-pairs, in order of insertion.
+The positions are scanned by increasing depth. Normalization takes the
+leftmost redex, breaking ties by insertion order. The bounded procedure
+skips just the positions deeper than \(d\). In particular, normalization
+still uses all positions.
+
+\begin{theorem}\label{thm:answer}
+Put \(P_i:AD^iC\to D^iC\) for \(i\geq 0\) and
+\(R_n=\{Q,P_0,\ldots,P_n\}\).
+Unrestricted completion visits \(R_0,R_1,\ldots\) in order and never
+stops. For each \(d\geq0\) the depth-bounded run visits
+\(R_0,\ldots,R_d\) and halts at \(R_d\).
+\end{theorem}
+
+\begin{proof}
+Every rule reduces length by one. Each right side consists of some
+\(D\)'s followed by a single \(C\), so it is normal. No left side
+contains another. Indeed, \(A\) occurs only at the start of \(AD^iC\),
+and the final \(C\) determines \(i\). This word has no \(D\) after
+the \(C\), and \(CDD\) has no \(A\). Neither composition nor collapse applies.
+
+The only root overlaps are self-overlaps, with equal reducts. Below the
+root, every nonvariable position of \(CDD\) starts with \(D\). No rule
+starts there. In \(AD^iC\) every proper nonvariable position starts
+with \(D\) except the last, at depth \(i+1\). There \(C(x)\) unifies
+with \(C(D(D(y)))\) by \(x=D(D(y))\). The peak is
+\[
+  D^i CDD
+       \ \xleftarrow{\ P_i\ }\ AD^i CDD
+       \ \xrightarrow{\ Q\ }\ AD^{i+1}C .
+\]
+The left branch has just one step, by \(Q\), to \(D^{i+1}C\).
+For \(i<n\), the right branch reaches the same word by \(P_{i+1}\).
+For \(i=n\), the right branch is normal in \(R_n\). The resulting
+unequal pair orients as \(P_{n+1}\). In particular, there is just
+one overlap in \(R_n\) that can supply a new rule. Its depth is \(n+1\).
+
+The queue is finite at the start of each stage. The queue reaches
+the productive one whenever its depth is permitted. It inserts the
+new rule and the two resulting families of ordered pairs involving it.
+Each queued comparison has only a finite number of predecessors, since new
+entries go to the back. This proves fairness of the unrestricted run. No rule ever disappears. Induction gives the unrestricted
+run. With bound \(d\), the transition from \(R_n\) to \(R_{n+1}\) is
+available if and only if \(n<d\). At \(n=d\) the queue empties.
+\end{proof}
+
+Every reduction of a fixed term is finite. Completion keeps producing
+new left sides on longer terms. The bounded procedure stops with an
+unresolved pair outside the cutoff. Its stopping criterion is exhaustion
+of the permitted overlaps.
+
+\section{The first failure and the limit}
+
+\begin{proposition}\label{prop:short}
+The shortest length of a term with two distinct \(R_d\)-normal forms
+is \(d+4\). The union \(R_\infty=\bigcup_n R_n\) is a reduced convergent
+presentation of the input equations.
+\end{proposition}
+
+\begin{proof}
+The word \(AD^dCDD\) of length \(d+4\), applied to \(e\), has the two
+normal forms \(D^{d+1}C(e)\) and \(AD^{d+1}C(e)\).
+For shorter terms consider two competing steps. Steps on disjoint
+factors commute. Identical factors give the same step. In a proper
+overlap the preceding proof gives the factor \(AD^iCDD\), of length
+\(i+4\). Hence \(i<d\) and the peak joins. The set of shorter terms
+is closed under reduction. Local confluence there implies confluence
+by induction on length. Indeed, a join of two first steps has length
+below the source length. Applying the induction hypothesis at both
+immediate reducts and then at their join gives a common descendant
+of the two endpoints.
+
+In \(R_\infty\) every proper overlap joins by the displayed calculation.
+The same induction gives confluence on all terms. Each new rule equates
+the two results of reductions from a common term by earlier rules, so it
+preserves the input congruence. The two input rules belong to the union.
+The normality and noncontainment arguments apply to the whole union.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+No finite convergent system of strictly length-decreasing word rules on
+this alphabet presents the same congruence.
+\end{corollary}
+
+\begin{proof}
+An \(R_\infty\)-normal word has minimum length in its congruence class.
+Every equivalent word reduces to it. Each proper factor of \(AD^iC\)
+is such a normal word. Yet \(AD^iC\) is equivalent to the shorter
+\(D^iC\). In any convergent presentation by strictly shortening word
+rules, \(AD^iC\) must therefore admit a step. No proper factor can
+admit one. The presentation must have \(AD^iC\) itself as a left side
+for every \(i\).
+\end{proof}
+
+In particular, the observation consisting of the unjoinable critical
+overlaps through depth \(d\) is empty for both \(R_d\) and \(R_\infty\).
+Only the latter is confluent. The missing information appears at depth \(d+1\).
+
+\section{Formalization}
+
+The file \path{OverlapDepth.lean} uses the standard Lean library.
+It represents the unary rules by words. The test \path{agree} compares
+two words up to the end of the shorter one. This is the unification
+test on unary terms with distinct tail variables, since the longer tail
+can be substituted for the variable of the shorter term.
+
+The declarations \path{overlap_iff} and \path{reduced} classify
+overlaps and inclusions. The relation \path{Step} permits arbitrary
+contexts on both sides. The theorem \path{pending_iff} identifies the
+unjoinable pair. The theorem \path{adds_iff} characterizes all distinct
+normalized pairs at permitted positions. The longer side is always the
+inner reduct in the productive case. The declarations \path{extend_iff}
+and \path{answer} give the stage transitions and the two runs of
+Theorem~\ref{thm:answer}. The queue argument, the interpretation as
+first-order completion, Proposition~\ref{prop:short} and
+Corollary~\ref{cor:finite} are proved above on paper.
+
+\noindent\href{https://github.com/MosesRahnama/Observation-Boundary-Program/tree/main/RTA-Program/49}{Source, proof and reproduction instructions on GitHub.}
+
+\section*{Use of AI}
+
+Moses Rahnama directed the research and takes responsibility for the paper and the code. Generative AI assisted with parts of the proof development and writing. It also helped implement, stress test and correct the formal proofs in Lean 4, and helped edit the manuscript for wording and grammar.
+
+\begin{thebibliography}{9}
+\bibitem{Hermann49}
+M.~Hermann.
+Problem~49, December 1991.
+In \emph{The RTA List of Open Problems}.
+\url{https://www.cs.tau.ac.il/~nachum/rtaloop/problems/49.html}.
+
+\bibitem{HMSW}
+N.~Hirokawa, A.~Middeldorp, C.~Sternagel and S.~Winkler.
+Abstract completion, formalized.
+\emph{Logical Methods in Computer Science} 15(3), 19:1--19:42, 2019.
+\href{https://doi.org/10.23638/LMCS-15(3:19)2019}{doi:10.23638/LMCS-15(3:19)2019}.
+\end{thebibliography}
+\end{document}
