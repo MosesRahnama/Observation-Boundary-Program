@@ -2,6 +2,8 @@
 
 [Paper](Rahnama_RTA_26.pdf) · [Source](Rahnama_RTA_26.tex) · [Problem](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/26.html)
 
+[Dershowitz, 1981, p. 457](https://www.cs.tau.ac.il/~nachum/papers/LNCS/TerminationLinear.pdf#page=10) gives the two rules and the loop. Theorem 1 checks both degree conditions. Theorem 2 gives a confluent example, and Theorem 3 bounds the length for one degree.
+
 The rules b → a and F(a,b,x) → F(x,x,x) have decreasing redexes and a two-step loop.
 
 | Paper result | Evidence |

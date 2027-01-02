@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=26mm,top=22mm,bottom=24mm]{geometry}
+\usepackage[margin=24mm,top=20mm,bottom=21mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
 \usepackage[final,expansion=false]{microtype}
 \usepackage{url}
@@ -23,7 +23,7 @@
 \maketitle
 \begin{abstract}
 Problem~26 on the RTA list has a negative answer for first-order
-rewriting. The rules \(b\to a\) and \(F(a,b,x)\to F(x,x,x)\) admit a
+rewriting. Dershowitz's rules \(b\to a\) and \(F(a,b,x)\to F(x,x,x)\) admit a
 two-step cycle. A degree of one on \(b\) and zero on the other redexes
 satisfies both conditions of the problem. A second example is confluent
 and copies each variable at most twice. One degree alone forces
@@ -39,9 +39,13 @@ Klop's Problem~26 asks whether the condition on degrees below suffices
 for termination outside orthogonal rewriting~\cite{Klop26}. The comment by
 van Oostrom on the problem page reports a counterexample of
 Melli\`es for orthogonal combinatory reduction systems. The present
-answer uses finite first-order terms. The duplication rule comes from
-Toyama's example on modularity~\cite{Toyama}. The point here is the
-behavior of the individual redexes under copying.
+answer uses finite first-order terms. Dershowitz published the two
+rules of Theorem~\ref{thm:loop} and their cycle in 1981~\cite[p.~457]{D81}.
+They also occur as system~(27) in~\cite[p.~106]{D87}.
+The point here is that the same system meets both degree conditions.
+Theorem~\ref{thm:confluent} gives a confluent example. The final
+results give an attained bound for a single degree and two further
+conditions for termination.
 
 A redex is an occurrence of the left side of a rule after substitution.
 The occurrence records the rule and its position. A system is left-linear
@@ -64,7 +68,9 @@ linear order satisfying
  \end{aligned}
 \]
 A redex copied into three positions has three residuals. The first
-inequality applies to each of them.
+inequality applies to each of them. In both counterexamples the
+redex term alone determines its degree, as in the degree assignment
+of~\cite[Definition~6.2.2]{Klop80}.
 
 \begin{theorem}\label{thm:loop}
 A finite left-linear first-order system with one rule at each
@@ -171,6 +177,12 @@ This section concerns finite left-linear first-order systems. Each
 left side has a function symbol at the root. Every variable on the
 right also occurs on the left.
 
+If a step creates no redex, every later contraction in a sequence
+with the same property acts on a residual of an initial redex.
+This is the situation of finite developments, studied for related
+calculi in~\cite[Section~I.4]{Klop80}. The next theorem bounds
+the number of contractions from the nesting of the initial redexes.
+
 \begin{theorem}\label{thm:one}
 Suppose no step creates a redex. Let \(B\geq1\) bound the number
 of occurrences of each variable in any right side. For a redex
@@ -211,8 +223,11 @@ Every left-linear nonduplicating system satisfying \(\mathrm{DR}\)
 terminates.
 \end{proposition}
 \begin{proof}
-Nonduplication means that no variable occurs more often in a right side
-than in its left side. Count redexes by position and matching rule.
+Klop~\cite[Proposition~6.2.3]{Klop80} uses the multiset
+of degrees for innermost steps. Here nonduplication gives the same
+counting argument for all steps. It means that no variable occurs more
+often in a right side than in its left side. Count redexes by position
+and matching rule.
 Each old redex has at most one residual. Each residual has degree at
 most its old degree. The contracted redex disappears, and each created
 redex has degree below it. Identify
@@ -289,11 +304,29 @@ proofs above.
 
 Moses Rahnama directed the research and takes responsibility for the paper and the code. Generative AI assisted with parts of the proof development and writing. It also helped implement, stress test and correct the formal proofs in Lean 4, and helped edit the manuscript for wording and grammar.
 
+\small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
 \bibitem{Klop26}
 J.~W.~Klop. Problem~26, April 1991. In \emph{The RTA List of Open Problems}.
 The page includes the comment by V.~van Oostrom on the higher-order case.
 \url{https://www.cs.tau.ac.il/~nachum/rtaloop/problems/26.html}.
+
+\bibitem{D81}
+N.~Dershowitz. Termination of linear rewriting systems (preliminary
+version). In \emph{Automata, Languages and Programming}, LNCS 115,
+448\textendash{}458, Springer, 1981.
+\href{https://www.cs.tau.ac.il/~nachum/papers/LNCS/TerminationLinear.pdf}{Author's copy}.
+
+\bibitem{D87}
+N.~Dershowitz. Termination of rewriting.
+\emph{Journal of Symbolic Computation} 3, 69\textendash{}116, 1987.
+\href{https://doi.org/10.1016/S0747-7171(87)80022-6}{doi:10.1016/S0747-7171(87)80022-6}.
+
+\bibitem{Klop80}
+J.~W.~Klop. \emph{Combinatory Reduction Systems}.
+Mathematical Centre Tracts 127, Mathematisch Centrum, Amsterdam, 1980.
+\url{https://ir.cwi.nl/pub/12986}.
 
 \bibitem{Toyama}
 Y.~Toyama. Counterexamples to termination for the direct sum of term
