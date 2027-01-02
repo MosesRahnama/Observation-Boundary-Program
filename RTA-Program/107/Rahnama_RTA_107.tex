@@ -59,9 +59,9 @@ but a list offered for a given system need not compute that length.
 For example, the first test below uses only three node labels.
 Avanzini and Moser~\cite[Section~4]{AM13} use such maps in a framework
 for combining complexity bounds. Here the issue is the form of a
-description of the map. A finite list of formulas suffices. Its
-free variables determine the degree, and the restriction to monadic
-quantifiers loses completeness.
+description of the map. A finite list of formulas suffices. The least possible maximum
+number of free node variables gives the degree. Restricting the
+guessed relations to unary ones loses completeness.
 
 Consider their example \(g(x,x)\to g(a,b)\), with distinct constants
 \(a,b\). Mark a \(g\)-node if the roots of its two children have the
@@ -309,7 +309,7 @@ For a step \(s\to_R t\), failure has the following test.
 \end{equation}
 Indeed, if \(m(t)<b(s)\), prepending the step to a reduction of
 length \(m(t)\) gives \(m(s)\geq m(t)+1\). Thus failure requires
-\(m(t)\geq b(s)\). Taking a prefix gives the two conditions on the right.
+\(m(t)\geq b(s)\). The bound on \(m(t)\) and a prefix of such a reduction give the two conditions on the right.
 Those conditions in turn give \(m(t)\geq b(s)\geq m(s)\).
 A failed comparison therefore supplies a reduction from its own source
 with one more step than the proposed bound. In the other direction, any reduction
@@ -323,14 +323,19 @@ by an existential second-order sentence on pairs of trees. Encode
 a pair by a disjoint union with two unary predicates for the components,
 retaining their labels, child relations and internal orders. The
 relation must be monotone in each argument of every operation and
-must orient \(\ell\sigma>r\sigma\) under every assignment. Require
+must orient \(\ell\sigma>r\sigma\) for every rule under every
+assignment. Require one list \(\Phi\) of the same format such that
+for all trees \(s,t\) over the signature with \(\ast\),
 \[
  s>t\quad\Longrightarrow\quad
           \{\bullet\}\sqcup M_\Phi(t)\hookrightarrow M_\Phi(s).
 \]
 Monotonicity puts each rule instance in context, so these conditions
 give~\eqref{eq:test}. For the converse, take nonempty reachability
-under \(R\) on marker trees. This relation is transitive and monotone.
+under \(R\) on marker trees and the list from
+Theorem~\ref{thm:answer}. A cycle would violate the bound, so this
+relation is irreflexive. Concatenation gives transitivity and context
+closure gives monotonicity.
 Its membership test guesses a positive length up to the bound from
 the source, then uses Lemma~\ref{lem:pathcopy} with the prescribed
 target. Fagin's theorem gives a sentence. The extra point in the
@@ -394,8 +399,8 @@ finiteness of the system.
 For the example of Section~1, the algebra stores the root label and
 the number of marked nodes. Compare two values with equal root label
 by the second coordinate. An operation adds the child counts and
-one for a marked root. The same argument, marking a node if all its children have equal
-root labels, applies to \(g(x,\ldots,x)\to g(a_1,\ldots,a_m)\) for any tuple of constants
+one for a marked root. For higher arities, a node is marked if its label is \(g\)
+and all its children have equal root labels. The argument applies to \(g(x,\ldots,x)\to g(a_1,\ldots,a_m)\) for any tuple of constants
 with two distinct entries. A nonnegative affine matrix interpretation
 with a positive decrease in a designated coordinate cannot orient
 this rule. At the zero valuation the left side has value equal to
