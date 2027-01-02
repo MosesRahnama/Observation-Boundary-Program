@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=27mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[final,expansion=false]{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Termination-preserving relations and RTA Problem 29},pdfauthor={Moses Rahnama}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parindent}{1.15em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\owner}{Moses Rahnama}
+\title{\vspace{-1.4em}Termination-preserving relations and RTA Problem 29\\[3pt]
+\large A characterization for signatures with and without constants}
+\author{\owner\\[2pt]\normalsize Mina Analytics\\[-1pt]
+\small\href{mailto:moses@minaanalytics.com}{\texttt{moses@minaanalytics.com}}}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Adding a relation to a terminating rewrite system may introduce an
+infinite reduction. Problem~29 asks for the greatest relation closed
+under substitution that avoids this for every terminating system.
+For a signature without constants the answer is strict subterm descent.
+Any extra pair yields a cycle after substitution, either by itself or
+with one terminating rule. It uses a coloring of the proper
+subterms and a positive integer weight. For signatures with a constant,
+an earlier answer tests all ground instances. A finite syntactic test
+given here lists the exceptions to strict subterm descent, including
+the case of a single constant. Lean~4 checks the characterization for
+all signatures and the failure of a greatest relation without substitution
+closure.
+\end{abstract}
+
+\section{The two questions}
+
+Fix a single-sorted signature \(\Sigma\). Each symbol has finite arity.
+Terms are finite trees over \(\Sigma\) and variables \(x_0,x_1,\ldots\). A constant is a symbol of arity zero. A \emph{ground} term
+has no variables. A substitution replaces all variables in one pass. A grounding sends each variable to a ground term. The signature is fixed
+throughout a termination test.
+
+Write \(s\mathrel{\triangleright}t\) if \(t\) occurs below
+the root of \(s\). A rewrite relation \(R\) is closed under substitutions
+and one-hole contexts. It terminates if it admits no infinite chain of
+steps. Call a relation \(S\) \emph{safe} if \(R\cup S\) terminates for
+every terminating rewrite relation \(R\). Call \(S\) \emph{invariant}
+if it is closed under all substitutions. No context closure is imposed
+on \(S\). Since the empty rewrite relation terminates, asking that
+\(R\cup S\) also be invariant for every such \(R\) is equivalent to
+asking for invariance of \(S\).
+
+Jouannaud's Problem~29~\cite{Jouannaud} asks for the greatest such
+relation by inclusion. It also asks whether encompassment is greatest
+once invariance is dropped.
+
+\begin{theorem}\label{thm:main}
+The greatest invariant safe relation \(G\) exists on every fixed signature.
+It has the following description.
+\[
+ s\,G\,t \quad\Longleftrightarrow\quad
+ \begin{cases}
+ s\triangleright t,&\text{if there is no constant},\\
+ s\sigma\triangleright t\sigma\ \text{for every grounding }\sigma,
+ &\text{if there is a constant}.
+ \end{cases}
+\]
+Without invariance there is no greatest safe relation on terms with
+named variables.
+\end{theorem}
+
+The answer posted by \texttt{sntntHb} on 23 December 2026~\cite{Prior}
+gives the ground test, the split between one constant and two or more,
+and the negative answer without invariance. Its first theorem assumes
+a ground term. Without constants there are no groundings to test,
+so even \(x,x\) passes. Section~\ref{sec:codes} constructs a terminating
+reverse rule using only symbols of the given signature.
+Section~\ref{sec:finite} gives a direct test in the case with constants.
+The proofs use at most one rule to refute safety. Thus the characterization
+also holds if \(R\) ranges over finite rewrite systems, including the
+empty system.
+
+\section{Subterms and ground instances}\label{sec:ground}
+
+\begin{lemma}\label{lem:lift}
+Strict subterm descent is invariant and safe.
+\end{lemma}
+\begin{proof}
+A substitution preserves a proper occurrence. An infinite chain of
+rewrite steps and proper descents must contain an infinite subsequence
+of rewrite steps, since a proper descent reduces the number of nodes. Keep the
+context discarded at each descent. Starting with the empty context,
+a descent from \(C[t]\) to \(t\) appends \(C\) inside the context
+already kept. Each rewrite step lifts through this context. Reading
+the lifted steps gives an infinite rewrite sequence from the original
+term.
+\end{proof}
+
+\begin{lemma}\label{lem:reverse}
+For an invariant safe \(S\), a pair \(s\,S\,t\) has no instance with
+equal sides. For any substitution \(\tau\), the rule
+\(t\tau\to s\tau\) cannot be a terminating rewrite system.
+\end{lemma}
+\begin{proof}
+Invariance puts the instance in \(S\). Equal sides give a loop with
+the empty system. A terminating reverse rule gives a cycle of two steps
+in its union with \(S\).
+\end{proof}
+
+The remark on Problem~29 suggests splitting repeated variables in a
+subterm. Under literal substitution closure this can add a fresh variable
+on the right, an obstruction already noted in~\cite{Prior}. For example,
+put \(s=f(g(x,x))\) and consider the pair \(s,g(x,y)\). Substituting
+\(s\) for \(y\) gives the pair \(s,g(x,s)\). The reverse rule
+\(g(x,s)\to s\) decreases size in every instance, in conflict with
+Lemma~\ref{lem:reverse}.
+
+Suppose there is a constant. The ground test is invariant by composition
+of substitutions. A single grounding applied to an infinite chain maps
+every added step to a proper descent and every \(R\)-step to an
+\(R\)-step. Lemma~\ref{lem:lift} rules out the resulting chain.
+
+For necessity, suppose \(s\,S\,t\) for an invariant safe relation \(S\).
+Take a grounding \(\sigma\) and write \(u=s\sigma\), \(v=t\sigma\).
+If \(u\not\triangleright v\), the two terms must be distinct by
+Lemma~\ref{lem:reverse}. If \(v\triangleright u\), every application
+of \(v\to u\) decreases size. Otherwise the two terms are incomparable
+under subterm. Count the occurrences of \(v\). A step removes one,
+introduces none inside \(u\), and cannot introduce one above \(u\),
+since then \(v\triangleright u\). Occurrences at disjoint
+positions do not change. The rule terminates in either case, contrary
+to Lemma~\ref{lem:reverse}. This proves the ground part of
+Theorem~\ref{thm:main}.
+
+\section{Signatures without constants}\label{sec:codes}
+
+Assume that every symbol has positive arity. Let \(s\,S\,t\) for an
+invariant safe relation \(S\), and suppose \(s\not\triangleright t\).
+Lemma~\ref{lem:reverse} excludes unifiable terms. It also excludes
+\(t\triangleright s\), since the rule \(t\to s\) then decreases size
+under every substitution. Thus \(s\) and \(t\) are distinct and neither
+contains the other. Neither can be a variable. Indeed, a variable
+absent from the other term unifies with it.
+
+This already settles the empty signature. With just one unary symbol
+\(h\), two terms \(h^i(x)\) and \(h^j(y)\) unify if \(x\ne y\). If
+\(x=y\), one contains the other. In all other cases there are two
+distinct symbols or a symbol of arity at least two.
+
+\begin{lemma}\label{lem:code}
+Assume that all symbols have positive arity and that the signature has
+two distinct symbols or a symbol of arity at least two. For any two
+distinct nonvariable terms \(s,t\), neither a subterm of the other,
+there is a substitution \(\tau\) such that the rule \(t\tau\to s\tau\)
+terminates. Each side of this rule contains just one distinct variable,
+the same on both sides.
+\end{lemma}
+
+\begin{proof}
+The proof assigns a color and a positive integer weight to each term.
+Each operation computes the color from the colors of its arguments.
+It adds the weights of its arguments and multiplies the sum by a
+positive integer that depends only on the symbol and the argument
+colors. A replacement that preserves color and lowers weight has both
+properties inside any context. The aim is to arrange this comparison
+for every instance of the rule.
+
+\paragraph{Recognizing a term.}
+Write \([w]\) for a literal color carrying the term \(w\).
+The colors \(J,B,R\) and \(I_0,I_1,\ldots\) are distinct from one
+another and from all literal colors. A variable has color \(B\) and
+weight one. On literal inputs \([w_1],\ldots,[w_m]\), form
+\(w=f(w_1,\ldots,w_m)\). The output color is
+\[
+ \begin{cases}
+ J & \text{if }w=s\text{ or }w=t,\\
+ [w] & \text{if }w\text{ is a proper subterm of }s\text{ or }t,\\
+ B & \text{otherwise}.
+ \end{cases}
+\]
+The first two cases are disjoint. The multiplier is \(K\) on the
+transition assembling \(t\), and one on every other transition.
+Here \(K\) is a positive integer to be fixed later. All the remaining
+color instructions apply only if some input is nonliteral.
+
+\paragraph{A common input for the codes.}
+Write \(D_f(u)=f(u,\ldots,u)\). Choose distinct symbols \(h,g\) if
+available. Otherwise take \(h=g\) to be the single symbol of arity at
+least two. Define
+\[
+ N=|s|+|t|+4,\qquad U=D_h^N(z).
+\]
+Here \(|w|\) counts nodes and \(z\) is a variable. The construction
+uses codes \(c_i(z)\) for variables \(x_i\). Each code consists of
+copies of \(U\) joined by operations on inputs of which at least one
+is nonliteral. For every substitution for \(z\) the code has color
+\([x_i]\). The following two cases specify the instructions and
+prove these assertions.
+
+\paragraph{Two distinct symbols.}
+On nonliteral input tuples the output for \(g\) is \(I_{j+1}\) if
+the first color is \(I_j\), and \(I_0\) otherwise. For every other
+symbol the output is \([x_j]\) if the first color is \(I_j\), and
+\(B\) otherwise. Along a diagonal iteration of \(h\), an index color
+first gives a literal variable. Each step between literal colors adds
+at least one node to the recorded term. The recorded terms after such steps are proper subterms
+of \(s\) or \(t\). Once the iteration leaves the literal colors it
+reaches \(B\) in at most one further step and stays there. Thus every
+instance of \(U\) has color \(B\). Set
+\[
+ c_i=D_h\bigl(D_g^{i+1}(U)\bigr).
+\]
+The inner diagonals give \(I_0,\ldots,I_i\), and the outer one gives
+\([x_i]\).
+
+\paragraph{One symbol of arity \(m\geq2\).}
+Define \(H(v,w)=h(v,w,\ldots,w)\). For a tuple containing a nonliteral
+color, the first two colors determine the result by the table
+\[
+\begin{array}{c|c}
+\text{first two colors}&\text{result}\\ \hline
+(B,R),\ (R,B)&[x_0]\\
+([x_i],B),\ ([x_i],R)&[x_{i+1}]\\
+(B,B)&R\\
+\text{all other pairs}&B .
+\end{array}
+\]
+As before, each step between literal colors increases the size of the
+recorded term.
+The diagonal then reaches \(B\) or \(R\) and alternates between them.
+Thus \(U\) and \(D_h(U)\) always have opposite colors in this pair.
+Set
+\[
+ c_0=H(U,D_h(U)),\qquad c_{i+1}=H(c_i,U).
+\]
+The first line of the table gives \([x_0]\) in either order. The second
+line proves the assertion for every \(i\) by induction.
+
+\paragraph{The weight comparison.}
+Take \(\tau(x_i)=c_i\) for the variables in \(s,t\). Fix any further
+substitution \(\rho\) and write \(W\) for the weight of \(U\rho\).
+This weight is positive because there are no nullary operations.
+A code with \(d_i\) copies of \(U\) has weight \(d_i W\) after
+substitution. Indeed, all operations joining those copies have
+multiplier one. No restriction on the multipliers \emph{inside}
+\(U\rho\) is needed.
+
+Induction up either original tree gives the color \([w]\) at
+every proper subterm \(w\) after coding and substitution. The two
+roots both have color \(J\). Among the original nodes only the root
+of \(t\) uses \(K\). Sum the \(d_i\) over variable occurrences,
+counting repetitions. Write \(p\) for the sum in \(s\) and \(q\)
+for the sum in \(t\). Both are positive and independent of \(K,\rho\).
+Thus
+\[
+  \operatorname{wt}(s\tau\rho)=pW,\qquad
+  \operatorname{wt}(t\tau\rho)=KqW.
+\]
+Taking \(K=p+1\) gives strict decrease for every \(\rho\). The context
+argument at the start of the proof gives termination.
+\end{proof}
+
+Lemma~\ref{lem:code} contradicts Lemma~\ref{lem:reverse}. Together with
+Lemma~\ref{lem:lift}, this proves the constant-free case of
+Theorem~\ref{thm:main}. The proof needs neither extra symbols nor a
+finite signature. For a fixed pair one may also restrict the colors to
+a finite set. Only its proper subterms, the literal variables up to the
+largest index used, and the corresponding index colors are needed in
+addition to \(J,B,R\). An instruction producing an omitted index or
+variable can return \(B\) instead. The diagonal still reaches the same
+set of colors, and all instructions used above the copies of \(U\)
+remain unchanged.
+
+\section{A finite test for the ground case}\label{sec:finite}
+
+The condition on all groundings has a short syntactic form. The height
+of a variable or a constant is zero. The height of a composite term is
+one plus the greatest height of its children. Write \(\operatorname{ht}\)
+for this function.
+
+\begin{proposition}\label{prop:exceptions}
+Suppose \(\Sigma\) has a constant. In addition to all strict subterm
+pairs, \(G\) contains a pair \(s,t\) with \(s\not\triangleright t\)
+if and only if the signature has just one constant \(a\),
+\(\operatorname{ht}(s)>\operatorname{ht}(t)\), and one of the
+following conditions holds.
+\begin{enumerate}
+\item \(t=a\).
+\item The only positive-arity symbol is unary \(h\), and
+      \(t=h^j(a)\) for some \(j\geq1\).
+\item The only positive-arity symbol is \(h\) of arity \(m\geq2\),
+      and \(t=h(a,\ldots,a)\).
+\end{enumerate}
+In particular, finite signatures admit a decision by subterm search,
+a height comparison and inspection of the symbols.
+\end{proposition}
+
+\begin{proof}
+Every ground tree over a single constant contains that constant. With
+just one unary symbol the ground trees form one chain. With just one
+positive-arity symbol of arity at least two, a deepest internal node
+has only \(a\)'s as children. These observations give a proper occurrence
+of each listed \(t\) in every ground instance of \(s\) of greater height.
+Substitution never lowers height. Replacing all variables by
+\(a\) shows the height inequality is necessary for any ground target
+\(t\), since this substitution preserves the height of \(s\).
+
+Assume \(s\,G\,t\) and \(s\not\triangleright t\). With no positive-arity
+symbols no ground term has a proper subterm. Assume henceforth that
+some symbol has positive arity.
+
+\paragraph{A target containing a variable.}
+First suppose a symbol has arity at least two or there are two distinct
+unary symbols. Choose distinct ground terms of one common height \(H\)
+for all variables in \(s,t\), with \(H\) larger than both original
+heights. This is possible by increasing \(H\).
+For two unary symbols, take words of length \(H\) above a constant.
+For a symbol with at least two children, extend a path of \(H\)
+internal nodes, choosing the first or second child at each level
+before the last and filling all other children with the same constant.
+
+A subtree of an instantiated tree has height \(H\) if and only if
+it is one of the inserted trees. A node above one has greater height,
+and every subtree free of inserted terms in the original tree has
+smaller height. Thus the original tree can be recovered. An occurrence
+of the instantiated target has height at least \(H\), so it cannot
+begin below the root of an inserted tree. Decoding a proper occurrence gives
+\(s\triangleright t\), a contradiction.
+
+The remaining case has one unary symbol \(h\). Write \(t=h^j(x)\).
+Unless \(s=h^i(x)\), the height assigned to \(x\) can exceed the height
+of the instance of \(s\). For \(s=h^i(x)\) the test forces \(i>j\),
+again giving a proper subterm.
+
+\paragraph{A ground target.}
+It suffices to find ground trees of unbounded height with no occurrence
+of \(t\), even at the root. Indeed, substitute one such tree of
+height greater than \(\operatorname{ht}(t)\) for every variable of
+\(s\). No occurrence of \(t\) starts inside an inserted tree or above
+one. Every proper occurrence must already have been present in \(s\).
+
+With two or more constants, choose a leaf of \(t\) and grow trees
+using only a different constant at the leaves. With one constant and
+two or more positive-arity symbols, a composite \(t\) can be avoided
+by using only an operation different from its root. This leaves a
+single constant and a single positive-arity symbol \(h\). The unary
+case is listed above. For arity at least two, suppose \(t\) has height
+\(j\geq2\). Build a tree along a single long path, filling all other
+slots with \(a\). The only subtree of height \(j\) lies on this path.
+Taking the path always through the first child or always through the
+second gives two different subtrees of height \(j\). At least one
+choice avoids \(t\). This exhausts the cases.
+\end{proof}
+
+For example, over \(\{a,h\}\) with unary \(h\), every ground instance
+of \(h(x)\) has \(a\) as a proper subterm. Adding a second constant \(b\)
+changes the answer, since \(h(b)\) has no occurrence of \(a\).
+
+\begin{corollary}\label{cor:lift}
+Suppose an invariant safe \(S\) must also satisfy the lifting condition
+\[
+ s\,S\,t,\quad t\,R\,u\quad\Longrightarrow\quad
+ \exists v\ (s\,R\,v\ \text{and}\ v\,S\,u).
+\]
+For all rewrite relations \(R\), the greatest such \(S\) is strict
+subterm descent. For terminating \(R\) alone, the only possible extra
+pairs are all \(s,a\) with \(s\) composite and \(a\) the sole constant.
+Adding all those pairs works.
+\end{corollary}
+
+\begin{proof}
+Strict descent has the lifting property by the context argument of
+Lemma~\ref{lem:lift}. Every extra pair has ground target \(t\), absent
+from \(s\), by Proposition~\ref{prop:exceptions}. For arbitrary \(R\)
+the identity rule \(t\to t\) gives a step on \(t\) and none on \(s\).
+For a composite \(t\) the same argument works with the terminating
+rule \(t\to a\). If \(a\) is the sole constant, a terminating rewrite
+relation has no step from \(a\). Grounding any proposed step by \(a\) would give
+a step from \(a\) to a term containing \(a\), repeatable in context.
+The premise of lifting never holds for the extra pairs. Their union
+with strict descent is invariant and contained in \(G\).
+\end{proof}
+
+\section{Dropping invariance}
+
+For distinct variables \(x,y\), the relation consisting of the single
+pair \(x,y\) is safe. Apply the substitution sending every variable to
+\(x\) to a proposed infinite chain. Each added step becomes an equality,
+and each rewrite step remains a rewrite step. Since two added steps cannot
+be consecutive, an infinite subsequence of rewrite steps survives. The reverse pair
+is safe for the same reason. Together the two pairs form a cycle, even
+with the empty rewrite relation. This proves the last assertion of
+Theorem~\ref{thm:main}, as in~\cite{Prior}.
+
+A second example works even if the added relations must be closed under
+renaming. Take a constant \(a\) and a binary symbol \(f\). The pairs
+\[
+             f(a,x)\longrightarrow f(y,a)
+             \qquad (x,y\text{ variables})
+\]
+form a safe relation, as do all the reverse pairs. Indeed, sending all
+variables to \(a\) erases the added steps in either direction, and two
+forward steps cannot be consecutive. The same holds for two reverse
+steps. Their union contains a cycle.
+
+The distinction between greatest and maximal matters for encompassment.
+A term \(s\) encompasses \(t\) if \(s=C[t\sigma]\), with the empty
+context permitted. Write \(s\,E\,t\) if \(s\) encompasses \(t\) and
+\(t\) does not encompass \(s\). The relation \(E\) terminates.
+Along a step the number of nodes cannot increase. At equal size the
+context is empty and the substitution sends each occurring variable
+to a variable. A strict step then increases the number of distinct
+variables, bounded by the common size.
+
+For completeness, \(E\) is safe. In a mixed chain, keep a context
+and a substitution so that the current term, instantiated and put
+in the context, is the last term reached by rewrite steps alone.
+At the start both are identities. An encompassment step composes the
+substitution and appends the instantiated inner context. A rewrite
+step lifts through both. An infinite chain would thus give an infinite
+rewrite sequence.
+
+Even among relations closed under renaming, \(E\) need not be maximal.
+Over a unary \(h\) and one constant \(a\), add every pair \(h(x),a\)
+for variable \(x\). These pairs lie outside \(E\). No terminating
+rewrite relation steps from \(a\), by the preceding grounding argument.
+None steps from a variable either, since grounding all variables by
+\(a\) would give a step from \(a\). From \(a\), strict encompassment
+can reach only variables, and from variables it has no step. Thus
+after the first new pair at most one more step is possible.
+
+\section{Formal proof}
+
+The two Lean~4 files use the standard library. In
+\path{TerminationPreservers.lean}, \path{proper_safe} proves
+Lemma~\ref{lem:lift}. The declarations \path{safe_ne} and
+\path{forbidden} give Lemma~\ref{lem:reverse}. Theorems
+\path{reverse_ground} and \path{greatest_ground} establish the ground
+case. Theorem \path{no_greatest} uses the two variable pairs.
+
+In \path{TermSeparation.lean}, \path{seed_color} bounds the diagonal
+iteration, \path{codes} supplies the variable codes, and
+\path{separation} gives termination of the reverse rule in
+Lemma~\ref{lem:code}. Theorem \path{greatest_bare} proves the case
+without constants. Theorem \path{greatest} combines the two cases.
+The syntactic test, the additional lifting condition, the finite
+restriction of the colors, and the examples on renaming and
+encompassment have written proofs above.
+
+\noindent\href{https://github.com/MosesRahnama/Observation-Boundary-Program/tree/main/RTA-Program/29}{Paper, Lean files and reproduction instructions on GitHub.}
+
+\section*{Use of AI}
+
+Moses Rahnama directed the research and takes responsibility for the paper and the code. Generative AI assisted with parts of the proof development and writing. It also helped implement, stress test and correct the formal proofs in Lean 4, and helped edit the manuscript for wording and grammar.
+
+\begin{thebibliography}{9}
+\bibitem{Jouannaud}
+J.-P.~Jouannaud.
+Problem~29, April 1991.
+In \emph{The RTA List of Open Problems}.
+\url{https://www.cs.tau.ac.il/~nachum/rtaloop/problems/29.html}.
+
+\bibitem{Prior}
+\texttt{sntntHb}.
+\emph{Termination-preserving relations for RTA Problem 29}.
+Public \href{https://github.com/Okidoki9903/unsolved-science/pull/5050}{submission 5050},
+23 December 2026.
+\href{https://github.com/sntntHb/rta-open-problem-29-termination-preserving-relations-lean4}{Mathematical report and Lean source}.
+\end{thebibliography}
+\end{document}
