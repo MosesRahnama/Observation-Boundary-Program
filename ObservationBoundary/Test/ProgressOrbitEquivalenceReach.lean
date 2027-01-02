@@ -1,0 +1,173 @@
+import ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence
+
+/-! Declaration, axiom, direction, and zero-length checks. -/
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.State
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.State
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.point
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.point
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.indexEquiv
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.indexEquiv
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.progressObservation
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.progressObservation
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.progressObservation_state
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.progressObservation_state
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.state_progressObservation
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.state_progressObservation
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.progressObservation_nonconstant
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.progressObservation_nonconstant
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.GeneratedStep
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.GeneratedStep
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.generatedStep_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.generatedStep_iff
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.indexRelationIso
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.indexRelationIso
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.generatedStep_iff_ambient
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.generatedStep_iff_ambient
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.ambientRelationIso
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.IndexedOrbitSystem.ambientRelationIso
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.indexedOrbitSystem_equiv_nat
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.indexedOrbitSystem_equiv_nat
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.indexed_orbit_system_isomorphism_of_injective
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.indexed_orbit_system_isomorphism_of_injective
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.commonProgress
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.commonProgress
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.progressSetoid
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.progressSetoid
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.progressLicensedQuotient
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.progressLicensedQuotient
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.progressQuotientEquiv
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.progressQuotientEquiv
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.progress_quotient_equal_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.progress_quotient_equal_iff
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.counter
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.counter
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.recursorState
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.recursorState
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.counter_prefix
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.counter_prefix
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.recursorState_rank
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.recursorState_rank
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.recursorState_injective
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.recursorState_injective
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.dp_recursorState_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.dp_recursorState_iff
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.recursorOrbit
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.recursorOrbit
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.circularState
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.circularState
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.circularState_weight
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.circularState_weight
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.circularState_injective
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.circularState_injective
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.circularOrbit
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.circularOrbit
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.WrapExpansion
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.WrapExpansion
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.wrap_circularState_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.wrap_circularState_iff
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.recursor_circular_reverse_dp_iso
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.recursor_circular_reverse_dp_iso
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.recursor_circular_progress_quotient_eq
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.recursor_circular_progress_quotient_eq
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.recursor_progress_nonconstant
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.recursor_progress_nonconstant
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.no_infinite_dp_execution
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.no_infinite_dp_execution
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.no_wrap_to_dp_simulation
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.no_wrap_to_dp_simulation
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.countdownOrbit
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.countdownOrbit
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.circularPrefix
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.circularPrefix
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.PrefixStep
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.PrefixStep
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.countdown_dp_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.countdown_dp_iff
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.circularPrefix_step_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.circularPrefix_step_iff
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.finite_countdown_circular_prefix_iso
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.finite_countdown_circular_prefix_iso
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.circular_prefix_not_outgoing_closed
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.circular_prefix_not_outgoing_closed
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.UnionStep
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.UnionStep
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.QuotientStep
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.QuotientStep
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.quotientStep_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.quotientStep_iff
+#check @ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.progressQuotientRelationIso
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence.progressQuotientRelationIso
+
+open ObservationBoundary.Meta.OperationalInexpressibility.ProgressOrbitEquivalence
+open ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorKernel
+
+example : FreeRecursorDPPair (recursorState .void .void 2) (recursorState .void .void 1) :=
+  (dp_recursorState_iff _ _ _ _).mpr rfl
+
+example : ¬ FreeRecursorDPPair (recursorState .void .void 1) (recursorState .void .void 2) := by
+  rw [dp_recursorState_iff]
+  decide
+
+example : WrapExpansion .void (circularState .void .void 1) (circularState .void .void 2) := rfl
+
+example : ¬ ∃ i j : Fin 1, PrefixStep 0 i j := by
+  simp only [PrefixStep]
+  decide
+
+example : (recursorOrbit .void .void).progressObservation
+    ((recursorOrbit .void .void).point 0) ≠
+    (recursorOrbit .void .void).progressObservation
+      ((recursorOrbit .void .void).point 1) := recursor_progress_nonconstant _ _
+
+example : Nonempty (ObservationBoundary.Meta.DistinctionBoundary.MinimalFork.RelIso
+    (fun x y : (countdownOrbit .void .void 0).State => FreeRecursorDPPair x.val y.val)
+    (fun x y : (circularPrefix .void .void 0).State => WrapExpansion .void x.val y.val)) :=
+  ⟨finite_countdown_circular_prefix_iso .void .void .void .void 0⟩

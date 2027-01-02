@@ -1,0 +1,10 @@
+import ObservationBoundary.Meta.RDRSTransformationMethodAtlas
+
+namespace ObservationBoundary.Test.RDRSTransformationMethodAtlasReach
+
+#check @ObservationBoundary.RDRSTransformationMethodAtlas.supersededBy
+#check @ObservationBoundary.RDRSTransformationMethodAtlas.rdrs_transformation_method_atlas_shim_marker
+#check @ObservationBoundary.RDRSConditionalTypedAtlas.conditionalTypedRows_length
+#check @ObservationBoundary.RDRSConditionalTypedAtlas.conditionalTypedRows_nodup
+
+end ObservationBoundary.Test.RDRSTransformationMethodAtlasReach

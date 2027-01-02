@@ -1,0 +1,76 @@
+import ObservationBoundary.Meta.Methods.OrientationClosure.SignatureInstances
+
+/-! # SignatureInstances reach and axiom check -/
+
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.SchemaIso
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.SchemaIso
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.SchemaIso.orients_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.SchemaIso.orients_iff
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.unembed
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.unembed
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.unembed_embed
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.unembed_embed
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.embed_unembed
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.embed_unembed
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.freeSigIso
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.freeSigIso
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.KO7Inert
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.KO7Inert
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ko7InertArity
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ko7InertArity
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.KO7SigTerm
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.KO7SigTerm
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.toSig
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.toSig
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ofSig
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ofSig
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ofSig_toSig
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ofSig_toSig
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.fin2_eta
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.fin2_eta
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.toSig_ofSig
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.toSig_ofSig
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ko7SigIso
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ko7SigIso
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ko7_recursor_rules_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ko7_recursor_rules_iff
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.step_of_sigRootStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.step_of_sigRootStep
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ko7_orients_iff_sig
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ko7_orients_iff_sig
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.InertFree
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.InertFree
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.mem_range_embed_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.mem_range_embed_iff
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.SchemaIso.trans
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.SchemaIso.trans
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.SchemaGenerated
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.SchemaGenerated
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.SchemaIso.eq_on_generated
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.SchemaIso.eq_on_generated
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.free_generated_empty
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.free_generated_empty
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.freeSigIso_unique
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.freeSigIso_unique
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.renameVars
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.renameVars
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.renameVars_renameVars
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.renameVars_renameVars
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.renameIso
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.renameIso
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.freeSigIso_not_unique
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.freeSigIso_not_unique
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.inertFree_toSig_of_generated
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.inertFree_toSig_of_generated
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ko7_generated_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ko7_generated_iff
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.swapInert
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.swapInert
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.swapInert_swapInert
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.swapInert_swapInert
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.swapIso
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.swapIso
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.swapInert_moves_merge
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.swapInert_moves_merge
+#check @ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ko7SigIso_not_unique
+#print axioms ObservationBoundary.Methods.OrientationClosure.SignatureInstances.ko7SigIso_not_unique

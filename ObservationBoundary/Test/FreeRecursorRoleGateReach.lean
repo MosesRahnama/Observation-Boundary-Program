@@ -1,0 +1,189 @@
+import ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate
+
+set_option autoImplicit false
+
+open ObservationBoundary.Meta.Recursor.DPConfessionLicense
+open ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate
+open ObservationBoundary.Meta.DistinctionBoundary.RoleErasureInstance
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channel_index_eq_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channel_index_eq_iff
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.decisionMass
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.decisionMass
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.decisionMass_at_index
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.decisionMass_at_index
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.jointMass
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.jointMass
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence_joint_factorization
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence_joint_factorization
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence_normalized
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence_normalized
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence_nonnegative
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence_nonnegative
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence_bayes
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence_bayes
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence_deficitBits_general
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence_deficitBits_general
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence_role_gap_general
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence_role_gap_general
+
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.children
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.children
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.subtermAt
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.subtermAt
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.LocatedOccurrence
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.LocatedOccurrence
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.FreeBoundaryKernel
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.FreeBoundaryKernel
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.FreeBoundaryKernel.source
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.FreeBoundaryKernel.source
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.FreeBoundaryKernel.callee
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.FreeBoundaryKernel.callee
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.FreeBoundaryKernel.output
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.FreeBoundaryKernel.output
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.FreeBoundaryKernel.extraction
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.FreeBoundaryKernel.extraction
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.FreeBoundaryKernel.step_and_pair
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.FreeBoundaryKernel.step_and_pair
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generatorPath
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generatorPath
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.branchPath
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.branchPath
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generatorPath_distinct
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generatorPath_distinct
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generator_at_path
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generator_at_path
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generatorOccurrence
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generatorOccurrence
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generatorValue
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generatorValue
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generatorFrame
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generatorFrame
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generatorActive
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generatorActive
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_generator_pair_value_diag
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_generator_pair_value_diag
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_generator_pair_role_distinct
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_generator_pair_role_distinct
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generator_occurrences_distinct
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generator_occurrences_distinct
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generator_ne_callee
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.generator_ne_callee
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.actualDPChannel
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.actualDPChannel
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.actualDPChannel_frame
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.actualDPChannel_frame
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.actualDPChannel_active
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.actualDPChannel_active
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_dp_channel_decodes_active
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_dp_channel_decodes_active
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.actualDPChannel_injective
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.actualDPChannel_injective
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_dp_channel_is_exogenous_separator
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_dp_channel_is_exogenous_separator
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_dp_channel_not_value_factored
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_dp_channel_not_value_factored
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channel_decodes_iff_separates
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channel_decodes_iff_separates
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.collapsed_channel_impossible
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.collapsed_channel_impossible
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.HasRecord
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.HasRecord
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.hasRecord_iff_ne
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.hasRecord_iff_ne
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_value_refusal_role_record
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_value_refusal_role_record
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_role_record_is_dp_license
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_role_record_is_dp_license
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeBoundaryKernel_two_actions
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeBoundaryKernel_two_actions
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.roleIndexEquiv
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.roleIndexEquiv
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channel_true_iff_index_zero
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channel_true_iff_index_zero
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence_eq_dpChannel_one
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.channelEvidence_eq_dpChannel_one
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.spentBits
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.spentBits
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.spentBits_eq_one
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.spentBits_eq_one
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_refused_bit_eq_spent_bit
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_refused_bit_eq_spent_bit
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.all_arity_dp_deficit
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.all_arity_dp_deficit
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.all_arity_frame_residual
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.all_arity_frame_residual
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_binary_recovery
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FreeRecursorRoleGate.freeRecursor_binary_recovery
+
+example : actualDPChannel ⟨.void, .void, .void⟩ .frame = false := by decide
+
+example : actualDPChannel ⟨.void, .void, .void⟩ .active = true := by decide
+
+example : (generatorOccurrence ⟨.delta .void, .merge .void (.delta .void), .void⟩ .active).value =
+    .merge .void (.delta .void) := rfl
+
+example : subtermAt (.app .void (.recR .void .void .void)) [1, 1] = some .void := rfl
+
+example : subtermAt (.app .void (.recR .void .void .void)) [2] = none := rfl
+
+example : spentBits ⟨.void, .void, .void⟩ = 1 := spentBits_eq_one _
+
+example : ¬ ∃ g : Unit → Bool, ∀ r,
+    g () = actualDPChannel ⟨.void, .void, .void⟩ r := collapsed_channel_impossible _

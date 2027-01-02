@@ -1,0 +1,38 @@
+import ObservationBoundary.Meta.Methods.OrientationClosure.TripleOrientation
+
+set_option autoImplicit false
+
+#check ObservationBoundary.Methods.OrientationClosure.TripleOrientation.root_iff_spine
+#check ObservationBoundary.Methods.OrientationClosure.TripleOrientation.root_iff_tests
+#check ObservationBoundary.Methods.OrientationClosure.TripleOrientation.least_spine
+#check ObservationBoundary.Methods.OrientationClosure.TripleOrientation.root_iff_boundary
+#check ObservationBoundary.Methods.OrientationClosure.TripleOrientation.spine_iff_boundary
+#check ObservationBoundary.Methods.OrientationClosure.TripleOrientation.strict_at_zero_unnecessary
+
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.Score
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.value
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.Ranks
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.Reach
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.observed
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.base
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.base_record
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.attained
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.Sip
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.Stop
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.necessary
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.spine_shape
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.sufficient
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.root_iff_spine
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.root_iff_tests
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.least
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.least_spine
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.Expr
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.slice
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.score
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.depth_mono
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.all_blind
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.Boundary
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.root_iff_boundary
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.spine_iff_boundary
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.depthProduct
+#print axioms ObservationBoundary.Methods.OrientationClosure.TripleOrientation.strict_at_zero_unnecessary

@@ -1,0 +1,6 @@
+import ObservationBoundary.Meta.Methods.OrientationClosure.OrientationHypothesisNecessityCatalog
+
+/-! # OrientationHypothesisNecessityCatalog reach and axiom check -/
+
+#check @ObservationBoundary.Methods.OrientationClosure.HypothesisNecessity.orientationHypothesisNecessity_catalog
+#print axioms ObservationBoundary.Methods.OrientationClosure.HypothesisNecessity.orientationHypothesisNecessity_catalog

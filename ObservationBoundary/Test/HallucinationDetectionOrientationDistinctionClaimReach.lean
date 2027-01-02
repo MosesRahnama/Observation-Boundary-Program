@@ -1,0 +1,274 @@
+import ObservationBoundary.Meta.RDRSProjectionTransaction
+import ObservationBoundary.Meta.BarrierWitness_Extended
+import ObservationBoundary.Meta.EscapeTrichotomy
+import ObservationBoundary.Meta.MatrixBarrierArbitrary_Schema
+import ObservationBoundary.Meta.KBO_Impossible
+import ObservationBoundary.Meta.PolyInterpretation_FullStep
+import ObservationBoundary.Meta.ConstructionMethodClassification
+import ObservationBoundary.Meta.ObjectAxiom_Ablation
+import ObservationBoundary.Meta.SharingBarrierLift
+import ObservationBoundary.Meta.MutualDuplication_Preserving
+import ObservationBoundary.Meta.MPO_Precedence_Barrier
+import ObservationBoundary.Meta.SchemaNormMismatch
+import ObservationBoundary.Meta.SchemaSeedCarrierFactorization
+import ObservationBoundary.Meta.RDRSSemanticArbitraryClassifier
+import ObservationBoundary.Meta.RDRSSemanticClassifier
+import ObservationBoundary.Meta.RDRSSearchBudgetInvariance
+import ObservationBoundary.Meta.RDRSReflectedDirectMeasureDSL
+import ObservationBoundary.Meta.BoundaryGeneral.DirectMeasureGrammarClosure
+import ObservationBoundary.Meta.ContextClosedBarrier
+import ObservationBoundary.Meta.TPDB_Export
+import ObservationBoundary.Meta.TTT2_CertificateReplay
+import ObservationBoundary.Meta.DPSubtermCriterionExact
+import ObservationBoundary.Meta.SafeTrace_TripleLexExactness
+import ObservationBoundary.Meta.ComputableMeasure
+import ObservationBoundary.Meta.Newman_Safe
+import ObservationBoundary.Meta.SafeStepCtx_Confluence
+import ObservationBoundary.Meta.SynthesisOracle
+import ObservationBoundary.Meta.RDRSTerminationMethodUniverseCloseout
+import ObservationBoundary.Meta.RDRSSemanticCoverageLedger
+import ObservationBoundary.Meta.SafeStep.SyntacticNonDerivability
+import ObservationBoundary.Meta.ComparatorNecessity
+import ObservationBoundary.Meta.ComparatorNecessityPartial
+import ObservationBoundary.Meta.DistinctionBoundary.GlobalConfluence
+import ObservationBoundary.Meta.DistinctionBoundary.DiagonalJoinObstruction
+import ObservationBoundary.Meta.DistinctionBoundary.SafeStepPolicyMaximality
+import ObservationBoundary.Meta.BoundaryOperator.AxisIndependence
+import ObservationBoundary.Meta.DistinctionBoundary.ContextualDiagonalScope
+import ObservationBoundary.Meta.SafeStep.DistinctionControls
+import ObservationBoundary.Meta.BoundaryGeneral.DistinctionRecord
+import ObservationBoundary.Meta.InformationalIncompleteness.EqWDiagonalDeficit
+import ObservationBoundary.Meta.InformationalIncompleteness.LicensedChannelDeficit
+import ObservationBoundary.Meta.SafeStep.BranchTransaction
+import ObservationBoundary.Meta.SafeStep.BranchEntropy
+import ObservationBoundary.Meta.DistinctionBoundary.Quantitative.TerminalMultiplicity
+import ObservationBoundary.Meta.DistinctionBoundary.EqualityModeCertificate
+import ObservationBoundary.Meta.SafeStep.FaithfulnessNoGo
+import ObservationBoundary.Meta.LicensedBoundaryCalculus.Quantitative.OrthogonalDefects
+import ObservationBoundary.Meta.LicensedBoundaryCalculus.Quantitative.KO7SemanticAdequacy
+import ObservationBoundary.Meta.LicensedBoundaryCalculus.Quantitative.KO7TerminalSupportCollapse
+import ObservationBoundary.Meta.LicensedBoundaryCalculus.Quantitative.StructuralComposition
+import ObservationBoundary.Meta.LicensedBoundaryCalculus.Integrated.CertifiedCompositionBoundary
+
+/-!
+# Hallucination-detection source-mechanism claim reach gate
+
+This audit module pins the live theorem types and axiom surfaces for HD-OB-05 through
+HD-OB-15, HD-OB-17 through HD-OB-27, and HD-DB-02 through HD-DB-18.  It checks only
+the formal source mechanisms.  Cross-domain transfer to model behavior remains an
+ANALOGY or NO-TRANSPORT claim unless a separate adapter and validation theorem is supplied.
+-/
+
+namespace ObservationBoundary.Test.HallucinationDetectionOrientationDistinctionClaimReach
+
+-- HD-OB-05: relation and scope stay explicit.
+#check @ObservationBoundary.RDRSProjectionTransaction.ProjectionTransactionEscape.lifted_orients
+#check @ObservationBoundary.ContextClosedBarrier.stepCtxFull_orientation_implies_root
+#print axioms ObservationBoundary.RDRSProjectionTransaction.ProjectionTransactionEscape.lifted_orients
+#print axioms ObservationBoundary.ContextClosedBarrier.stepCtxFull_orientation_implies_root
+
+-- HD-OB-06: constructive freeze-and-pump certificate.
+#check @ObservationBoundary.StepDuplicating.StepDuplicatingSchema.affine_with_pump_witness
+#print axioms ObservationBoundary.StepDuplicating.StepDuplicatingSchema.affine_with_pump_witness
+
+-- HD-OB-07: escape trichotomy.
+#check @ObservationBoundary.EscapeTrichotomy.ko7_nat_direct_escape_trichotomy
+#print axioms ObservationBoundary.EscapeTrichotomy.ko7_nat_direct_escape_trichotomy
+
+-- HD-OB-08: scalarization of a mixed matrix witness.
+#check @ObservationBoundary.StepDuplicating.StepDuplicatingSchema.no_matrixArbitrary_orients_dup_step_of_scalar_dominance_pump
+#print axioms ObservationBoundary.StepDuplicating.StepDuplicatingSchema.no_matrixArbitrary_orients_dup_step_of_scalar_dominance_pump
+
+-- HD-OB-09: symbolic multiplicity and the KBO variable condition.
+#check @ObservationBoundary.KBOImpossible.no_kbo_orients_ko7_rec_succ_trace
+#print axioms ObservationBoundary.KBOImpossible.no_kbo_orients_ko7_rec_succ_trace
+
+-- HD-OB-10: a successful construction exposes the assumption it leaves.
+#check @ObservationBoundary.PolyInterpretation.W_orients_step
+#check @ObservationBoundary.PolyInterpretation.W_violates_transparency
+#print axioms ObservationBoundary.PolyInterpretation.W_orients_step
+#print axioms ObservationBoundary.PolyInterpretation.W_violates_transparency
+
+-- HD-OB-11: causal ablations distinguish sharing from an irrelevant wrapper collapse.
+#check @ObservationBoundary.SharingBarrierLift.sharing_breaks_tree_barrier
+#check @ObservationBoundary.ObjectAxiomAblation.collapse_surrogate_preserves_direct_barrier
+#print axioms ObservationBoundary.SharingBarrierLift.sharing_breaks_tree_barrier
+#print axioms ObservationBoundary.ObjectAxiomAblation.collapse_surrogate_preserves_direct_barrier
+
+-- HD-OB-12: a full synchronized cycle exposes the obstruction.
+#check @ObservationBoundary.MutualDuplicationPreserving.no_additive_orients_synchronized_cycle
+#print axioms ObservationBoundary.MutualDuplicationPreserving.no_additive_orients_synchronized_cycle
+
+-- HD-OB-13: the nearby bad precedence fails on a concrete instance.
+#check @ObservationBoundary.MPOPrecedenceBarrier.not_mpoBad_rec_succ_instance
+#print axioms ObservationBoundary.MPOPrecedenceBarrier.not_mpoBad_rec_succ_instance
+
+-- HD-OB-14: additive mass and support-style readings separate.
+#check @ObservationBoundary.StepDuplicating.StepDuplicatingSchema.BaseDuplicatingSystem.normInf_le_norm1
+#check @ObservationBoundary.StepDuplicating.StepDuplicatingSchema.BaseDuplicatingSystem.norm0_le_normInf_of_posSize
+#check @ObservationBoundary.StepDuplicating.StepDuplicatingSchema.BaseDuplicatingSystem.inefficiency_doubled_burden_lower_bound
+#print axioms ObservationBoundary.StepDuplicating.StepDuplicatingSchema.BaseDuplicatingSystem.normInf_le_norm1
+#print axioms ObservationBoundary.StepDuplicating.StepDuplicatingSchema.BaseDuplicatingSystem.norm0_le_normInf_of_posSize
+#print axioms ObservationBoundary.StepDuplicating.StepDuplicatingSchema.BaseDuplicatingSystem.inefficiency_doubled_burden_lower_bound
+
+-- HD-OB-15: the positive witness is checked against every constructor of Step.
+#check @ObservationBoundary.PolyInterpretation.W_orients_step
+#print axioms ObservationBoundary.PolyInterpretation.W_orients_step
+
+-- HD-OB-17: carrier-insensitivity is equivalent to factorization through the seed.
+#check @ObservationBoundary.SchemaSeedCarrier.PayloadObservable.factorization_criterion
+#print axioms ObservationBoundary.SchemaSeedCarrier.PayloadObservable.factorization_criterion
+
+-- HD-OB-18: raw payload mention is separated from decisive payload sensitivity.
+#check @ObservationBoundary.RDRSSemanticArbitraryClassifier.counterFirstLex_no_arbitrary_decisive_payload_sensitive
+#print axioms ObservationBoundary.RDRSSemanticArbitraryClassifier.counterFirstLex_no_arbitrary_decisive_payload_sensitive
+
+-- HD-OB-19: the classifier is total only on its normalized certificate domain.
+#check @ObservationBoundary.RDRSSemanticClassifier.semantic_classifier_total
+#check @ObservationBoundary.RDRSSemanticClassifier.semantic_temporary_unclassified_count_is_zero
+#print axioms ObservationBoundary.RDRSSemanticClassifier.semantic_classifier_total
+#print axioms ObservationBoundary.RDRSSemanticClassifier.semantic_temporary_unclassified_count_is_zero
+
+-- HD-OB-20: search budget does not change a W0 boundary classification.
+#check @ObservationBoundary.RDRSSearchBudgetInvariance.boundary_invariant_under_W0_budget
+#print axioms ObservationBoundary.RDRSSearchBudgetInvariance.boundary_invariant_under_W0_budget
+
+-- HD-OB-21: reflected totality, soundness, and a named semantic false negative.
+#check @ObservationBoundary.RDRSReflectedDirectMeasureDSL.reflectedClassify_total
+#check @ObservationBoundary.Meta.BoundaryGeneral.DirectMeasureGrammarClosure.payloadEffective?_not_payloadBlind
+#check @ObservationBoundary.Meta.BoundaryGeneral.DirectMeasureGrammarClosure.payloadEffective?_semantic_completeness_gap
+#print axioms ObservationBoundary.RDRSReflectedDirectMeasureDSL.reflectedClassify_total
+#print axioms ObservationBoundary.Meta.BoundaryGeneral.DirectMeasureGrammarClosure.payloadEffective?_not_payloadBlind
+#print axioms ObservationBoundary.Meta.BoundaryGeneral.DirectMeasureGrammarClosure.payloadEffective?_semantic_completeness_gap
+
+-- HD-OB-22: internal positive replay and theorem-backed negative are distinct receipts.
+#check @ObservationBoundary.ko7_full_step_tpdb_matches_artifact_text
+#check @ObservationBoundary.TTT2CertificateReplay.ko7FastReplay_matches_all_extraction_surfaces
+#check @ObservationBoundary.TTT2CertificateReplay.ko7FastReplay_sound
+#check @ObservationBoundary.DPSubtermCriterionExactNS.dp_subterm_and_ceta_independent_support
+#check @ObservationBoundary.KBOImpossible.no_kbo_orients_ko7_rec_succ_trace
+#print axioms ObservationBoundary.ko7_full_step_tpdb_matches_artifact_text
+#print axioms ObservationBoundary.TTT2CertificateReplay.ko7FastReplay_matches_all_extraction_surfaces
+#print axioms ObservationBoundary.TTT2CertificateReplay.ko7FastReplay_sound
+#print axioms ObservationBoundary.DPSubtermCriterionExactNS.dp_subterm_and_ceta_independent_support
+#print axioms ObservationBoundary.KBOImpossible.no_kbo_orients_ko7_rec_succ_trace
+
+-- HD-OB-23: ambient exactness fails, while the realizable subcarrier has its own package.
+#check @ObservationBoundary.SafeTraceTripleLexExactness.trace_exact_order_type_residual_false
+#check @ObservationBoundary.SafeTraceTripleLexExactness.traceRealizableCarrierExactnessPackage
+#print axioms ObservationBoundary.SafeTraceTripleLexExactness.trace_exact_order_type_residual_false
+#print axioms ObservationBoundary.SafeTraceTripleLexExactness.traceRealizableCarrierExactnessPackage
+
+-- HD-OB-24: generated text, internal replay, and independent support remain separate layers.
+#check @ObservationBoundary.ko7_full_step_tpdb_matches_artifact_text
+#check @ObservationBoundary.TTT2CertificateReplay.ko7FastReplay_sound
+#check @ObservationBoundary.DPSubtermCriterionExactNS.dp_subterm_and_ceta_independent_support
+#print axioms ObservationBoundary.ko7_full_step_tpdb_matches_artifact_text
+#print axioms ObservationBoundary.TTT2CertificateReplay.ko7FastReplay_sound
+#print axioms ObservationBoundary.DPSubtermCriterionExactNS.dp_subterm_and_ceta_independent_support
+
+-- HD-OB-25: the guarded relation has both the certified descent and confluence receipts.
+#check @ObservationBoundary.MetaCM.wf_SafeStepRev_c
+#check @MetaSN_KO7.confluentSafe
+#check @MetaSN_KO7.confluentSafeCtx
+#print axioms ObservationBoundary.MetaCM.wf_SafeStepRev_c
+#print axioms MetaSN_KO7.confluentSafe
+#print axioms MetaSN_KO7.confluentSafeCtx
+
+-- HD-OB-26: successful synthesis changes the failed certificate.
+#check @ObservationBoundary.StepDuplicating.successful_refinement_changes_certificate
+#print axioms ObservationBoundary.StepDuplicating.successful_refinement_changes_certificate
+
+-- HD-OB-27: zero residual is scoped to the named finite universe.
+#check @ObservationBoundary.RDRSTerminationMethodUniverseCloseout.rdrs_termination_method_universe_closed
+#check @ObservationBoundary.RDRSSemanticCoverageLedger.semantic_coverage_ledger_closed
+#print axioms ObservationBoundary.RDRSTerminationMethodUniverseCloseout.rdrs_termination_method_universe_closed
+#print axioms ObservationBoundary.RDRSSemanticCoverageLedger.semantic_coverage_ledger_closed
+
+-- HD-DB-02: disequality is not expressible by the owned signature algebra.
+#check @ObservationBoundary.Meta.SafeStep.SyntacticNonDerivability.disequality_not_sigma_expressible_unconditional
+#print axioms ObservationBoundary.Meta.SafeStep.SyntacticNonDerivability.disequality_not_sigma_expressible_unconditional
+
+-- HD-DB-03: total comparison and guarded global confluence have separate receipts.
+#check @ObservationBoundary.Meta.ComparatorNecessity.exactComparator_decidableEq
+#check @ObservationBoundary.Meta.DistinctionBoundary.GlobalConfluence.safeStep_globally_confluent
+#print axioms ObservationBoundary.Meta.ComparatorNecessity.exactComparator_decidableEq
+#print axioms ObservationBoundary.Meta.DistinctionBoundary.GlobalConfluence.safeStep_globally_confluent
+
+-- HD-DB-04: independently admissible finite-fiber greatest repair and guard.
+#check @ObservationBoundary.Meta.DistinctionBoundary.canonicalDiagonalCriticalPolicy_is_greatest_semantic
+#check @ObservationBoundary.Meta.DistinctionBoundary.criticalGuard_idempotent
+#print axioms ObservationBoundary.Meta.DistinctionBoundary.canonicalDiagonalCriticalPolicy_is_greatest_semantic
+#print axioms ObservationBoundary.Meta.DistinctionBoundary.criticalGuard_idempotent
+
+-- HD-DB-05: orientation and distinction are independent typed axes.
+#check @ObservationBoundary.Meta.BoundaryOperator.orientation_distinction_axis_independent
+#print axioms ObservationBoundary.Meta.BoundaryOperator.orientation_distinction_axis_independent
+
+-- HD-DB-06: contextual survival and dissolution are one scoped theorem bundle.
+#check @ObservationBoundary.Meta.DistinctionBoundary.ContextualDiagonalScope.contextual_fracture_scope
+#print axioms ObservationBoundary.Meta.DistinctionBoundary.ContextualDiagonalScope.contextual_fracture_scope
+
+-- HD-DB-07: non-left-linearity is necessary here and insufficient by itself.
+#check @ObservationBoundary.Meta.SafeStep.DistinctionControls.nonLeftLinearity_necessary_not_sufficient
+#print axioms ObservationBoundary.Meta.SafeStep.DistinctionControls.nonLeftLinearity_necessary_not_sufficient
+
+-- HD-DB-08: equality is record-inert on a distinction-complete surface.
+#check @ObservationBoundary.Meta.BoundaryGeneral.DistinctionRecord.equality_record_inert
+#print axioms ObservationBoundary.Meta.BoundaryGeneral.DistinctionRecord.equality_record_inert
+
+-- HD-DB-09: zero channel deficit and the raw fork coexist.
+#check @ObservationBoundary.Meta.InformationalIncompleteness.EqWDiagonalDeficit.eqW_diagonal_echo_vacuum_with_fork
+#print axioms ObservationBoundary.Meta.InformationalIncompleteness.EqWDiagonalDeficit.eqW_diagonal_echo_vacuum_with_fork
+
+-- HD-DB-10: the partial comparator has Y, N, and abstention, and decisiveness yields DecidableEq.
+#check @ObservationBoundary.Meta.ComparatorNecessityPartial.decisive_decidableEq
+#check @ObservationBoundary.Meta.ComparatorNecessityPartial.classify_exhaustive
+#print axioms ObservationBoundary.Meta.ComparatorNecessityPartial.decisive_decidableEq
+#print axioms ObservationBoundary.Meta.ComparatorNecessityPartial.classify_exhaustive
+
+-- HD-DB-11: licensed-channel deficit lies between zero and residual uncertainty.
+#check @ObservationBoundary.Meta.InformationalIncompleteness.LicensedChannelDeficit.deficit_bracket
+#print axioms ObservationBoundary.Meta.InformationalIncompleteness.LicensedChannelDeficit.deficit_bracket
+
+-- HD-DB-12: the branch transaction carries a selected branch and refusal certificate.
+#check @ObservationBoundary.Meta.SafeStep.BranchTransaction.ko7_branchTransaction
+#print axioms ObservationBoundary.Meta.SafeStep.BranchTransaction.ko7_branchTransaction
+
+-- HD-DB-13: terminal multiplicity needs the stated local-normalization premise.
+#check @ObservationBoundary.Meta.DistinctionBoundary.Quantitative.confluentAt_iff_terminalMultiplicity_eq_one
+#check @ObservationBoundary.Meta.DistinctionBoundary.Quantitative.normalizingAt_premise_cannot_be_weakened
+#check @ObservationBoundary.Meta.SafeStep.BranchEntropy.eqW_void_void_branchEntropy_collapse
+#print axioms ObservationBoundary.Meta.DistinctionBoundary.Quantitative.confluentAt_iff_terminalMultiplicity_eq_one
+#print axioms ObservationBoundary.Meta.DistinctionBoundary.Quantitative.normalizingAt_premise_cannot_be_weakened
+#print axioms ObservationBoundary.Meta.SafeStep.BranchEntropy.eqW_void_void_branchEntropy_collapse
+
+-- HD-DB-14: the enumerated equality-mode certificate is complete at its stated scope.
+#check @ObservationBoundary.Meta.DistinctionBoundary.EqualityModeCertificate.five_mode_certificate_complete
+#print axioms ObservationBoundary.Meta.DistinctionBoundary.EqualityModeCertificate.five_mode_certificate_complete
+
+-- HD-DB-15: payload-discarding covering transport cannot be payload-faithful.
+#check @ObservationBoundary.Meta.SafeStep.FaithfulnessNoGo.not_payloadFaithful_of_covers
+#print axioms ObservationBoundary.Meta.SafeStep.FaithfulnessNoGo.not_payloadFaithful_of_covers
+
+-- HD-DB-16: domain exclusion and license rejection form a disjoint sum.
+#check @ObservationBoundary.Meta.LicensedBoundaryCalculus.PartialLicensedReductionMorphism.nonAdmittedRawEdge_equiv_domainExcluded_sum_licenseRejected
+#check @ObservationBoundary.Meta.LicensedBoundaryCalculus.PartialLicensedReductionMorphism.state_domain_edge_defects_disjoint
+#print axioms ObservationBoundary.Meta.LicensedBoundaryCalculus.PartialLicensedReductionMorphism.nonAdmittedRawEdge_equiv_domainExcluded_sum_licenseRejected
+#print axioms ObservationBoundary.Meta.LicensedBoundaryCalculus.PartialLicensedReductionMorphism.state_domain_edge_defects_disjoint
+
+-- HD-DB-17: semantic profile coordinates are tied to an adequacy certificate.
+#check @ObservationBoundary.Meta.LicensedBoundaryCalculus.SemanticAdequacyCertificate.terminalMultiplicity_eq_alternative_card
+#check @ObservationBoundary.Meta.LicensedBoundaryCalculus.KO7DistinctionAdapter.ko7_raw_semantic_adequacy_fixture
+#check @ObservationBoundary.Meta.LicensedBoundaryCalculus.TerminalSupportCollapse.value_nonneg
+#print axioms ObservationBoundary.Meta.LicensedBoundaryCalculus.SemanticAdequacyCertificate.terminalMultiplicity_eq_alternative_card
+#print axioms ObservationBoundary.Meta.LicensedBoundaryCalculus.KO7DistinctionAdapter.ko7_raw_semantic_adequacy_fixture
+#print axioms ObservationBoundary.Meta.LicensedBoundaryCalculus.TerminalSupportCollapse.value_nonneg
+
+-- HD-DB-18: structural composition is universal; semantic composition needs a domain law.
+#check @ObservationBoundary.Meta.LicensedBoundaryCalculus.PartialLicensedReductionMorphism.structural_composition_universal
+#check @ObservationBoundary.Meta.LicensedBoundaryCalculus.KO7DistinctionAdapter.no_universal_semantic_composer_without_domain_law
+#print axioms ObservationBoundary.Meta.LicensedBoundaryCalculus.PartialLicensedReductionMorphism.structural_composition_universal
+#print axioms ObservationBoundary.Meta.LicensedBoundaryCalculus.KO7DistinctionAdapter.no_universal_semantic_composer_without_domain_law
+
+end ObservationBoundary.Test.HallucinationDetectionOrientationDistinctionClaimReach

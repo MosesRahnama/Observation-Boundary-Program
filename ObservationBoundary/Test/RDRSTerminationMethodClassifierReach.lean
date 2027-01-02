@@ -1,0 +1,8 @@
+import ObservationBoundary.Meta.RDRSTerminationMethodClassifier
+
+namespace ObservationBoundary.Test.RDRSTerminationMethodClassifierReach
+
+#check @ObservationBoundary.RDRSTerminationMethodClassifier.supersededBy
+#check @ObservationBoundary.RDRSTerminationMethodClassifier.rdrs_termination_method_classifier_shim_marker
+
+end ObservationBoundary.Test.RDRSTerminationMethodClassifierReach

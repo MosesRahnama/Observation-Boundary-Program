@@ -1,0 +1,100 @@
+import ObservationBoundary.Meta.Methods.OrientationClosure.ObserverRanks
+
+/-!
+# ObserverRanks reach and axiom check
+
+Paired declaration reach and axiom checks for `ObserverRanks.lean`.
+-/
+
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.ObservedStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.ObservedStep
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.ObservedRev
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.ObservedRev
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.FactoredRank
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.FactoredRank
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.factoredRank_observed
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.factoredRank_observed
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.observedRev_wellFounded_of_factoredRank
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.observedRev_wellFounded_of_factoredRank
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.identity_factoredRank_of_observedRev_wellFounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.identity_factoredRank_of_observedRev_wellFounded
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.observedRev_wellFounded_iff_identity_rank
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.observedRev_wellFounded_iff_identity_rank
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.factoredRank_refines
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.factoredRank_refines
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.Steps
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.Steps
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatRank
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatRank
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatFactoredRank
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatFactoredRank
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.natFactoredRank_bounds_observed_paths
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.natFactoredRank_bounds_observed_paths
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.pullbackNatRank
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.pullbackNatRank
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.TopCountdown
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.TopCountdown
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.TopCountdownStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.TopCountdownStep
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.topCountdown_node_acc
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.topCountdown_node_acc
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.topCountdown_top_acc
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.topCountdown_top_acc
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.topCountdown_reverse_wellFounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.topCountdown_reverse_wellFounded
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.topCountdown_node_steps_zero
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.topCountdown_node_steps_zero
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.topCountdown_top_steps_zero
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.topCountdown_top_steps_zero
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.topCountdown_no_natRank
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.topCountdown_no_natRank
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.observedStep_id_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.observedStep_id_iff
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.observed_wellFounded_does_not_imply_nat_height
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.observed_wellFounded_does_not_imply_nat_height
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.Steps.refl
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.Steps.refl
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.Steps.cons
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.Steps.cons
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatRank.mk
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatRank.mk
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatRank.rank
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatRank.rank
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatRank.decreases
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatRank.decreases
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.TopCountdown.top
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.TopCountdown.top
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.TopCountdown.node
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.TopCountdown.node
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.TopCountdownStep.fromTop
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.TopCountdownStep.fromTop
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.TopCountdownStep.down
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.TopCountdownStep.down
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatRank.bounds_steps
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatRank.bounds_steps
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.BoundedHeights
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.BoundedHeights
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.natRank_iff_boundedHeights
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.natRank_iff_boundedHeights
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.natFactoredRank_iff_boundedHeights
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.natFactoredRank_iff_boundedHeights
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatRank.scale
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatRank.scale
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatRank.scale_same_order
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.NatRank.scale_same_order
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.countdownNatRank
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.countdownNatRank
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.rescaled_rank_control
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.rescaled_rank_control
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.TwoChainStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.TwoChainStep
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.twoChainObserver
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.twoChainObserver
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.twoChainStep_reverse_wellFounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.twoChainStep_reverse_wellFounded
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.twoChain_observation_cycle
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.twoChain_observation_cycle
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.twoChain_no_factoredRank
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.twoChain_no_factoredRank
+#check @ObservationBoundary.Methods.OrientationClosure.ObserverRanks.collapsed_observer_self_loop
+#print axioms ObservationBoundary.Methods.OrientationClosure.ObserverRanks.collapsed_observer_self_loop

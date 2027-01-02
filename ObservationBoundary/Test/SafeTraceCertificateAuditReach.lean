@@ -1,0 +1,44 @@
+import ObservationBoundary.Meta.SafeTrace_CertificateAudit
+
+namespace SafeTraceCertificateAuditReach
+
+open ObservationBoundary.Trace
+open ObservationBoundary.SafeTraceCertificateAudit
+open ObservationBoundary.SafeTraceComplexityBridge
+open ObservationBoundary.SafeTraceTripleLexExactness
+open ObservationBoundary.StepDuplicating.StepDuplicatingSchema
+open ObservationBoundary.StepDuplicating.StepDuplicatingSchema.BaseDuplicatingSystem
+open MetaSN_KO7
+
+#check SafeTraceCertificateAuditRow
+#check safeTraceCertificateAuditRows
+#check SafeTraceExternalizedRecoveryEvidence
+#check SafeTraceCertificateAuditRowEvidence
+#check safeTraceCertificateAuditRows_length
+#check safeTraceCertificateAuditRows_nodup
+#check safeTraceCertificateAuditRows_mem_iff
+#check safeTraceCertificateAuditRows_complete
+#check safeTraceCertificateAudit_row_projects_evidence
+#check SafeTraceCertificateAuditCatalog
+#check safe_trace_certificate_audit_catalog
+#check safeTraceCertificateAudit_catalog_projects_evidence
+
+example : safeTraceCertificateAuditRows.length = 8 :=
+  safeTraceCertificateAuditRows_length
+
+example : safeTraceCertificateAuditRows.Nodup :=
+  safeTraceCertificateAuditRows_nodup
+
+example (row : SafeTraceCertificateAuditRow) :
+    row ∈ safeTraceCertificateAuditRows :=
+  safeTraceCertificateAuditRows_complete row
+
+example : SafeTraceCertificateAuditCatalog :=
+  safe_trace_certificate_audit_catalog
+
+example (row : SafeTraceCertificateAuditRow) :
+    SafeTraceCertificateAuditRowEvidence row :=
+  safeTraceCertificateAudit_catalog_projects_evidence
+    safe_trace_certificate_audit_catalog row
+
+end SafeTraceCertificateAuditReach

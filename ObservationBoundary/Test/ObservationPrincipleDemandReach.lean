@@ -1,0 +1,16 @@
+import ObservationBoundary.Meta.BoundaryObserver.ObservationPrincipleDemand
+
+set_option autoImplicit false
+set_option pp.fullNames true
+set_option pp.universes true
+
+/-! Declaration and axiom checks for every theorem of the module of demand and annotation sentences. -/
+
+#check @ObservationBoundary.Meta.BoundaryObserver.ObservationPrincipleDemand.booleanFamily_nonempty_iff
+#print axioms ObservationBoundary.Meta.BoundaryObserver.ObservationPrincipleDemand.booleanFamily_nonempty_iff
+#check @ObservationBoundary.Meta.BoundaryObserver.ObservationPrincipleDemand.licensed_selector_least_alphabet_of_finite
+#print axioms ObservationBoundary.Meta.BoundaryObserver.ObservationPrincipleDemand.licensed_selector_least_alphabet_of_finite
+#check @ObservationBoundary.Meta.BoundaryObserver.ObservationPrincipleDemand.annotatedPayload_relabel_comm
+#print axioms ObservationBoundary.Meta.BoundaryObserver.ObservationPrincipleDemand.annotatedPayload_relabel_comm
+#check @ObservationBoundary.Meta.BoundaryObserver.ObservationPrincipleDemand.no_morphism_trace_only_certificateFloor
+#print axioms ObservationBoundary.Meta.BoundaryObserver.ObservationPrincipleDemand.no_morphism_trace_only_certificateFloor

@@ -1,0 +1,22 @@
+import ObservationBoundary.Meta.OperationalInexpressibility.LiftUniversalProperty
+
+/-! Reach and axiom check for the `
+LiftUniversalProperty
+` module. Permanent. -/
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.LiftUniversalProperty.jointPair_greatest_licensingRefinement
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.LiftUniversalProperty.jointPair_greatest_licensingRefinement
+#check @ObservationBoundary.Meta.OperationalInexpressibility.LiftUniversalProperty.observerKernel_eq_of_universal
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.LiftUniversalProperty.observerKernel_eq_of_universal
+#check @ObservationBoundary.Meta.OperationalInexpressibility.LiftUniversalProperty.no_greatest_licensedOn_of_collision
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.LiftUniversalProperty.no_greatest_licensedOn_of_collision
+
+/-! ## Complete public-surface reach and axiom parity -/
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.LiftUniversalProperty.licensingRefinement_iff_kernel_le
+#check @ObservationBoundary.Meta.OperationalInexpressibility.LiftUniversalProperty.exists_greatest_licensedOn_iff
+#check @ObservationBoundary.Meta.OperationalInexpressibility.LiftUniversalProperty.twoVoids_no_greatest_refusal
+
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.LiftUniversalProperty.licensingRefinement_iff_kernel_le
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.LiftUniversalProperty.exists_greatest_licensedOn_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.LiftUniversalProperty.twoVoids_no_greatest_refusal

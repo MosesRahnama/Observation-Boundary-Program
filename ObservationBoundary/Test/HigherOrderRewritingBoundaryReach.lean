@@ -1,0 +1,82 @@
+import ObservationBoundary.Meta.HigherOrderRewriting_Boundary
+
+namespace HigherOrderRewritingBoundaryReach
+
+open ObservationBoundary
+
+#check ObservationBoundary.HigherOrderRewritingSyntax.SharingMode
+#check ObservationBoundary.HigherOrderRewritingSyntax.BetaMode
+#check ObservationBoundary.HigherOrderRewritingSyntax.BinderMode
+#check ObservationBoundary.HigherOrderRewritingSyntax.PolicyClass
+#check ObservationBoundary.HigherOrderRewritingSyntax.TreeHO
+#check ObservationBoundary.HigherOrderRewritingSyntax.SharedHO
+#check ObservationBoundary.HigherOrderRewritingSyntax.ExplicitSharingHO
+#check ObservationBoundary.HigherOrderRewritingSyntax.BetaFreeHO
+#check ObservationBoundary.HigherOrderRewritingSyntax.BetaCompatibleStatus
+#check ObservationBoundary.HigherOrderRewritingSyntax.BinderFreeStatus
+#check ObservationBoundary.HigherOrderRewritingSyntax.BinderStatus
+#check ObservationBoundary.HigherOrderRewritingSyntax.treePolicy
+#check ObservationBoundary.HigherOrderRewritingSyntax.sharedPolicy
+#check ObservationBoundary.HigherOrderRewritingSyntax.explicitSharingPolicy
+#check ObservationBoundary.HigherOrderRewritingSyntax.betaCompatiblePolicy
+#check ObservationBoundary.HigherOrderRewritingSyntax.HOTerm
+#check ObservationBoundary.HigherOrderRewritingSyntax.ClosedFragment
+#check ObservationBoundary.HigherOrderRewritingSyntax.substitute
+#check ObservationBoundary.HigherOrderRewritingSyntax.Context
+#check ObservationBoundary.HigherOrderRewritingSyntax.Context.plug
+#check ObservationBoundary.HigherOrderRewritingSyntax.embedBoundaryHOTerm
+#check ObservationBoundary.HigherOrderRewritingSyntax.embedBoundaryHOTerm_closed
+#check ObservationBoundary.HigherOrderRewritingSyntax.embedSharedTerm
+#check ObservationBoundary.HigherOrderRewritingSyntax.embedSharedTerm_closed
+#check ObservationBoundary.HigherOrderRewritingSyntax.shared_recursor_shape_closed_fragment
+
+#check ObservationBoundary.HigherOrderRewritingBoundary.SharingAwareHO
+#check ObservationBoundary.HigherOrderRewritingBoundary.SubstitutionClosedHO
+#check ObservationBoundary.HigherOrderRewritingBoundary.ContextClosedHO
+#check ObservationBoundary.HigherOrderRewritingBoundary.RewriteStep
+#check ObservationBoundary.HigherOrderRewritingBoundary.PolicyCounter
+#check ObservationBoundary.HigherOrderRewritingBoundary.PolicyOrientsStep
+#check ObservationBoundary.HigherOrderRewritingBoundary.UnqualifiedHigherOrderRewritingLiftClaim
+#check ObservationBoundary.HigherOrderRewritingBoundary.PolicySubfamilyStatus
+#check ObservationBoundary.HigherOrderRewritingBoundary.policySubfamilyStatus
+#check ObservationBoundary.HigherOrderRewritingBoundary.boundary_policy_counter_embed
+#check ObservationBoundary.HigherOrderRewritingBoundary.explicit_policy_counter_embedSharedTerm
+#check ObservationBoundary.HigherOrderRewritingBoundary.boundary_step_embeds
+#check ObservationBoundary.HigherOrderRewritingBoundary.shared_step_embeds_explicit
+#check ObservationBoundary.HigherOrderRewritingBoundary.shared_policy_counter_orients_step
+#check ObservationBoundary.HigherOrderRewritingBoundary.explicit_sharing_counter_orients_step
+#check ObservationBoundary.HigherOrderRewritingBoundary.explicit_policy_counter_orients_embedded_step
+#check ObservationBoundary.HigherOrderRewritingBoundary.catalog_transports_restricted_fragment
+#check ObservationBoundary.HigherOrderRewritingBoundary.catalog_transports_shared_counterexample
+#check ObservationBoundary.HigherOrderRewritingBoundary.catalog_transports_no_sharing_boundary
+#check ObservationBoundary.HigherOrderRewritingBoundary.explicit_sharing_fragment_recovers_counterexample
+#check ObservationBoundary.HigherOrderRewritingBoundary.shared_policy_blocks_unqualified_higher_order_rewriting_lift
+
+example : ObservationBoundary.HigherOrderRewritingBoundary.PolicySubfamilyStatus :=
+  ObservationBoundary.HigherOrderRewritingBoundary.policySubfamilyStatus
+
+example : ObservationBoundary.HigherOrderRewritingSyntax.TreeHO
+    ObservationBoundary.HigherOrderRewritingSyntax.treePolicy :=
+  ObservationBoundary.HigherOrderRewritingBoundary.policySubfamilyStatus.treeSubfamily
+
+example : ObservationBoundary.HigherOrderRewritingBoundary.SharingAwareHO
+    ObservationBoundary.HigherOrderRewritingSyntax.sharedPolicy :=
+  ObservationBoundary.HigherOrderRewritingBoundary.policySubfamilyStatus.sharedSharingAware
+
+example (b s n : ObservationBoundary.SharingBarrierLift.SharedTerm) :
+    ObservationBoundary.HigherOrderRewritingBoundary.PolicyCounter
+      ObservationBoundary.HigherOrderRewritingSyntax.explicitSharingPolicy
+      (ObservationBoundary.HigherOrderRewritingSyntax.embedSharedTerm
+        (ObservationBoundary.SharingBarrierLift.SharedTerm.shareApp s
+          (ObservationBoundary.SharingBarrierLift.SharedTerm.recur b s n))) <
+    ObservationBoundary.HigherOrderRewritingBoundary.PolicyCounter
+      ObservationBoundary.HigherOrderRewritingSyntax.explicitSharingPolicy
+      (ObservationBoundary.HigherOrderRewritingSyntax.embedSharedTerm
+        (ObservationBoundary.SharingBarrierLift.SharedTerm.recur b s
+          (ObservationBoundary.SharingBarrierLift.SharedTerm.succ n))) :=
+  ObservationBoundary.HigherOrderRewritingBoundary.explicit_sharing_fragment_recovers_counterexample b s n
+
+example : ¬ ObservationBoundary.HigherOrderRewritingBoundary.UnqualifiedHigherOrderRewritingLiftClaim :=
+  ObservationBoundary.HigherOrderRewritingBoundary.shared_policy_blocks_unqualified_higher_order_rewriting_lift
+
+end HigherOrderRewritingBoundaryReach

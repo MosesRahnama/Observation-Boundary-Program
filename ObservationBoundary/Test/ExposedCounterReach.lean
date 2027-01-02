@@ -1,0 +1,42 @@
+import ObservationBoundary.Meta.Methods.OrientationClosure.ExposedCounter
+
+set_option autoImplicit false
+
+#check ObservationBoundary.Methods.OrientationClosure.ExposedCounter.vanishes_iff
+#check ObservationBoundary.Methods.OrientationClosure.ExposedCounter.maximum_prefix
+#check ObservationBoundary.Methods.OrientationClosure.ExposedCounter.least_counter
+#check ObservationBoundary.Methods.OrientationClosure.ExposedCounter.minimal_marked
+#check ObservationBoundary.Methods.OrientationClosure.ExposedCounter.shifted_counterexample
+#check ObservationBoundary.Methods.OrientationClosure.ExposedCounter.calls_iff
+#check ObservationBoundary.Methods.OrientationClosure.ExposedCounter.new_call_rank
+#check ObservationBoundary.Methods.OrientationClosure.ExposedCounter.termination_via_new_calls
+
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.vanishes
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.exposed
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.Admissible
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.Calibrated
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.preserve
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.calibrated
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.lift
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.vanishes_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.attained
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.weak_path
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.prefix_bound
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.maximum_prefix
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.least_counter
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.improves_linear
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.Linked
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.linked_of_admissible
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.calibrated_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.all_admissible_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.terminates_with_any
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.termination_is_not_membership
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.shifted_counterexample
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.decoder_ge
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.minimal_marked
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.ComparesCalls
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.compares_calls
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.calls_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.new_call_rank
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.cost
+#print axioms ObservationBoundary.Methods.OrientationClosure.ExposedCounter.termination_via_new_calls

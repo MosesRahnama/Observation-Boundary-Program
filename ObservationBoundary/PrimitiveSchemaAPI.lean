@@ -1,0 +1,24 @@
+import ObservationBoundary.Meta.StepDuplicatingSchema
+import ObservationBoundary.Meta.FreeStepDuplicatingSyntax
+import ObservationBoundary.Meta.TextbookDupInstance
+import ObservationBoundary.Meta.DependencyPairs_Fragment
+import ObservationBoundary.Meta.GraphPathExtraction
+import ObservationBoundary.Meta.FiniteGraphReachability
+import ObservationBoundary.Meta.FiniteGraphSCC
+import ObservationBoundary.Meta.SchemaCanonicalTrace
+import ObservationBoundary.Meta.SchemaConfessionDominance
+import ObservationBoundary.Meta.SchemaOffsetAndWrapper
+import ObservationBoundary.Meta.SchemaNormMismatch
+import ObservationBoundary.Meta.SchemaSeedCarrierFactorization
+import ObservationBoundary.Meta.SchemaForgettingWitness
+import ObservationBoundary.Meta.SchemaOperationalIncompleteness
+import ObservationBoundary.Meta.SchemaWitnessOrder
+import ObservationBoundary.Meta.EscapeTrichotomy_Schema
+
+/-!
+# Primitive Schema API
+
+## Formal Scope
+
+This file re-exports the listed schema-oriented modules.
+-/

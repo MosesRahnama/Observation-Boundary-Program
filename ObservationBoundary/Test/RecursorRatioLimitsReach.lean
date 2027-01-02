@@ -1,0 +1,13 @@
+import ObservationBoundary.Meta.OperationalInexpressibility.RecursorRatioLimits
+
+/-! Full reach and axiom coverage for the `RecursorRatioLimits` module. Permanent. -/
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.RecursorRatioLimits.two_mul_conMassR_one
+#check @ObservationBoundary.Meta.OperationalInexpressibility.RecursorRatioLimits.conMassR_one_div_sq
+#check @ObservationBoundary.Meta.OperationalInexpressibility.RecursorRatioLimits.tendsto_conMassR_one_div_sq
+#check @ObservationBoundary.Meta.OperationalInexpressibility.RecursorRatioLimits.inefficiencyCoefficient_odd_index_ge
+
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.RecursorRatioLimits.two_mul_conMassR_one
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.RecursorRatioLimits.conMassR_one_div_sq
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.RecursorRatioLimits.tendsto_conMassR_one_div_sq
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.RecursorRatioLimits.inefficiencyCoefficient_odd_index_ge

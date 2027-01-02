@@ -1,0 +1,28 @@
+import ObservationBoundary.Meta.Methods.OrientationClosure.SeparableSlopes
+
+/-! # SeparableSlopes reach and axiom check -/
+
+#check @ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.sepDiff
+#print axioms ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.sepDiff
+#check @ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.sepDiff_eq_normal
+#print axioms ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.sepDiff_eq_normal
+#check @ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.orientsSucc_iff_sepDiff
+#print axioms ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.orientsSucc_iff_sepDiff
+#check @ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.orientsSucc_zero_step
+#print axioms ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.orientsSucc_zero_step
+#check @ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.orientsSucc_of_zero_and_step
+#print axioms ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.orientsSucc_of_zero_and_step
+#check @ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.monomialCounterPoly
+#print axioms ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.monomialCounterPoly
+#check @ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.separableSum
+#print axioms ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.separableSum
+#check @ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.separableSum_cons
+#print axioms ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.separableSum_cons
+#check @ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.separableSum_eq_sepDiff
+#print axioms ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.separableSum_eq_sepDiff
+#check @ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.residual_two_sided
+#print axioms ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.residual_two_sided
+#check @ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.ResidualGoal
+#print axioms ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.ResidualGoal
+#check @ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.residualGoal_iff_orientsSucc
+#print axioms ObservationBoundary.Methods.OrientationClosure.SeparableSlopes.residualGoal_iff_orientsSucc

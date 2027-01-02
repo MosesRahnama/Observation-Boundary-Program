@@ -1,0 +1,75 @@
+import ObservationBoundary.Meta.ReverseMath.RCA0Derivations
+
+/-! Full reach and axiom coverage for the `RCA0Derivations` module. Permanent. -/
+
+#check @ObservationBoundary.ReverseMath.axSuccInj
+#check @ObservationBoundary.ReverseMath.axAddSucc
+#check @ObservationBoundary.ReverseMath.axMulZero
+#check @ObservationBoundary.ReverseMath.axMulSucc
+#check @ObservationBoundary.ReverseMath.axNotLtZero
+#check @ObservationBoundary.ReverseMath.axLtSuccIff
+#check @ObservationBoundary.ReverseMath.rca0SimpsonBasic
+#check @ObservationBoundary.ReverseMath.numberRelativizedSimpsonArithmetic
+#check @ObservationBoundary.ReverseMath.IND
+#check @ObservationBoundary.ReverseMath.IsBoundedQ
+#check @ObservationBoundary.ReverseMath.IsBoundedQ.falsum
+#check @ObservationBoundary.ReverseMath.IsBoundedQ.equal
+#check @ObservationBoundary.ReverseMath.IsBoundedQ.rel
+#check @ObservationBoundary.ReverseMath.IsBoundedQ.imp
+#check @ObservationBoundary.ReverseMath.IsBoundedQ.ex_bounded
+#check @ObservationBoundary.ReverseMath.IsBoundedQ.not
+#check @ObservationBoundary.ReverseMath.IsBoundedQ.inf
+#check @ObservationBoundary.ReverseMath.IsBoundedQ.sup
+#check @ObservationBoundary.ReverseMath.IsBoundedQ.iff
+#check @ObservationBoundary.ReverseMath.boundedZeroOrSuccPredecessorBody
+#check @ObservationBoundary.ReverseMath.indFormulaZeroOrSucc
+#check @ObservationBoundary.ReverseMath.indFormulaLtIrrefl
+#check @ObservationBoundary.ReverseMath.isBoundedQ_indFormulaZeroOrSucc
+#check @ObservationBoundary.ReverseMath.isBoundedQ_indFormulaLtIrrefl
+#check @ObservationBoundary.ReverseMath.simpsonArithmetic_derives_axLtSucc
+#check @ObservationBoundary.ReverseMath.derivableFO_of_subtheory
+#check @ObservationBoundary.ReverseMath.zeroOrSuccInductionFragment
+#check @ObservationBoundary.ReverseMath.zeroOrSuccInductionFragment_derives_axLtSucc
+#check @ObservationBoundary.ReverseMath.zeroOrSuccInductionFragment_derives_axZeroOrSucc
+#check @ObservationBoundary.ReverseMath.axZeroOrSucc_derivable_of_contains
+#check @ObservationBoundary.ReverseMath.zeroOrSuccInductionFragment_derives_numberPredecessorDescent
+#check @ObservationBoundary.ReverseMath.numberPredecessorDescent_derivable_of_contains
+#check @ObservationBoundary.ReverseMath.numberRelativizedBoundedInductionTheory
+#check @ObservationBoundary.ReverseMath.zeroOrSuccInductionFragment_subset_boundedInductionTheory
+#check @ObservationBoundary.ReverseMath.boundedInductionTheory_derives_numberPredecessorDescent
+
+#print axioms ObservationBoundary.ReverseMath.axSuccInj
+#print axioms ObservationBoundary.ReverseMath.axAddSucc
+#print axioms ObservationBoundary.ReverseMath.axMulZero
+#print axioms ObservationBoundary.ReverseMath.axMulSucc
+#print axioms ObservationBoundary.ReverseMath.axNotLtZero
+#print axioms ObservationBoundary.ReverseMath.axLtSuccIff
+#print axioms ObservationBoundary.ReverseMath.rca0SimpsonBasic
+#print axioms ObservationBoundary.ReverseMath.numberRelativizedSimpsonArithmetic
+#print axioms ObservationBoundary.ReverseMath.IND
+#print axioms ObservationBoundary.ReverseMath.IsBoundedQ
+#print axioms ObservationBoundary.ReverseMath.IsBoundedQ.falsum
+#print axioms ObservationBoundary.ReverseMath.IsBoundedQ.equal
+#print axioms ObservationBoundary.ReverseMath.IsBoundedQ.rel
+#print axioms ObservationBoundary.ReverseMath.IsBoundedQ.imp
+#print axioms ObservationBoundary.ReverseMath.IsBoundedQ.ex_bounded
+#print axioms ObservationBoundary.ReverseMath.IsBoundedQ.not
+#print axioms ObservationBoundary.ReverseMath.IsBoundedQ.inf
+#print axioms ObservationBoundary.ReverseMath.IsBoundedQ.sup
+#print axioms ObservationBoundary.ReverseMath.IsBoundedQ.iff
+#print axioms ObservationBoundary.ReverseMath.boundedZeroOrSuccPredecessorBody
+#print axioms ObservationBoundary.ReverseMath.indFormulaZeroOrSucc
+#print axioms ObservationBoundary.ReverseMath.indFormulaLtIrrefl
+#print axioms ObservationBoundary.ReverseMath.isBoundedQ_indFormulaZeroOrSucc
+#print axioms ObservationBoundary.ReverseMath.isBoundedQ_indFormulaLtIrrefl
+#print axioms ObservationBoundary.ReverseMath.simpsonArithmetic_derives_axLtSucc
+#print axioms ObservationBoundary.ReverseMath.derivableFO_of_subtheory
+#print axioms ObservationBoundary.ReverseMath.zeroOrSuccInductionFragment
+#print axioms ObservationBoundary.ReverseMath.zeroOrSuccInductionFragment_derives_axLtSucc
+#print axioms ObservationBoundary.ReverseMath.zeroOrSuccInductionFragment_derives_axZeroOrSucc
+#print axioms ObservationBoundary.ReverseMath.axZeroOrSucc_derivable_of_contains
+#print axioms ObservationBoundary.ReverseMath.zeroOrSuccInductionFragment_derives_numberPredecessorDescent
+#print axioms ObservationBoundary.ReverseMath.numberPredecessorDescent_derivable_of_contains
+#print axioms ObservationBoundary.ReverseMath.numberRelativizedBoundedInductionTheory
+#print axioms ObservationBoundary.ReverseMath.zeroOrSuccInductionFragment_subset_boundedInductionTheory
+#print axioms ObservationBoundary.ReverseMath.boundedInductionTheory_derives_numberPredecessorDescent

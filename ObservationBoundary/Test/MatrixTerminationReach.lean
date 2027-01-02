@@ -1,0 +1,1149 @@
+/-
+Copyright (c) 2026 Moses Rahnama. All rights reserved.
+Source-available; see the file LICENSE. Free for individual research;
+departmental academic use and commercial use require a paid license.
+Authors: Moses Rahnama
+-/
+import ObservationBoundary.Meta.MatrixTermination.AnyDimension
+import ObservationBoundary.Meta.MatrixTermination.AnyDimensionReduction
+import ObservationBoundary.Meta.MatrixTermination.ArcticMatrices
+import ObservationBoundary.Meta.MatrixTermination.ArcticStringRemoval
+import ObservationBoundary.Meta.MatrixTermination.ArithmeticConsequences
+import ObservationBoundary.Meta.MatrixTermination.BinaryCheck
+import ObservationBoundary.Meta.MatrixTermination.CoefficientDomain
+import ObservationBoundary.Meta.MatrixTermination.CofinalExponential
+import ObservationBoundary.Meta.MatrixTermination.DPRM.Acceptance
+import ObservationBoundary.Meta.MatrixTermination.DPRM.Arithmetic
+import ObservationBoundary.Meta.MatrixTermination.DPRM.Code
+import ObservationBoundary.Meta.MatrixTermination.DPRM.Machine
+import ObservationBoundary.Meta.MatrixTermination.DPRM.Packing
+import ObservationBoundary.Meta.MatrixTermination.ExactForms
+import ObservationBoundary.Meta.MatrixTermination.ExpTwoVariables
+import ObservationBoundary.Meta.MatrixTermination.FiniteQuotient
+import ObservationBoundary.Meta.MatrixTermination.FiveStringRules
+import ObservationBoundary.Meta.MatrixTermination.FiveStringRulesModel
+import ObservationBoundary.Meta.MatrixTermination.FixedAlphabet28
+import ObservationBoundary.Meta.MatrixTermination.FixedDimension
+import ObservationBoundary.Meta.MatrixTermination.FixedDimensionReduction
+import ObservationBoundary.Meta.MatrixTermination.GeneralEquations
+import ObservationBoundary.Meta.MatrixTermination.GivenInterpretation
+import ObservationBoundary.Meta.MatrixTermination.InterpretationExamples
+import ObservationBoundary.Meta.MatrixTermination.NumberAlgebras
+import ObservationBoundary.Meta.MatrixTermination.ObservationLimit
+import ObservationBoundary.Meta.MatrixTermination.OneRule
+import ObservationBoundary.Meta.MatrixTermination.OneRuleExponential
+import ObservationBoundary.Meta.MatrixTermination.OneRuleFieldPolynomial
+import ObservationBoundary.Meta.MatrixTermination.OneRuleFractions
+import ObservationBoundary.Meta.MatrixTermination.OneRulePolynomial
+import ObservationBoundary.Meta.MatrixTermination.OneStringRule
+import ObservationBoundary.Meta.MatrixTermination.OneTermRuleExponential
+import ObservationBoundary.Meta.MatrixTermination.PlaceComparison
+import ObservationBoundary.Meta.MatrixTermination.PolynomiallyOriented
+import ObservationBoundary.Meta.MatrixTermination.PositiveEncoding
+import ObservationBoundary.Meta.MatrixTermination.PositiveSolvability
+import ObservationBoundary.Meta.MatrixTermination.Problem28
+import ObservationBoundary.Meta.MatrixTermination.Problem28Observer
+import ObservationBoundary.Meta.MatrixTermination.QueueMachine
+import ObservationBoundary.Meta.MatrixTermination.QueueMachineHalting
+import ObservationBoundary.Meta.MatrixTermination.RationalChain
+import ObservationBoundary.Meta.MatrixTermination.RationalPlane
+import ObservationBoundary.Meta.MatrixTermination.RationalReduction
+import ObservationBoundary.Meta.MatrixTermination.RationalSystem
+import ObservationBoundary.Meta.MatrixTermination.RationalSystemModel
+import ObservationBoundary.Meta.MatrixTermination.RecordLoss
+import ObservationBoundary.Meta.MatrixTermination.RecordSelection
+import ObservationBoundary.Meta.MatrixTermination.RunArcticRemoval
+import ObservationBoundary.Meta.MatrixTermination.RunArcticStrings
+import ObservationBoundary.Meta.MatrixTermination.RunCells
+import ObservationBoundary.Meta.MatrixTermination.RunEquations
+import ObservationBoundary.Meta.MatrixTermination.RunObserver
+import ObservationBoundary.Meta.MatrixTermination.RunPasses
+import ObservationBoundary.Meta.MatrixTermination.RunPolynomial
+import ObservationBoundary.Meta.MatrixTermination.RunRanks
+import ObservationBoundary.Meta.MatrixTermination.RunReduction
+import ObservationBoundary.Meta.MatrixTermination.RunRemoval
+import ObservationBoundary.Meta.MatrixTermination.RunStrings
+import ObservationBoundary.Meta.MatrixTermination.RunStringsReduction
+import ObservationBoundary.Meta.MatrixTermination.RunTriangular
+import ObservationBoundary.Meta.MatrixTermination.RunWords
+import ObservationBoundary.Meta.MatrixTermination.StatementForms
+import ObservationBoundary.Meta.MatrixTermination.StringExponentialReduction
+import ObservationBoundary.Meta.MatrixTermination.StringFieldPolynomial
+import ObservationBoundary.Meta.MatrixTermination.StringFieldSystems
+import ObservationBoundary.Meta.MatrixTermination.StringFixedDimension
+import ObservationBoundary.Meta.MatrixTermination.StringFixedReduction
+import ObservationBoundary.Meta.MatrixTermination.StringLinearSystem
+import ObservationBoundary.Meta.MatrixTermination.StringPolynomialReduction
+import ObservationBoundary.Meta.MatrixTermination.StringRewriting
+import ObservationBoundary.Meta.MatrixTermination.StringRewritingReduction
+import ObservationBoundary.Meta.MatrixTermination.StringTransfer
+import ObservationBoundary.Meta.MatrixTermination.StringTransferReduction
+import ObservationBoundary.Meta.MatrixTermination.ThreeStringRules
+import ObservationBoundary.Meta.MatrixTermination.TieNaturalPolynomials
+import ObservationBoundary.Meta.MatrixTermination.TieStringRules
+import ObservationBoundary.Meta.MatrixTermination.TriangularGrowth
+import ObservationBoundary.Meta.MatrixTermination.TwoExponentialRules
+import ObservationBoundary.Meta.MatrixTermination.TwoRulePolynomials
+import ObservationBoundary.Meta.MatrixTermination.TwoStringRules
+import ObservationBoundary.Meta.MatrixTermination.UnaryRules28
+
+/-!
+# Declaration and axiom checks for the matrix interpretations
+
+One `#check @` and one `#print axioms` for each declaration that the claim index of the paper
+"Orientation by Matrix Interpretations Is Undecidable" names.
+-/
+
+set_option autoImplicit false
+
+#check @ObservationBoundary.Meta.MatrixTermination.Interpretation.isMonotone_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.Interpretation.isMonotone_iff
+#check @ObservationBoundary.Meta.MatrixTermination.Interpretation.orients_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.Interpretation.orients_iff
+#check @ObservationBoundary.Meta.MatrixTermination.front_matB
+#print axioms ObservationBoundary.Meta.MatrixTermination.front_matB
+#check @ObservationBoundary.Meta.MatrixTermination.front_of_orients
+#print axioms ObservationBoundary.Meta.MatrixTermination.front_of_orients
+#check @ObservationBoundary.Meta.MatrixTermination.tau_orients_of_solution
+#print axioms ObservationBoundary.Meta.MatrixTermination.tau_orients_of_solution
+#check @ObservationBoundary.Meta.MatrixTermination.ruleT_quad
+#print axioms ObservationBoundary.Meta.MatrixTermination.ruleT_quad
+#check @ObservationBoundary.Meta.MatrixTermination.tquadApp_strictMono
+#print axioms ObservationBoundary.Meta.MatrixTermination.tquadApp_strictMono
+#check @ObservationBoundary.Meta.MatrixTermination.isRule_of_tquad
+#print axioms ObservationBoundary.Meta.MatrixTermination.isRule_of_tquad
+#check @ObservationBoundary.Meta.MatrixTermination.units_conjugate
+#print axioms ObservationBoundary.Meta.MatrixTermination.units_conjugate
+#check @ObservationBoundary.Meta.MatrixTermination.scalar_of_commute
+#print axioms ObservationBoundary.Meta.MatrixTermination.scalar_of_commute
+#check @ObservationBoundary.Meta.MatrixTermination.solution_of_matrices
+#print axioms ObservationBoundary.Meta.MatrixTermination.solution_of_matrices
+#check @ObservationBoundary.Meta.MatrixTermination.tau_fixed_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.tau_fixed_iff
+#check @ObservationBoundary.Meta.MatrixTermination.tau_fixed_monotone_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.tau_fixed_monotone_iff
+#check @ObservationBoundary.Meta.MatrixTermination.fixedCode_primrec
+#print axioms ObservationBoundary.Meta.MatrixTermination.fixedCode_primrec
+#check @ObservationBoundary.Meta.MatrixTermination.fixedCode_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.fixedCode_iff
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_fixed
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_fixed
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_fixed_monotone
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_fixed_monotone
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.shiftedWord
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.shiftedWord
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.shiftedSum
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.shiftedSum
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.shifted_value
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.shifted_value
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.shifted_primrec
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.shifted_primrec
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.positive_to_natural
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.positive_to_natural
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.natural_undecidable
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.natural_undecidable
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.fixed_dimension
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.fixed_dimension
+#check @ObservationBoundary.Meta.MatrixTermination.reaches_of_eval
+#print axioms ObservationBoundary.Meta.MatrixTermination.reaches_of_eval
+#check @ObservationBoundary.Meta.MatrixTermination.exists_queue_machine
+#print axioms ObservationBoundary.Meta.MatrixTermination.exists_queue_machine
+#check @ObservationBoundary.Meta.MatrixTermination.run_in_monoid
+#print axioms ObservationBoundary.Meta.MatrixTermination.run_in_monoid
+#check @ObservationBoundary.Meta.MatrixTermination.idem_nonneg
+#print axioms ObservationBoundary.Meta.MatrixTermination.idem_nonneg
+#check @ObservationBoundary.Meta.MatrixTermination.start_ne_zero
+#print axioms ObservationBoundary.Meta.MatrixTermination.start_ne_zero
+#check @ObservationBoundary.Meta.MatrixTermination.reaches_of_front
+#print axioms ObservationBoundary.Meta.MatrixTermination.reaches_of_front
+#check @ObservationBoundary.Meta.MatrixTermination.reaches_of_orients
+#print axioms ObservationBoundary.Meta.MatrixTermination.reaches_of_orients
+#check @ObservationBoundary.Meta.MatrixTermination.solution_of_run
+#print axioms ObservationBoundary.Meta.MatrixTermination.solution_of_run
+#check @ObservationBoundary.Meta.MatrixTermination.orients_of_reaches_each
+#print axioms ObservationBoundary.Meta.MatrixTermination.orients_of_reaches_each
+#check @ObservationBoundary.Meta.MatrixTermination.orients_of_reaches
+#print axioms ObservationBoundary.Meta.MatrixTermination.orients_of_reaches
+#check @ObservationBoundary.Meta.MatrixTermination.run_dimension_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.run_dimension_iff
+#check @ObservationBoundary.Meta.MatrixTermination.no_algorithm_some_dimension
+#print axioms ObservationBoundary.Meta.MatrixTermination.no_algorithm_some_dimension
+#check @ObservationBoundary.Meta.MatrixTermination.merge_of_run
+#print axioms ObservationBoundary.Meta.MatrixTermination.merge_of_run
+#check @ObservationBoundary.Meta.MatrixTermination.valW_conv
+#print axioms ObservationBoundary.Meta.MatrixTermination.valW_conv
+#check @ObservationBoundary.Meta.MatrixTermination.StrConv.steps
+#print axioms ObservationBoundary.Meta.MatrixTermination.StrConv.steps
+#check @ObservationBoundary.Meta.MatrixTermination.cells_of_run
+#print axioms ObservationBoundary.Meta.MatrixTermination.cells_of_run
+#check @ObservationBoundary.Meta.MatrixTermination.probe_first_cell
+#print axioms ObservationBoundary.Meta.MatrixTermination.probe_first_cell
+#check @ObservationBoundary.Meta.MatrixTermination.final_undefined
+#print axioms ObservationBoundary.Meta.MatrixTermination.final_undefined
+#check @ObservationBoundary.Meta.MatrixTermination.runSys_ranked
+#print axioms ObservationBoundary.Meta.MatrixTermination.runSys_ranked
+#check @ObservationBoundary.Meta.MatrixTermination.triRemoval_of_cells
+#print axioms ObservationBoundary.Meta.MatrixTermination.triRemoval_of_cells
+#check @ObservationBoundary.Meta.MatrixTermination.unitRemoval_of_cells
+#print axioms ObservationBoundary.Meta.MatrixTermination.unitRemoval_of_cells
+#check @ObservationBoundary.Meta.MatrixTermination.not_orients_of_conv
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_orients_of_conv
+#check @ObservationBoundary.Meta.MatrixTermination.exists_system_all
+#print axioms ObservationBoundary.Meta.MatrixTermination.exists_system_all
+#check @ObservationBoundary.Meta.MatrixTermination.exists_system_seven
+#print axioms ObservationBoundary.Meta.MatrixTermination.exists_system_seven
+#check @ObservationBoundary.Meta.MatrixTermination.exists_system_three
+#print axioms ObservationBoundary.Meta.MatrixTermination.exists_system_three
+#check @ObservationBoundary.Meta.MatrixTermination.relTerminates_of_monotone
+#print axioms ObservationBoundary.Meta.MatrixTermination.relTerminates_of_monotone
+#check @ObservationBoundary.Meta.MatrixTermination.RelLinear.relTerminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.RelLinear.relTerminates
+#check @ObservationBoundary.Meta.MatrixTermination.no_algorithm_removal
+#print axioms ObservationBoundary.Meta.MatrixTermination.no_algorithm_removal
+#check @ObservationBoundary.Meta.MatrixTermination.fuelSys_terminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.fuelSys_terminates
+#check @ObservationBoundary.Meta.MatrixTermination.long_steps
+#print axioms ObservationBoundary.Meta.MatrixTermination.long_steps
+#check @ObservationBoundary.Meta.MatrixTermination.explodes_of_conv
+#print axioms ObservationBoundary.Meta.MatrixTermination.explodes_of_conv
+#check @ObservationBoundary.Meta.MatrixTermination.fuel_orients_of_cells
+#print axioms ObservationBoundary.Meta.MatrixTermination.fuel_orients_of_cells
+#check @ObservationBoundary.Meta.MatrixTermination.Explodes.not_orients
+#print axioms ObservationBoundary.Meta.MatrixTermination.Explodes.not_orients
+#check @ObservationBoundary.Meta.MatrixTermination.Explodes.not_expBounded
+#print axioms ObservationBoundary.Meta.MatrixTermination.Explodes.not_expBounded
+#check @ObservationBoundary.Meta.MatrixTermination.exists_string_family_alphabet
+#print axioms ObservationBoundary.Meta.MatrixTermination.exists_string_family_alphabet
+#check @ObservationBoundary.Meta.MatrixTermination.exists_string_family
+#print axioms ObservationBoundary.Meta.MatrixTermination.exists_string_family
+#check @ObservationBoundary.Meta.MatrixTermination.no_algorithm_strings
+#print axioms ObservationBoundary.Meta.MatrixTermination.no_algorithm_strings
+#check @ObservationBoundary.Meta.MatrixTermination.no_algorithm_strings_matrix
+#print axioms ObservationBoundary.Meta.MatrixTermination.no_algorithm_strings_matrix
+#check @ObservationBoundary.Meta.MatrixTermination.MonoOriented.expBounded
+#print axioms ObservationBoundary.Meta.MatrixTermination.MonoOriented.expBounded
+#check @ObservationBoundary.Meta.MatrixTermination.no_algorithm_exponential_length
+#print axioms ObservationBoundary.Meta.MatrixTermination.no_algorithm_exponential_length
+#check @ObservationBoundary.Meta.MatrixTermination.passSys_terminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.passSys_terminates
+#check @ObservationBoundary.Meta.MatrixTermination.pass_letter
+#print axioms ObservationBoundary.Meta.MatrixTermination.pass_letter
+#check @ObservationBoundary.Meta.MatrixTermination.pass_steps
+#print axioms ObservationBoundary.Meta.MatrixTermination.pass_steps
+#check @ObservationBoundary.Meta.MatrixTermination.pass_rounds
+#print axioms ObservationBoundary.Meta.MatrixTermination.pass_rounds
+#check @ObservationBoundary.Meta.MatrixTermination.doubles_of_conv
+#print axioms ObservationBoundary.Meta.MatrixTermination.doubles_of_conv
+#check @ObservationBoundary.Meta.MatrixTermination.pass_orients_of_cells
+#print axioms ObservationBoundary.Meta.MatrixTermination.pass_orients_of_cells
+#check @ObservationBoundary.Meta.MatrixTermination.linearSteps_of_value
+#print axioms ObservationBoundary.Meta.MatrixTermination.linearSteps_of_value
+#check @ObservationBoundary.Meta.MatrixTermination.exists_pass_family
+#print axioms ObservationBoundary.Meta.MatrixTermination.exists_pass_family
+#check @ObservationBoundary.Meta.MatrixTermination.exists_pass_problems
+#print axioms ObservationBoundary.Meta.MatrixTermination.exists_pass_problems
+#check @ObservationBoundary.Meta.MatrixTermination.PolyBoundOriented.stepBound
+#print axioms ObservationBoundary.Meta.MatrixTermination.PolyBoundOriented.stepBound
+#check @ObservationBoundary.Meta.MatrixTermination.TriOrientedOver.poly
+#print axioms ObservationBoundary.Meta.MatrixTermination.TriOrientedOver.poly
+#check @ObservationBoundary.Meta.MatrixTermination.StepBound.not_doubles
+#print axioms ObservationBoundary.Meta.MatrixTermination.StepBound.not_doubles
+#check @ObservationBoundary.Meta.MatrixTermination.no_algorithm_triangular
+#print axioms ObservationBoundary.Meta.MatrixTermination.no_algorithm_triangular
+#check @ObservationBoundary.Meta.MatrixTermination.no_algorithm_steps
+#print axioms ObservationBoundary.Meta.MatrixTermination.no_algorithm_steps
+#check @ObservationBoundary.Meta.MatrixTermination.rule_pre
+#print axioms ObservationBoundary.Meta.MatrixTermination.rule_pre
+#check @ObservationBoundary.Meta.MatrixTermination.sums_gap
+#print axioms ObservationBoundary.Meta.MatrixTermination.sums_gap
+#check @ObservationBoundary.Meta.MatrixTermination.sumS_le
+#print axioms ObservationBoundary.Meta.MatrixTermination.sumS_le
+#check @ObservationBoundary.Meta.MatrixTermination.g_bounds
+#print axioms ObservationBoundary.Meta.MatrixTermination.g_bounds
+#check @ObservationBoundary.Meta.MatrixTermination.sums_bounds
+#print axioms ObservationBoundary.Meta.MatrixTermination.sums_bounds
+#check @ObservationBoundary.Meta.MatrixTermination.gap_real
+#print axioms ObservationBoundary.Meta.MatrixTermination.gap_real
+#check @ObservationBoundary.Meta.MatrixTermination.gap_add
+#print axioms ObservationBoundary.Meta.MatrixTermination.gap_add
+#check @ObservationBoundary.Meta.MatrixTermination.gap
+#print axioms ObservationBoundary.Meta.MatrixTermination.gap
+#check @ObservationBoundary.Meta.MatrixTermination.weights_of_solves
+#print axioms ObservationBoundary.Meta.MatrixTermination.weights_of_solves
+#check @ObservationBoundary.Meta.MatrixTermination.squareRules_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.squareRules_iff
+#check @ObservationBoundary.Meta.MatrixTermination.general_removesAll_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.general_removesAll_iff
+#check @ObservationBoundary.Meta.MatrixTermination.two_linear_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.two_linear_iff
+#check @ObservationBoundary.Meta.MatrixTermination.two_poly_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.two_poly_iff
+#check @ObservationBoundary.Meta.MatrixTermination.general_terminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.general_terminates
+#check @ObservationBoundary.Meta.MatrixTermination.two_terminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.two_terminates
+#check @ObservationBoundary.Meta.MatrixTermination.gapS_squares
+#print axioms ObservationBoundary.Meta.MatrixTermination.gapS_squares
+#check @ObservationBoundary.Meta.MatrixTermination.tie_values
+#print axioms ObservationBoundary.Meta.MatrixTermination.tie_values
+#check @ObservationBoundary.Meta.MatrixTermination.tie_core
+#print axioms ObservationBoundary.Meta.MatrixTermination.tie_core
+#check @ObservationBoundary.Meta.MatrixTermination.ties_or_posSolved
+#print axioms ObservationBoundary.Meta.MatrixTermination.ties_or_posSolved
+#check @ObservationBoundary.Meta.MatrixTermination.deg_lead_weak
+#print axioms ObservationBoundary.Meta.MatrixTermination.deg_lead_weak
+#check @ObservationBoundary.Meta.MatrixTermination.tie_large
+#print axioms ObservationBoundary.Meta.MatrixTermination.tie_large
+#check @ObservationBoundary.Meta.MatrixTermination.solves_of_tie
+#print axioms ObservationBoundary.Meta.MatrixTermination.solves_of_tie
+#check @ObservationBoundary.Meta.MatrixTermination.tieRules_poly_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.tieRules_poly_iff
+#check @ObservationBoundary.Meta.MatrixTermination.tieRules_archimedean_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.tieRules_archimedean_iff
+#check @ObservationBoundary.Meta.MatrixTermination.tie_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.tie_iff
+#check @ObservationBoundary.Meta.MatrixTermination.tie_poly_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.tie_poly_iff
+#check @ObservationBoundary.Meta.MatrixTermination.tie_of_solves
+#print axioms ObservationBoundary.Meta.MatrixTermination.tie_of_solves
+#check @ObservationBoundary.Meta.MatrixTermination.natTie_of_solves
+#print axioms ObservationBoundary.Meta.MatrixTermination.natTie_of_solves
+#check @ObservationBoundary.Meta.MatrixTermination.natural_polynomials
+#print axioms ObservationBoundary.Meta.MatrixTermination.natural_polynomials
+#check @ObservationBoundary.Meta.MatrixTermination.tie_terminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.tie_terminates
+#check @ObservationBoundary.Meta.MatrixTermination.sum_of_products
+#print axioms ObservationBoundary.Meta.MatrixTermination.sum_of_products
+#check @ObservationBoundary.Meta.MatrixTermination.chainE_solvable
+#print axioms ObservationBoundary.Meta.MatrixTermination.chainE_solvable
+#check @ObservationBoundary.Meta.MatrixTermination.chainE_solvableK
+#print axioms ObservationBoundary.Meta.MatrixTermination.chainE_solvableK
+#check @ObservationBoundary.Meta.MatrixTermination.chainE_primrec
+#print axioms ObservationBoundary.Meta.MatrixTermination.chainE_primrec
+#check @ObservationBoundary.Meta.MatrixTermination.twoSys_primrec
+#print axioms ObservationBoundary.Meta.MatrixTermination.twoSys_primrec
+#check @ObservationBoundary.Meta.MatrixTermination.tieSys_primrec
+#print axioms ObservationBoundary.Meta.MatrixTermination.tieSys_primrec
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_two_rules
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_two_rules
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_two_poly
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_two_poly
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_two_field
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_two_field
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_two_archimedean
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_two_archimedean
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_two_fields
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_two_fields
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_two_removals
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_two_removals
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.two_polynomial
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.two_polynomial
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.two_fields
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.two_fields
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.two_removals
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.two_removals
+#check @ObservationBoundary.Meta.MatrixTermination.oneRule_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.oneRule_iff
+#check @ObservationBoundary.Meta.MatrixTermination.one_large
+#print axioms ObservationBoundary.Meta.MatrixTermination.one_large
+#check @ObservationBoundary.Meta.MatrixTermination.exists_small
+#print axioms ObservationBoundary.Meta.MatrixTermination.exists_small
+#check @ObservationBoundary.Meta.MatrixTermination.decide_oneRule
+#print axioms ObservationBoundary.Meta.MatrixTermination.decide_oneRule
+#check @ObservationBoundary.Meta.MatrixTermination.al_of_le
+#print axioms ObservationBoundary.Meta.MatrixTermination.al_of_le
+#check @ObservationBoundary.Meta.MatrixTermination.not_polyOriented
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_polyOriented
+#check @ObservationBoundary.Meta.MatrixTermination.natPoly_of_tie
+#print axioms ObservationBoundary.Meta.MatrixTermination.natPoly_of_tie
+#check @ObservationBoundary.Meta.MatrixTermination.onePoly_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.onePoly_iff
+#check @ObservationBoundary.Meta.MatrixTermination.decide_onePoly
+#print axioms ObservationBoundary.Meta.MatrixTermination.decide_onePoly
+#check @ObservationBoundary.Meta.MatrixTermination.quadratic_not_linear
+#print axioms ObservationBoundary.Meta.MatrixTermination.quadratic_not_linear
+#check @ObservationBoundary.Meta.MatrixTermination.grid_of_poly
+#print axioms ObservationBoundary.Meta.MatrixTermination.grid_of_poly
+#check @ObservationBoundary.Meta.MatrixTermination.sysField_rat_iff_real
+#print axioms ObservationBoundary.Meta.MatrixTermination.sysField_rat_iff_real
+#check @ObservationBoundary.Meta.MatrixTermination.fieldOriented_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.fieldOriented_iff
+#check @ObservationBoundary.Meta.MatrixTermination.kPoly_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.kPoly_iff
+#check @ObservationBoundary.Meta.MatrixTermination.fieldOriented_rat_iff_real
+#print axioms ObservationBoundary.Meta.MatrixTermination.fieldOriented_rat_iff_real
+#check @ObservationBoundary.Meta.MatrixTermination.kPoly_rat_iff_real
+#print axioms ObservationBoundary.Meta.MatrixTermination.kPoly_rat_iff_real
+#check @ObservationBoundary.Meta.MatrixTermination.kPoly_of_poly
+#print axioms ObservationBoundary.Meta.MatrixTermination.kPoly_of_poly
+#check @ObservationBoundary.Meta.MatrixTermination.kPoly_not_poly
+#print axioms ObservationBoundary.Meta.MatrixTermination.kPoly_not_poly
+#check @ObservationBoundary.Meta.MatrixTermination.fractions_not_polynomial
+#print axioms ObservationBoundary.Meta.MatrixTermination.fractions_not_polynomial
+#check @ObservationBoundary.Meta.MatrixTermination.height_of_isExp
+#print axioms ObservationBoundary.Meta.MatrixTermination.height_of_isExp
+#check @ObservationBoundary.Meta.MatrixTermination.Hgt.unique
+#print axioms ObservationBoundary.Meta.MatrixTermination.Hgt.unique
+#check @ObservationBoundary.Meta.MatrixTermination.Hgt.le_of_frequently
+#print axioms ObservationBoundary.Meta.MatrixTermination.Hgt.le_of_frequently
+#check @ObservationBoundary.Meta.MatrixTermination.Hgt.le
+#print axioms ObservationBoundary.Meta.MatrixTermination.Hgt.le
+#check @ObservationBoundary.Meta.MatrixTermination.Hgt.comp
+#print axioms ObservationBoundary.Meta.MatrixTermination.Hgt.comp
+#check @ObservationBoundary.Meta.MatrixTermination.fast_pow
+#print axioms ObservationBoundary.Meta.MatrixTermination.fast_pow
+#check @ObservationBoundary.Meta.MatrixTermination.pol_or_fast
+#print axioms ObservationBoundary.Meta.MatrixTermination.pol_or_fast
+#check @ObservationBoundary.Meta.MatrixTermination.levels_of_tendsto
+#print axioms ObservationBoundary.Meta.MatrixTermination.levels_of_tendsto
+#check @ObservationBoundary.Meta.MatrixTermination.Lv.both
+#print axioms ObservationBoundary.Meta.MatrixTermination.Lv.both
+#check @ObservationBoundary.Meta.MatrixTermination.Lv.right
+#print axioms ObservationBoundary.Meta.MatrixTermination.Lv.right
+#check @ObservationBoundary.Meta.MatrixTermination.Lv.raise
+#print axioms ObservationBoundary.Meta.MatrixTermination.Lv.raise
+#check @ObservationBoundary.Meta.MatrixTermination.Lv.left
+#print axioms ObservationBoundary.Meta.MatrixTermination.Lv.left
+#check @ObservationBoundary.Meta.MatrixTermination.polOn_of_expRemoves
+#print axioms ObservationBoundary.Meta.MatrixTermination.polOn_of_expRemoves
+#check @ObservationBoundary.Meta.MatrixTermination.heights_zero
+#print axioms ObservationBoundary.Meta.MatrixTermination.heights_zero
+#check @ObservationBoundary.Meta.MatrixTermination.zero_id
+#print axioms ObservationBoundary.Meta.MatrixTermination.zero_id
+#check @ObservationBoundary.Meta.MatrixTermination.not_fast
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_fast
+#check @ObservationBoundary.Meta.MatrixTermination.weak_not_sufficient
+#print axioms ObservationBoundary.Meta.MatrixTermination.weak_not_sufficient
+#check @ObservationBoundary.Meta.MatrixTermination.exp_not_poly_everywhere
+#print axioms ObservationBoundary.Meta.MatrixTermination.exp_not_poly_everywhere
+#check @ObservationBoundary.Meta.MatrixTermination.tieRules_exp_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.tieRules_exp_iff
+#check @ObservationBoundary.Meta.MatrixTermination.tieRules_exists_from_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.tieRules_exists_from_iff
+#check @ObservationBoundary.Meta.MatrixTermination.solves_of_evExp
+#print axioms ObservationBoundary.Meta.MatrixTermination.solves_of_evExp
+#check @ObservationBoundary.Meta.MatrixTermination.solves_of_exp
+#print axioms ObservationBoundary.Meta.MatrixTermination.solves_of_exp
+#check @ObservationBoundary.Meta.MatrixTermination.solves_of_exp_from
+#print axioms ObservationBoundary.Meta.MatrixTermination.solves_of_exp_from
+#check @ObservationBoundary.Meta.MatrixTermination.exp_of_nat
+#print axioms ObservationBoundary.Meta.MatrixTermination.exp_of_nat
+#check @ObservationBoundary.Meta.MatrixTermination.expFrom_of_nat
+#print axioms ObservationBoundary.Meta.MatrixTermination.expFrom_of_nat
+#check @ObservationBoundary.Meta.MatrixTermination.tie_exp_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.tie_exp_iff
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_two_exp
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_two_exp
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_two_exponential
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_two_exponential
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_two_exponential_from
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_two_exponential_from
+#check @ObservationBoundary.Meta.MatrixTermination.exponential_not_polynomial
+#print axioms ObservationBoundary.Meta.MatrixTermination.exponential_not_polynomial
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.two_exponential
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.two_exponential
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.two_tails
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.two_tails
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.exponential_between
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.exponential_between
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.removal_between
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.removal_between
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.rta28
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.rta28
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.rta28_by_observation
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.rta28_by_observation
+#check @ObservationBoundary.Meta.MatrixTermination.iter_two
+#print axioms ObservationBoundary.Meta.MatrixTermination.iter_two
+#check @ObservationBoundary.Meta.MatrixTermination.no_double
+#print axioms ObservationBoundary.Meta.MatrixTermination.no_double
+#check @ObservationBoundary.Meta.MatrixTermination.not_cycle
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_cycle
+#check @ObservationBoundary.Meta.MatrixTermination.lev_lt
+#print axioms ObservationBoundary.Meta.MatrixTermination.lev_lt
+#check @ObservationBoundary.Meta.MatrixTermination.Near.step
+#print axioms ObservationBoundary.Meta.MatrixTermination.Near.step
+#check @ObservationBoundary.Meta.MatrixTermination.rep_near
+#print axioms ObservationBoundary.Meta.MatrixTermination.rep_near
+#check @ObservationBoundary.Meta.MatrixTermination.linear_of_five
+#print axioms ObservationBoundary.Meta.MatrixTermination.linear_of_five
+#check @ObservationBoundary.Meta.MatrixTermination.lin_of_head
+#print axioms ObservationBoundary.Meta.MatrixTermination.lin_of_head
+#check @ObservationBoundary.Meta.MatrixTermination.ev_ab
+#print axioms ObservationBoundary.Meta.MatrixTermination.ev_ab
+#check @ObservationBoundary.Meta.MatrixTermination.dl_facts
+#print axioms ObservationBoundary.Meta.MatrixTermination.dl_facts
+#check @ObservationBoundary.Meta.MatrixTermination.lowers_fix
+#print axioms ObservationBoundary.Meta.MatrixTermination.lowers_fix
+#check @ObservationBoundary.Meta.MatrixTermination.five_orients
+#print axioms ObservationBoundary.Meta.MatrixTermination.five_orients
+#check @ObservationBoundary.Meta.MatrixTermination.five_monotone
+#print axioms ObservationBoundary.Meta.MatrixTermination.five_monotone
+#check @ObservationBoundary.Meta.MatrixTermination.five_terminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.five_terminates
+#check @ObservationBoundary.Meta.MatrixTermination.five_transfer
+#print axioms ObservationBoundary.Meta.MatrixTermination.five_transfer
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_five
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_five
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.five_rules
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.five_rules
+#check @ObservationBoundary.Meta.MatrixTermination.idem_ratio
+#print axioms ObservationBoundary.Meta.MatrixTermination.idem_ratio
+#check @ObservationBoundary.Meta.MatrixTermination.idem_nat_trace
+#print axioms ObservationBoundary.Meta.MatrixTermination.idem_nat_trace
+#check @ObservationBoundary.Meta.MatrixTermination.idem_split
+#print axioms ObservationBoundary.Meta.MatrixTermination.idem_split
+#check @ObservationBoundary.Meta.MatrixTermination.chain_trace
+#print axioms ObservationBoundary.Meta.MatrixTermination.chain_trace
+#check @ObservationBoundary.Meta.MatrixTermination.growth_class
+#print axioms ObservationBoundary.Meta.MatrixTermination.growth_class
+#check @ObservationBoundary.Meta.MatrixTermination.unip_facts
+#print axioms ObservationBoundary.Meta.MatrixTermination.unip_facts
+#check @ObservationBoundary.Meta.MatrixTermination.plane_conj
+#print axioms ObservationBoundary.Meta.MatrixTermination.plane_conj
+#check @ObservationBoundary.Meta.MatrixTermination.solves_of_rational
+#print axioms ObservationBoundary.Meta.MatrixTermination.solves_of_rational
+#check @ObservationBoundary.Meta.MatrixTermination.rational_of_solves
+#print axioms ObservationBoundary.Meta.MatrixTermination.rational_of_solves
+#check @ObservationBoundary.Meta.MatrixTermination.ratSys_terminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.ratSys_terminates
+#check @ObservationBoundary.Meta.MatrixTermination.ratSys_primrec
+#print axioms ObservationBoundary.Meta.MatrixTermination.ratSys_primrec
+#check @ObservationBoundary.Meta.MatrixTermination.rational_reduction
+#print axioms ObservationBoundary.Meta.MatrixTermination.rational_reduction
+#check @ObservationBoundary.Meta.MatrixTermination.rational_reduction_rat
+#print axioms ObservationBoundary.Meta.MatrixTermination.rational_reduction_rat
+#check @ObservationBoundary.Meta.MatrixTermination.ineqs_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.ineqs_iff
+#check @ObservationBoundary.Meta.MatrixTermination.orientable_iff_equation
+#print axioms ObservationBoundary.Meta.MatrixTermination.orientable_iff_equation
+#check @ObservationBoundary.Meta.MatrixTermination.monotoneOrientable_iff_equation
+#print axioms ObservationBoundary.Meta.MatrixTermination.monotoneOrientable_iff_equation
+#check @ObservationBoundary.Meta.MatrixTermination.arctic_of_cells
+#print axioms ObservationBoundary.Meta.MatrixTermination.arctic_of_cells
+#check @ObservationBoundary.Meta.MatrixTermination.smallPos_of_small
+#print axioms ObservationBoundary.Meta.MatrixTermination.smallPos_of_small
+#check @ObservationBoundary.Meta.MatrixTermination.arctic_conv
+#print axioms ObservationBoundary.Meta.MatrixTermination.arctic_conv
+#check @ObservationBoundary.Meta.MatrixTermination.ArcticInterpretation.Strict.not_weak
+#print axioms ObservationBoundary.Meta.MatrixTermination.ArcticInterpretation.Strict.not_weak
+#check @ObservationBoundary.Meta.MatrixTermination.no_algorithm_arctic_contexts
+#print axioms ObservationBoundary.Meta.MatrixTermination.no_algorithm_arctic_contexts
+#check @ObservationBoundary.Meta.MatrixTermination.relTerminates_of_keepsStrict
+#print axioms ObservationBoundary.Meta.MatrixTermination.relTerminates_of_keepsStrict
+#check @ObservationBoundary.Meta.MatrixTermination.lossyArc_facts
+#print axioms ObservationBoundary.Meta.MatrixTermination.lossyArc_facts
+#check @ObservationBoundary.Meta.MatrixTermination.lossyPair_not_terminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.lossyPair_not_terminates
+#check @ObservationBoundary.Meta.MatrixTermination.pass_arctic_of_cells
+#print axioms ObservationBoundary.Meta.MatrixTermination.pass_arctic_of_cells
+#check @ObservationBoundary.Meta.MatrixTermination.exists_arctic_gap
+#print axioms ObservationBoundary.Meta.MatrixTermination.exists_arctic_gap
+#check @ObservationBoundary.Meta.MatrixTermination.ArcticOriented.stepBound
+#print axioms ObservationBoundary.Meta.MatrixTermination.ArcticOriented.stepBound
+#check @ObservationBoundary.Meta.MatrixTermination.no_algorithm_arctic
+#print axioms ObservationBoundary.Meta.MatrixTermination.no_algorithm_arctic
+#check @ObservationBoundary.Meta.MatrixTermination.oneExp_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.oneExp_iff
+#check @ObservationBoundary.Meta.MatrixTermination.oneExpFrom_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.oneExpFrom_iff
+#check @ObservationBoundary.Meta.MatrixTermination.climb
+#print axioms ObservationBoundary.Meta.MatrixTermination.climb
+#check @ObservationBoundary.Meta.MatrixTermination.exp_of_place
+#print axioms ObservationBoundary.Meta.MatrixTermination.exp_of_place
+#check @ObservationBoundary.Meta.MatrixTermination.exp_of_expPlace
+#print axioms ObservationBoundary.Meta.MatrixTermination.exp_of_expPlace
+#check @ObservationBoundary.Meta.MatrixTermination.poly_levels
+#print axioms ObservationBoundary.Meta.MatrixTermination.poly_levels
+#check @ObservationBoundary.Meta.MatrixTermination.pol_levels
+#print axioms ObservationBoundary.Meta.MatrixTermination.pol_levels
+#check @ObservationBoundary.Meta.MatrixTermination.St.block
+#print axioms ObservationBoundary.Meta.MatrixTermination.St.block
+#check @ObservationBoundary.Meta.MatrixTermination.St.fast
+#print axioms ObservationBoundary.Meta.MatrixTermination.St.fast
+#check @ObservationBoundary.Meta.MatrixTermination.hit_or_state
+#print axioms ObservationBoundary.Meta.MatrixTermination.hit_or_state
+#check @ObservationBoundary.Meta.MatrixTermination.hit_of_eventually
+#print axioms ObservationBoundary.Meta.MatrixTermination.hit_of_eventually
+#check @ObservationBoundary.Meta.MatrixTermination.searchPlace_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.searchPlace_iff
+#check @ObservationBoundary.Meta.MatrixTermination.decide_oneExp
+#print axioms ObservationBoundary.Meta.MatrixTermination.decide_oneExp
+#check @ObservationBoundary.Meta.MatrixTermination.exists_polynomial_shift
+#print axioms ObservationBoundary.Meta.MatrixTermination.exists_polynomial_shift
+#check @ObservationBoundary.Meta.MatrixTermination.decide_oneExpFrom
+#print axioms ObservationBoundary.Meta.MatrixTermination.decide_oneExpFrom
+#check @ObservationBoundary.Meta.MatrixTermination.decide_oneExp_some
+#print axioms ObservationBoundary.Meta.MatrixTermination.decide_oneExp_some
+#check @ObservationBoundary.Meta.MatrixTermination.decide_oneExp_all
+#print axioms ObservationBoundary.Meta.MatrixTermination.decide_oneExp_all
+#check @ObservationBoundary.Meta.MatrixTermination.decide_one_cofinal
+#print axioms ObservationBoundary.Meta.MatrixTermination.decide_one_cofinal
+#check @ObservationBoundary.Meta.MatrixTermination.class2
+#print axioms ObservationBoundary.Meta.MatrixTermination.class2
+#check @ObservationBoundary.Meta.MatrixTermination.height2
+#print axioms ObservationBoundary.Meta.MatrixTermination.height2
+#check @ObservationBoundary.Meta.MatrixTermination.pol2_of_diag
+#print axioms ObservationBoundary.Meta.MatrixTermination.pol2_of_diag
+#check @ObservationBoundary.Meta.MatrixTermination.deg2
+#print axioms ObservationBoundary.Meta.MatrixTermination.deg2
+#check @ObservationBoundary.Meta.MatrixTermination.affine2
+#print axioms ObservationBoundary.Meta.MatrixTermination.affine2
+#check @ObservationBoundary.Meta.MatrixTermination.PlaceCmp.height
+#print axioms ObservationBoundary.Meta.MatrixTermination.PlaceCmp.height
+#check @ObservationBoundary.Meta.MatrixTermination.PlaceCmp.degree
+#print axioms ObservationBoundary.Meta.MatrixTermination.PlaceCmp.degree
+#check @ObservationBoundary.Meta.MatrixTermination.PlaceCmp.slope
+#print axioms ObservationBoundary.Meta.MatrixTermination.PlaceCmp.slope
+#check @ObservationBoundary.Meta.MatrixTermination.solvable_and_growth
+#print axioms ObservationBoundary.Meta.MatrixTermination.solvable_and_growth
+#check @ObservationBoundary.Meta.MatrixTermination.expRule_of_solution
+#print axioms ObservationBoundary.Meta.MatrixTermination.expRule_of_solution
+#check @ObservationBoundary.Meta.MatrixTermination.expRule_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.expRule_iff
+#check @ObservationBoundary.Meta.MatrixTermination.expRule_not_polynomial
+#print axioms ObservationBoundary.Meta.MatrixTermination.expRule_not_polynomial
+#check @ObservationBoundary.Meta.MatrixTermination.NatAlgebra.terminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.NatAlgebra.terminates
+#check @ObservationBoundary.Meta.MatrixTermination.expRule_oriented
+#print axioms ObservationBoundary.Meta.MatrixTermination.expRule_oriented
+#check @ObservationBoundary.Meta.MatrixTermination.expRule_terminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.expRule_terminates
+#check @ObservationBoundary.Meta.MatrixTermination.expCode_primrec
+#print axioms ObservationBoundary.Meta.MatrixTermination.expCode_primrec
+#check @ObservationBoundary.Meta.MatrixTermination.solvablePos_reduces_expTerm
+#print axioms ObservationBoundary.Meta.MatrixTermination.solvablePos_reduces_expTerm
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_expTerm
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_expTerm
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_expTerm_terminating
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_expTerm_terminating
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.one_variable
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.one_variable
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.spine_vars
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.spine_vars
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.term_variables
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.term_variables
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.term_legal
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.term_legal
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.one_term_between
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.one_term_between
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.one_term
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.one_term
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.term_some_tail
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.term_some_tail
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.term_choice
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.term_choice
+#check @ObservationBoundary.Meta.MatrixTermination.fixI
+#print axioms ObservationBoundary.Meta.MatrixTermination.fixI
+#check @ObservationBoundary.Meta.MatrixTermination.eval_sumT
+#print axioms ObservationBoundary.Meta.MatrixTermination.eval_sumT
+#check @ObservationBoundary.Meta.MatrixTermination.fix_orients_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.fix_orients_iff
+#check @ObservationBoundary.Meta.MatrixTermination.Four
+#print axioms ObservationBoundary.Meta.MatrixTermination.Four
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_given
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_given
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_fixOrients
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_fixOrients
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.safeL
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.safeL
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.safeR
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.safeR
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.safeCode
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.safeCode
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.safeF
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.safeF
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.safeI
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.safeI
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.safe_mono
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.safe_mono
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.safe_exponential
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.safe_exponential
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.safe_orients
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.safe_orients
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.safe_terminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.safe_terminates
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.safe_four
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.safe_four
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.safe_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.safe_iff
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.safe_primrec
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.safe_primrec
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.no_fixed_check
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.no_fixed_check
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.supplied_test
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.supplied_test
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.distSq
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.distSq
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.readPos
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.readPos
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.readPos_surj
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.readPos_surj
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.posAdd
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.posAdd
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.posMul
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.posMul
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.relSq
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.relSq
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.posSymbol
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.posSymbol
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.posWord
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.posWord
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.posSum
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.posSum
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.posEq
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.posEq
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.shiftedVal
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.shiftedVal
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.diff_posAdd
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.diff_posAdd
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.diff_posMul
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.diff_posMul
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.diff_relSq
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.diff_relSq
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.diff_posSymbol
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.diff_posSymbol
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.diff_posWord
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.diff_posWord
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.diff_posSum
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.diff_posSum
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.posEq_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.posEq_iff
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.posAdd_pr
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.posAdd_pr
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.posMul_pr
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.posMul_pr
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.posEq_pr
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.posEq_pr
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binaryFns
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binaryFns
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binary_mono
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binary_mono
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binaryI
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binaryI
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binary_exponential
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binary_exponential
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.BinaryOnly
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.BinaryOnly
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binWord
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binWord
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binSum
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binSum
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binWord_eval
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binWord_eval
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binSum_eval
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binSum_eval
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.leftSum
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.leftSum
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.rightSum
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.rightSum
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binaryL
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binaryL
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binaryR
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binaryR
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binaryCode
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binaryCode
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binary_point
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binary_point
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binary_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binary_iff
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binary_affine
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binary_affine
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binary_terminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binary_terminates
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binary_legal
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binary_legal
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binWordCode
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binWordCode
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binWord_code
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binWord_code
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binSum_code
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binSum_code
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binSum_pr
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binSum_pr
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binary_primrec
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binary_primrec
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binary_between
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binary_between
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.binary_test
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.binary_test
+#check @ObservationBoundary.Meta.MatrixTermination.GrowthProfile
+#print axioms ObservationBoundary.Meta.MatrixTermination.GrowthProfile
+#check @ObservationBoundary.Meta.MatrixTermination.CofinalComparisons
+#print axioms ObservationBoundary.Meta.MatrixTermination.CofinalComparisons
+#check @ObservationBoundary.Meta.MatrixTermination.CofinalDrop
+#print axioms ObservationBoundary.Meta.MatrixTermination.CofinalDrop
+#check @ObservationBoundary.Meta.MatrixTermination.growth_of_eventual
+#print axioms ObservationBoundary.Meta.MatrixTermination.growth_of_eventual
+#check @ObservationBoundary.Meta.MatrixTermination.Hgt.le_cofinal
+#print axioms ObservationBoundary.Meta.MatrixTermination.Hgt.le_cofinal
+#check @ObservationBoundary.Meta.MatrixTermination.heights_zero_cofinal
+#print axioms ObservationBoundary.Meta.MatrixTermination.heights_zero_cofinal
+#check @ObservationBoundary.Meta.MatrixTermination.Lv.eventually_lt
+#print axioms ObservationBoundary.Meta.MatrixTermination.Lv.eventually_lt
+#check @ObservationBoundary.Meta.MatrixTermination.not_fast_cofinal
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_fast_cofinal
+#check @ObservationBoundary.Meta.MatrixTermination.zero_id_cofinal
+#print axioms ObservationBoundary.Meta.MatrixTermination.zero_id_cofinal
+#check @ObservationBoundary.Meta.MatrixTermination.posSolved_of_cofinal
+#print axioms ObservationBoundary.Meta.MatrixTermination.posSolved_of_cofinal
+#check @ObservationBoundary.Meta.MatrixTermination.tieRules_cofinal_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.tieRules_cofinal_iff
+#check @ObservationBoundary.Meta.MatrixTermination.tie_cofinal_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.tie_cofinal_iff
+#check @ObservationBoundary.Meta.MatrixTermination.cofinal_of_removal
+#print axioms ObservationBoundary.Meta.MatrixTermination.cofinal_of_removal
+#check @ObservationBoundary.Meta.MatrixTermination.cofinal_of_exp
+#print axioms ObservationBoundary.Meta.MatrixTermination.cofinal_of_exp
+#check @ObservationBoundary.Meta.MatrixTermination.hit_of_cofinal
+#print axioms ObservationBoundary.Meta.MatrixTermination.hit_of_cofinal
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.finite_support
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.finite_support
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.constant_value
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.constant_value
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.decodeWitness
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.decodeWitness
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.difference
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.difference
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.signed_encoding
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.signed_encoding
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.Represents
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.Represents
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.positive_equation
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.positive_equation
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.together
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.together
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.together_eq
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.together_eq
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.together_primrec
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.together_primrec
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.specialize
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.specialize
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.replicate_primrec
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.replicate_primrec
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.specialize_primrec
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.specialize_primrec
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.represents_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.represents_iff
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.enumerable_equation
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.enumerable_equation
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.Halts
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.Halts
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.halts_enumerable
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.halts_enumerable
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.halts_undecidable
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.halts_undecidable
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.enumerable_reduces
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.enumerable_reduces
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.positive_undecidable
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.positive_undecidable
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.ProperPair
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.ProperPair
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.proper
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.proper
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.image
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.image
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.Between
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.Between
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.recovered
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.recovered
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.on_image
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.on_image
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.no_partial
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.no_partial
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.partial_on_image
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.partial_on_image
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.pinned
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.pinned
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.family
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.family
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.alphabet
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.alphabet
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.Over
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.Over
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.family_primrec
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.family_primrec
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.pinned_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.pinned_iff
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.family_over
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.family_over
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.every_enumerable
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.every_enumerable
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.fixed_alphabet
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.fixed_alphabet
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.mark
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.mark
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.mark_exp
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.mark_exp
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.mark_count
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.mark_count
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.Individually
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.Individually
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.fixed_individual
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.fixed_individual
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.individual_decisions
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.individual_decisions
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.individually_certified
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.individually_certified
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.chainSig
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.chainSig
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.chainLetter
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.chainLetter
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.InAlphabet
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.InAlphabet
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.inAlphabet_of_over
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.inAlphabet_of_over
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.wrap
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.wrap
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.unaryWord
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.unaryWord
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.chainRead
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.chainRead
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.chain_read
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.chain_read
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.unary_read
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.unary_read
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.chainLeaves
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.chainLeaves
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.unary_leaves
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.unary_leaves
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.unary_injective
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.unary_injective
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.unary_not_variable
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.unary_not_variable
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.wrap_append
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.wrap_append
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.unary_subst
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.unary_subst
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.unaryStep
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.unaryStep
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.read_unary_step
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.read_unary_step
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.wrap_unary_step
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.wrap_unary_step
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.UnaryTerminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.UnaryTerminates
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.unary_terminates
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.unary_terminates
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.unary_ground
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.unary_ground
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.chainAlgebra
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.chainAlgebra
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.chain_exponential
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.chain_exponential
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.chainFunction
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.chainFunction
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.chain_on
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.chain_on
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.unary_eval
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.unary_eval
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.UnaryOrientable
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.UnaryOrientable
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.unary_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.unary_iff
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.unary_family
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.unary_family
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.rta28_unary
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.rta28_unary
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.search_total
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.search_total
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.code_switch
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.code_switch
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.hard_color
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.hard_color
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.halts_both
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.halts_both
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.avoid_finite
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.avoid_finite
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.hard_record
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.hard_record
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.rta28_record
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.rta28_record
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.finite_record_obstruction
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.finite_record_obstruction
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.conditionalProduct
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.conditionalProduct
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.product_eq
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.product_eq
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.fair_boundary
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.fair_boundary
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.rta28_boundary
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.rta28_boundary
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.BinaryProgram
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.BinaryProgram
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.no_uniform_selection
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.no_uniform_selection
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.joint_readings
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.joint_readings
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.FinitePrecision
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.FinitePrecision
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.reading_on
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.reading_on
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.narrow_image
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.narrow_image
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.compact_image
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.compact_image
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.Promised
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.Promised
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.AtRecord
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.AtRecord
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.rta28_limit
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.rta28_limit
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.IsLaw
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.IsLaw
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.IsLaw.mem_box
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.IsLaw.mem_box
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.CloseLaws
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.CloseLaws
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.rta28_close
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.rta28_close
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.reportTerm
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.reportTerm
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.reportResidual
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.reportResidual
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.reportVariation
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.reportVariation
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.reportSquared
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.reportSquared
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.reportError
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.reportError
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.reportTerm_deficit
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.reportTerm_deficit
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.reportTerm_square
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.reportTerm_square
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.reportTerm_bound
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.reportTerm_bound
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.report_deficit
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.report_deficit
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.report_bounds
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.report_bounds
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.report_optimum
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.report_optimum
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.report_error_lower
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.report_error_lower
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.fair_report
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.fair_report
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.report_close
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.report_close
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.hard_pair
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.hard_pair
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.report_max_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.report_max_iff
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.deterministic_report
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.deterministic_report
+#check @ObservationBoundary.Meta.MatrixTermination.Problem28.rta28_report
+#print axioms ObservationBoundary.Meta.MatrixTermination.Problem28.rta28_report
+#check @ObservationBoundary.Meta.MatrixTermination.groupCode_iff
+#print axioms ObservationBoundary.Meta.MatrixTermination.groupCode_iff
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_some_dimension
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_some_dimension
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_strings
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_strings
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_relative
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_relative
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_arctic_class
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_arctic_class
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_arctic_naturals
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_arctic_naturals
+#check @ObservationBoundary.Meta.MatrixTermination.not_computable_arctic_integers
+#print axioms ObservationBoundary.Meta.MatrixTermination.not_computable_arctic_integers
+
+open ObservationBoundary.Meta.MatrixTermination
+open ObservationBoundary.Meta.MatrixTermination.Problem28
+
+/- Independent statements for the decisions, promises and observer quantifiers. -/
+
+example : ¬ ComputablePred (SolvablePos ℕ) := positive_undecidable
+example : ¬ ComputablePred (Solvable ℕ) := natural_undecidable
+
+example : ∀ r : List ℕ × List ℕ, decideExp r = true ↔ ExpOriented [r] := decide_oneExp
+example : ∀ r : List ℕ × List ℕ, decideExp r = true ↔ CofinalDrop [r] := decide_one_cofinal
+example : ∀ r : List ℕ × List ℕ, decideExp r = true ↔ ∃ c, ExpOrientedFrom c [r] :=
+  decide_oneExp_some
+
+example {E : List Eqn} (he : ObservationBoundary.Meta.MatrixTermination.Pure E) (hp : HasSucc E) :
+    CofinalDrop (tieRules E) ↔ PosSolved E := tieRules_cofinal_iff he hp
+
+example {S : ℕ → Prop} (h : REPred S) :
+    ∃ (A : List ℕ) (u : ℕ → Rules), Primrec u ∧
+      (∀ n, ProperPair (u n) ∧ Over A (u n) ∧ StrTerminates (u n) ∧ Individually (u n)) ∧
+      ∀ X : Rules → Prop, Between u X → ∀ n, (S n ↔ X (u n)) := individually_certified h
+
+example : ∃ A : List ℕ, ¬ ∃ d : List (List ℕ × List ℕ) →. Bool, Partrec d ∧
+    ∀ rs, (∃ u v w z : List ℕ, rs = [(u,v),(w,z)] ∧ u ≠ w ∧
+       u ≠ [] ∧ v ≠ [] ∧ w ≠ [] ∧ z ≠ [] ∧ u ≠ v ∧ w ≠ z) →
+      (∀ r ∈ rs, ∀ a ∈ r.1 ++ r.2, a ∈ A) →
+      WellFounded (fun v u => StrStep rs u v) →
+      ∃ b, b ∈ d rs ∧ (b = true ↔ ∃ f : ℕ → ℕ → ℕ, (∀ a, StrictMono (f a) ∧ IsExp (f a)) ∧
+        ∀ r ∈ rs, ∀ n, wval f r.2 n < wval f r.1 n) := rta28
+
+example : ∃ A : List ℕ, ¬ ∃ d : Rules →. Bool, Partrec d ∧
+    ∀ rs, ProperPair rs → Over A rs → StrTerminates rs →
+      ∃ b, b ∈ d rs ∧ (b = true ↔ ExpOriented rs) := rta28_by_observation
+
+example (c : ℕ) : ¬ ∃ d : Rule →. Bool, Partrec d ∧ ∀ r, TermTerminates r →
+    ∃ b, b ∈ d r ∧ (b = true ↔ ExpTermOrientable c r) := one_term c
+
+example : ¬ ∃ d : Rule →. Bool, Partrec d ∧ ∀ r, TermTerminates r →
+    ∃ b, b ∈ d r ∧ (b = true ↔ ∃ c, ExpTermOrientable c r) := term_choice
+
+example : ¬ ∃ d : Rule →. Bool, Partrec d ∧
+    ∀ l r : Term (sig ℕ) ℕ, Four l → Four r → (∀ x, l ≠ .var x) → l ≠ r →
+      (∀ x, Occurs x r → Occurs x l) → safeI.Orients l r →
+      ∃ b, b ∈ d (code l, code r) ∧ (b = true ↔ fixI.Orients l r) := supplied_test
+
+example : ∃ A : List ℕ, ∀ (Y : Type) [Primcodable Y] [Finite Y] (q : Rules → Y), Computable q →
+    ∃ y, ∀ F : List Rules, ∃ v : ℕ → Rules, Computable v ∧
+      ∀ n, ProperPair (v n) ∧ Over A (v n) ∧ StrTerminates (v n) ∧ v n ∉ F ∧
+        q (v n) = y ∧ (ExpOriented (v n) ↔ Halts n) := rta28_record
+
+example : ¬ ∃ s : ℕ →. ℕ, Partrec s ∧ ∀ c : Nat.Partrec.Code, BinaryProgram c →
+    ∃ b, b ∈ s (Encodable.encode c) ∧ ∀ B, ∃ n ≥ B, b ∈ c.eval n := no_uniform_selection
+
+example (p : Input) (c : ℕ) :
+    (binaryI c false).Orients (binaryL p) (binaryR p) ↔ ¬ SolvablePos ℕ p :=
+  binary_iff c p
+
+example : ¬ ∃ f : Rule →. Bool, Partrec f ∧ ∀ p, ∃ b, b ∈ f (binaryCode p) ∧
+    (b = true ↔ ∃ c, (binaryI c false).Orients (binaryL p) (binaryR p)) :=
+  binary_between (X := fun l r => ∃ c, (binaryI c false).Orients l r)
+    (fun _ h => ⟨0,h 0⟩) (fun _ h => h)
+
+example (c : ℕ) : ¬ ∃ f : Rule →. Bool, Partrec f ∧
+    ∀ l r : Term (sig ℕ) ℕ, BinaryOnly l → BinaryOnly r → (∀ x, l ≠ .var x) → l ≠ r →
+    (∀ x, Occurs x r → Occurs x l) → (∀ d, (binaryI d true).Orients l r) →
+    ∃ b, b ∈ f (code l,code r) ∧ (b = true ↔ (binaryI c false).Orients l r) := binary_test c
+
+example : ∃ A : List ℕ, ∀ (Y : Type) [Primcodable Y] [Finite Y] (q : Rules → Y), Computable q →
+    ∃ y, ∀ (ι : Type) [Fintype ι] (p : Rules → ι → ℝ), FinitePrecision p (Promised A) →
+      ∀ K : Set (ι → ℝ), IsCompact K → (∀ r, Promised A r → p r ∈ K) →
+        ∃ z ∈ K, ∀ δ : ℝ, 0 < δ → ∀ F : List Rules, ∃ v : ℕ → Rules, Computable v ∧
+          ∀ n, (Promised A (v n) ∧ v n ∉ F ∧ q (v n) = y) ∧ dist (p (v n)) z < δ ∧
+            (ExpOriented (v n) ↔ Halts n) := rta28_limit
+
+example {ι : Type} [Fintype ι] (p q : ι → ℝ) (hp : IsLaw p) (hq : IsLaw q) :
+    1/4 - reportResidual p q = ∑ i, (p i-q i)^2 / (8 * (p i+q i)) :=
+  report_deficit hp hq
+
+example : ∃ A : List ℕ, ∀ (Y : Type) [Primcodable Y] [Finite Y] (q : Rules → Y), Computable q →
+    ∃ y, ∀ (ι : Type) [Fintype ι] (p : Rules → ι → ℝ), FinitePrecision p (Promised A) →
+      (∀ r, Promised A r → IsLaw (p r)) → ∀ F : List Rules, ∀ ε : ℝ, 0 < ε →
+        ∃ u v, AtRecord A q y F u ∧ AtRecord A q y F v ∧ ExpOriented u ∧ ¬ ExpOriented v ∧
+          reportVariation (p u) (p v) < ε ∧
+          (1 - ε)/4 < reportResidual (p u) (p v) ∧ reportResidual (p u) (p v) ≤ 1/4 ∧
+          (∀ t, (1 - ε)/4 < reportSquared (p u) (p v) t) ∧
+          ∀ t, (∀ i, 0 ≤ t i ∧ t i ≤ 1) → (1 - ε)/2 < reportError (p u) (p v) t :=
+  rta28_report
+
+example {d : ℕ} {r : Rules} (ha : InAlphabet d r) (c : ℕ) :
+    UnaryOrientable d c r ↔ ExpOrientedFrom c r := unary_iff ha c
+
+example {d : ℕ} {r : Rules} (ha : InAlphabet d r) :
+    (WellFounded fun v u : Term (chainSig d) Empty => unaryStep r u v) ↔ StrTerminates r :=
+  unary_ground ha
+
+example : ∃ d : ℕ, ∀ X : Rules → Prop,
+    (∀ r, (∀ c, UnaryOrientable d c r) → X r) →
+    (∀ r, X r → ∃ c, UnaryOrientable d c r) →
+    ¬ ∃ f : Rules →. Bool, Partrec f ∧
+      ∀ r, ProperPair r → InAlphabet d r → UnaryTerminates d r →
+        ∃ b, b ∈ f r ∧ (b = true ↔ X r) := rta28_unary

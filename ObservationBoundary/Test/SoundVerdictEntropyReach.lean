@@ -1,0 +1,17 @@
+import ObservationBoundary.Meta.OperationalInexpressibility.SoundVerdictEntropy
+
+/-! Full reach and axiom coverage for the `SoundVerdictEntropy` module. Permanent. -/
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.SoundVerdictEntropy.SoundVerdict
+#check @ObservationBoundary.Meta.OperationalInexpressibility.SoundVerdictEntropy.SoundVerdict.eq_true
+#check @ObservationBoundary.Meta.OperationalInexpressibility.SoundVerdictEntropy.outputLaw
+#check @ObservationBoundary.Meta.OperationalInexpressibility.SoundVerdictEntropy.outputLaw_eq_pointMass
+#check @ObservationBoundary.Meta.OperationalInexpressibility.SoundVerdictEntropy.outputLaw_entropy_zero
+#check @ObservationBoundary.Meta.OperationalInexpressibility.SoundVerdictEntropy.recursor_soundVerdict_true
+#check @ObservationBoundary.Meta.OperationalInexpressibility.SoundVerdictEntropy.recursor_outputLaw_entropy_zero
+
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.SoundVerdictEntropy.SoundVerdict.eq_true
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.SoundVerdictEntropy.outputLaw_eq_pointMass
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.SoundVerdictEntropy.outputLaw_entropy_zero
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.SoundVerdictEntropy.recursor_soundVerdict_true
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.SoundVerdictEntropy.recursor_outputLaw_entropy_zero

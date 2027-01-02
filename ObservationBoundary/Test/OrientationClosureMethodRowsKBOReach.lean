@@ -1,0 +1,706 @@
+import ObservationBoundary.Meta.Methods.OrientationClosure.MethodRowsKBO
+
+/-! # MethodRowsKBO reach and axiom check -/
+
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KStatus
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KStatus
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOCore
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOCore
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_var
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_var
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_app
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_app
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL_nil
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL_nil
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL_cons
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL_cons
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL_append
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL_append
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_subst
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_subst
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_congr
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_congr
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_var
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_var
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_app
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_app
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_update_linear
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_update_linear
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.nsmul_le_nsmul_of_le'
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.nsmul_le_nsmul_of_le'
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.nsmul_lt_nsmul_of_lt'
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.nsmul_lt_nsmul_of_lt'
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.le_nsmul_of_one_le'
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.le_nsmul_of_one_le'
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lt_nsmul_of_two_le'
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lt_nsmul_of_two_le'
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lt_add_add_of_parts
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lt_add_add_of_parts
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_nonneg
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_nonneg
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL_nonneg
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL_nonneg
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_le_evL_of_mem
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_le_evL_of_mem
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.LexLT
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.LexLT
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.LexA
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.LexA
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acc_lexA
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acc_lexA
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.HOGt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.HOGt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transGen_cutExpand_of_dominated
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transGen_cutExpand_of_dominated
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.hoGt_transGen
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.hoGt_transGen
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOCore.WFT
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOCore.WFT
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.tower
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.tower
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wft_args
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wft_args
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wft_arOK
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wft_arOK
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOCore.wt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOCore.wt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOCore.Special
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOCore.Special
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_var
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_var
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_app
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_app
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOCore.Laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOCore.Laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.special_of_wft
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.special_of_wft
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_nonneg
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_nonneg
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_arg_le
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_arg_le
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_ge_w0
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_ge_w0
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_pos
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_pos
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_arg_lt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_arg_lt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOCore.VC
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOCore.VC
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.Gt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.Gt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KR
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KR
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_wt_le
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_wt_le
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_vc
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_vc
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_irrefl
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_irrefl
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_ne
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_ne
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kr_irrefl
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kr_irrefl
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acc_kr
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acc_kr
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kr_wellFounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kr_wellFounded
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.exists_maximal_of_trans_irrefl
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.exists_maximal_of_trans_irrefl
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.take_eq_take_of_le
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.take_eq_take_of_le
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.getElem_eq_of_take_eq
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.getElem_eq_of_take_eq
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.getElem_length_cons
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.getElem_length_cons
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.count_ctx
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.count_ctx
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.hoGt_trans
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.hoGt_trans
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.hoGt_decomp
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.hoGt_decomp
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.dm_to_hoGt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.dm_to_hoGt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_trans_aux
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_trans_aux
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_trans
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_trans
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL_ctx_eq
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL_ctx_eq
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL_ctx_le
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL_ctx_le
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL_ctx_lt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.evL_ctx_lt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_ctx
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_ctx
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_zero_zero
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_zero_zero
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.tower_succ
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.tower_succ
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.tower_app_self
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.tower_app_self
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subst_tower
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subst_tower
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.length_applyList
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.length_applyList
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.getElem_applyList
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.getElem_applyList
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.take_applyList
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.take_applyList
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wft_tower
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wft_tower
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_subst
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_subst
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_tower
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_tower
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_subst
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_subst
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_tower
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_tower
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_update_step
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_update_step
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_update_step_lt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_update_step_lt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.update_ite_insert
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.update_ite_insert
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_le_of_cnt_le
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_le_of_cnt_le
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_lt_of_cnt_le
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_lt_of_cnt_le
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.vc_subst
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.vc_subst
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_subst_le
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_subst_le
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_subst_lt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wt_subst_lt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.shape_of_wt_eq_w0
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.shape_of_wt_eq_w0
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_tower
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_tower
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_subst
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_subst
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kbo_reductionOrder
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kbo_reductionOrder
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_arg
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gt_arg
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOReductionOrder
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOReductionOrder
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kbo_isReductionOrder
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kbo_isReductionOrder
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.SchemaSym
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.SchemaSym
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schemaAr
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schemaAr
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.embed
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.embed
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wft_embed
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wft_embed
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schema_prec_wf
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schema_prec_wf
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.rankPrec
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.rankPrec
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.rankPrec_irrefl
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.rankPrec_irrefl
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.rankPrec_trans
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.rankPrec_trans
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schemaRank
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schemaRank
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wsRank
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wsRank
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schemaCore_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schemaCore_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOAcceptsDup
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.KBOAcceptsDup
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboAcceptsDup_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboAcceptsDup_iff
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kbo_not_gt_of_cnt_lt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kbo_not_gt_of_cnt_lt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payloadCount
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payloadCount
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payloadCount_var
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payloadCount_var
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payloadCount_zero
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payloadCount_zero
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payloadCount_succ
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payloadCount_succ
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payloadCount_wrap
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payloadCount_wrap
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payloadCount_recur
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payloadCount_recur
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payTower
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payTower
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payloadCount_payTower
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payloadCount_payTower
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payload_wrapUnbounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payload_wrapUnbounded
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payload_gainBounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.payload_gainBounded
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.barrier_cell_strict_reversal
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.barrier_cell_strict_reversal
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kbo_rejects_dup
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kbo_rejects_dup
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOData
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOData
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOLaws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOLaws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOCore
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOCore
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOCore_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOCore_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBO_order
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBO_order
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOAccepts
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOAccepts
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOResult
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOResult
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBO_rejects
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBO_rejects
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBO_universal
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBO_universal
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOWitness
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOWitness
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOWitness_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOWitness_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOWitness_result
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOWitness_result
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOWitness_feature
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBOWitness_feature
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBO_mutation
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.standardKBO_mutation
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOData
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOData
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOLaws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOLaws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOCore
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOCore
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOCore_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOCore_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBO_order
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBO_order
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOAccepts
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOAccepts
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOResult
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOResult
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBO_universal
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBO_universal
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.scCoeff
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.scCoeff
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.scWeight
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.scWeight
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOWitness
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOWitness
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.scCoeff_pos
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.scCoeff_pos
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOWitness_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOWitness_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOWitness_result
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOWitness_result
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOWitness_feature
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBOWitness_feature
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.scCoeffMutant
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.scCoeffMutant
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBO_mutation
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subtermCoefficientKBO_mutation
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusData
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusData
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusLaws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusLaws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusCore
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusCore
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusCore_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusCore_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatus_order
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatus_order
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusAccepts
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusAccepts
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusResult
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusResult
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatus_rejects
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatus_rejects
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatus_universal
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatus_universal
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wsWeight
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wsWeight
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wsStatus
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wsStatus
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusWitness
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusWitness
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusWitness_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusWitness_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusWitness_result
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusWitness_result
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusWitness_feature
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatusWitness_feature
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatus_mutation
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.kboWithStatus_mutation
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOData
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOData
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOLaws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOLaws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOCore
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOCore
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.natOrdinal_natCast_pos
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.natOrdinal_natCast_pos
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOCore_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOCore_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBO_order
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBO_order
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOAccepts
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOAccepts
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOResult
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOResult
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBO_universal
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBO_universal
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.tkWeight
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.tkWeight
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOWitness
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOWitness
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOWitness_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOWitness_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOWitness_result
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOWitness_result
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.repr_omega'
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.repr_omega'
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOWitness_feature
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBOWitness_feature
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBO_mutation
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.transfiniteKBO_mutation
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.GKBOCore
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.GKBOCore
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aev
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aev
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aevL
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aevL
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aev_var
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aev_var
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aev_app
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aev_app
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aevL_eq_map
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aevL_eq_map
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aev_app_ctx
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aev_app_ctx
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aev_subst
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aev_subst
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.GGt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.GGt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.GKR
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.GKR
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.GKBOCore.Laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.GKBOCore.Laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_ge
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_ge
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aev_arg_lt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.aev_arg_lt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_arg
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_arg
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_irrefl
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_irrefl
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_trans
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_trans
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_ctx
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_ctx
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_subst
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_subst
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_acc
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_acc
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_wellFounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ggt_wellFounded
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.GKBOReductionOrder
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.GKBOReductionOrder
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gkbo_isReductionOrder
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gkbo_isReductionOrder
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.append_cons_len_one
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.append_cons_len_one
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.append_cons_len_two
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.append_cons_len_two
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.append_cons_len_three
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.append_cons_len_three
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schemaListInterp
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schemaListInterp
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schemaListInterp_off
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schemaListInterp_off
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schemaListInterp_mono
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schemaListInterp_mono
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schemaListInterp_simple
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schemaListInterp_simple
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.dupLhs
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.dupLhs
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.dupRhs
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.dupRhs
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.zeroLhs
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.zeroLhs
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.zeroRhs
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.zeroRhs
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.triSubst
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.triSubst
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subst_embed
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.subst_embed
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.embed_plug_ctx
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.embed_plug_ctx
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schema_termination_of_order
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.schema_termination_of_order
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOData
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOData
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOLaws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOLaws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOCore
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOCore
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOCore_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOCore_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBO_order
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBO_order
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gAccepts_dup_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gAccepts_dup_iff
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gAccepts_zero_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gAccepts_zero_iff
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOAccepts
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOAccepts
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOResult
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOResult
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBO_sound
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBO_sound
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOWitness
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOWitness
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOWitness_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOWitness_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOWitness_accepts
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOWitness_accepts
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOWitness_result
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOWitness_result
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gAddRank
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gAddRank
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOAdditive
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOAdditive
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOAdditive_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOAdditive_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOWitness_feature
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBOWitness_feature
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBO_mutation
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBO_mutation
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wEval_mono'
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.wEval_mono'
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOData
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOData
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOLaws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOLaws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOGen
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOGen
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOGen_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOGen_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBO_order
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBO_order
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOAccepts
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOAccepts
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOResult
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOResult
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBO_sound
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBO_sound
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBO_classification
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBO_classification
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBO_decides
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBO_decides
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOWitness
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOWitness
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOWitness_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOWitness_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOWitness_accepts
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOWitness_accepts
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOWitness_result
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOWitness_result
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOTie
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOTie
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOLinearR
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOLinearR
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOWitness_feature
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBOWitness_feature
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBO_mutation
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.polynomialKBO_mutation
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOData
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOData
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOLaws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOLaws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeTerm
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeTerm
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfCurry
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfCurry
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfCurryArgs
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfCurryArgs
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfCount
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfCount
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfWeight
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfWeight
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfRootRank
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfRootRank
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfKey
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfKey
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOGt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOGt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfKeyLT_irrefl
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfKeyLT_irrefl
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfKeyLT_trans
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfKeyLT_trans
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOGt_irrefl
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOGt_irrefl
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOGt_trans
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOGt_trans
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOGt_wf
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOGt_wf
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfEvL_eq_sum
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfEvL_eq_sum
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfCount_curryArgs
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfCount_curryArgs
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfCount_curry
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfCount_curry
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfWeight_curryArgs
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfWeight_curryArgs
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfWeight_curry_app
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfWeight_curry_app
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfWeight_curry_embed_recur
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfWeight_curry_embed_recur
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_embed_recur
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_embed_recur
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_embed_zero
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_embed_zero
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfSubst
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfSubst
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfWeight_subst_le
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lfWeight_subst_le
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOAccepts
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOAccepts
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOResult
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOResult
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBO_rejects
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBO_rejects
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBO_universal
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBO_universal
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOWitness
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOWitness
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOWitness_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOWitness_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOWitness_result
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOWitness_result
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOWitness_feature
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBOWitness_feature
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBO_mutation
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.lambdaFreeKBO_mutation
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ACStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ACStep
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ACEquiv
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ACEquiv
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_one_ACStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_one_ACStep
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_one_ACStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_one_ACStep
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_one_AC
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ev_one_AC
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_one_AC
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.cnt_one_AC
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acSymCode
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acSymCode
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acBag
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acBag
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acBagL
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acBagL
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acBag_ACStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acBag_ACStep
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acBag_AC
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acBag_AC
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOData
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOData
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOLaws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOLaws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acWt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acWt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acRootRank
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acRootRank
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKey
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKey
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKeyLT
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKeyLT
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOGt
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOGt
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acRootRank_ACStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acRootRank_ACStep
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acRootRank_AC
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acRootRank_AC
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acWt_AC
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acWt_AC
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKey_AC
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKey_AC
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.prodLexNat_irrefl
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.prodLexNat_irrefl
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.prodLexNat_trans
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.prodLexNat_trans
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.dershowitzManna_irrefl
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.dershowitzManna_irrefl
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKeyLT_irrefl
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKeyLT_irrefl
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKeyLT_trans
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKeyLT_trans
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKeyLT_wf
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKeyLT_wf
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOGt_irrefl
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOGt_irrefl
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOGt_trans
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOGt_trans
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOGt_wf
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOGt_wf
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOGt_invariant
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOGt_invariant
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOAccepts
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOAccepts
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOResult
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOResult
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBO_rejects
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBO_rejects
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBO_universal
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBO_universal
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOWitness
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOWitness
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOWitness_laws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOWitness_laws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOWitness_result
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOWitness_result
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acRepLeft
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acRepLeft
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acRepRight
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acRepRight
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acReps_eqv
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acReps_eqv
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acReps_equal
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acReps_equal
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOWitness_feature
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOWitness_feature
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBO_mutation
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBO_mutation
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.c12LexKBO
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.c12LexKBO
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.c12Left
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.c12Left
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.c12Right
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.c12Right
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBO_C12_selfLoop
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBO_C12_selfLoop
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBO_C13_contextLoss
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBO_C13_contextLoss
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gkbo_of_step
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gkbo_of_step
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gkbo_step_wf
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.gkbo_step_wf
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBO_methodIdentity
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.generalizedKBO_methodIdentity
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ACKBONecessaryComparison
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ACKBONecessaryComparison
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ACKBOOrientsDuplicator
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.ACKBOOrientsDuplicator
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.no_ACKBO_variableCondition_orients_duplicator
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.no_ACKBO_variableCondition_orients_duplicator
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOControlNecessaryComparison
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBOControlNecessaryComparison
+#check @ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBO_methodIdentity
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodRowsKBO.acKBO_methodIdentity

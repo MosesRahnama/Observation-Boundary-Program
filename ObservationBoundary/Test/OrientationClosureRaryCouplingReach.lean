@@ -1,0 +1,36 @@
+import ObservationBoundary.Meta.Methods.OrientationClosure.RaryCoupling
+
+/-! # RaryCoupling reach and axiom check -/
+
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.RarySchema
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.RarySchema
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.OrientsR
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.OrientsR
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.RetainsR
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.RetainsR
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.gainR
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.gainR
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.wrapCostR
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.wrapCostR
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.orientsR_iff_cost_lt_gain
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.orientsR_iff_cost_lt_gain
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.rary_retention_forces_gain
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.rary_retention_forces_gain
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.rary_barrier
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.rary_barrier
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.rary_barrier_cell
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.rary_barrier_cell
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.zeroAritySchema
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.zeroAritySchema
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.rary_barrier_needs_positive_arity
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.rary_barrier_needs_positive_arity
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.ofBinary
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.ofBinary
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.ofBinary_orients_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.ofBinary_orients_iff
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.ofBinary_retains_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.ofBinary_retains_iff
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.rary_one_barrier_iff_binary
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.rary_one_barrier_iff_binary
+#check @ObservationBoundary.Methods.OrientationClosure.RaryCoupling.rary_one_barrier_and_binary
+#print axioms ObservationBoundary.Methods.OrientationClosure.RaryCoupling.rary_one_barrier_and_binary

@@ -1,0 +1,27 @@
+import ObservationBoundary.Meta.BoundaryObserver.BoundaryAlgebraGarblingRecovery
+
+set_option autoImplicit false
+
+#check @ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.pairScore
+#print axioms ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.pairScore
+
+#check @ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.centered_pair_moment
+#print axioms ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.centered_pair_moment
+
+#check @ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.discrimination_garbling_defect
+#print axioms ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.discrimination_garbling_defect
+
+#check @ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.discrimination_garbling_eq_iff_scores
+#print axioms ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.discrimination_garbling_eq_iff_scores
+
+#check @ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.bayesPairReverse
+#print axioms ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.bayesPairReverse
+
+#check @ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.bayesPairReverse_stochastic
+#print axioms ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.bayesPairReverse_stochastic
+
+#check @ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.bayesPairReverse_recovers_of_eq
+#print axioms ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.bayesPairReverse_recovers_of_eq
+
+#check @ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.discrimination_garbling_eq_iff_recovery
+#print axioms ObservationBoundary.Meta.BoundaryObserver.DiscriminationGarbling.discrimination_garbling_eq_iff_recovery

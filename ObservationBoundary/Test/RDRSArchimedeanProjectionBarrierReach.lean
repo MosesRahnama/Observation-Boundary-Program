@@ -1,0 +1,9 @@
+import ObservationBoundary.Meta.RDRSArchimedeanProjectionBarrier
+
+namespace ObservationBoundary.Test.RDRSArchimedeanProjectionBarrierReach
+
+#check @ObservationBoundary.RDRSArchimedeanProjectionBarrier.supersededBy
+#check @ObservationBoundary.RDRSArchimedeanProjectionBarrier.rdrs_archimedean_projection_barrier_shim_marker
+#check @ObservationBoundary.RDRSAlgebraicInterpretationAtlas.rdrs_algebraic_interpretation_layer_closed
+
+end ObservationBoundary.Test.RDRSArchimedeanProjectionBarrierReach

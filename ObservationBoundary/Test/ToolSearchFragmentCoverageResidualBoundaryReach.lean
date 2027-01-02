@@ -1,0 +1,38 @@
+import ObservationBoundary.Meta.ToolSearchFragmentCoverage_ResidualBoundary
+
+namespace ToolSearchFragmentCoverageResidualBoundaryReach
+
+#check ObservationBoundary.ToolSearchFragmentCoverageResidualBoundary.ToolSearchResidualBoundaryCatalog
+#check ObservationBoundary.ToolSearchFragmentCoverageResidualBoundary.covered_tool_search_families_have_status_and_certificate
+#check ObservationBoundary.ToolSearchFragmentCoverageResidualBoundary.residual_tool_search_families_have_residual_status
+#check ObservationBoundary.ToolSearchFragmentCoverageResidualBoundary.tool_search_residual_boundary_catalog
+#check ObservationBoundary.ToolSearchFragmentCoverageResidualBoundary.tool_search_exact_inventory_implies_boundary_catalog
+
+open ObservationBoundary.ToolSearchFragmentCoverage
+open ObservationBoundary.ToolSearchFragmentCoverageStatus
+open ObservationBoundary.ToolSearchFragmentCoveragePerFamily
+open ObservationBoundary.ToolSearchFragmentCoverageListAudit
+open ObservationBoundary.ToolSearchFragmentCoverageExactness
+open ObservationBoundary.ToolSearchFragmentCoverageResidualBoundary
+
+example {Sys : ObservationBoundary.StepDuplicating.StepDuplicatingSchema.StepDuplicatingSystem} :
+    ToolSearchResidualBoundaryCatalog Sys := by
+  exact tool_search_residual_boundary_catalog (Sys := Sys)
+
+example {Sys : ObservationBoundary.StepDuplicating.StepDuplicatingSchema.StepDuplicatingSystem} :
+    coveredFragmentFamilyStatus ToolSearchFragmentFamily.extendedCrossQuadratic =
+      CoverageStatus.covered
+      ∧ familyCoveredByCertificate Sys ToolSearchFragmentFamily.extendedCrossQuadratic := by
+  exact covered_tool_search_families_have_status_and_certificate (Sys := Sys) _
+    (theoremBackedToolSearchFamilies_complete _)
+
+example : residualFragmentFamilyStatus ResidualFragmentFamily.unrestrictedNonlinearDirect =
+    CoverageStatus.residualExclusion := by
+  exact residual_tool_search_families_have_residual_status _ (residualToolSearchFamilies_complete _)
+
+example {Sys : ObservationBoundary.StepDuplicating.StepDuplicatingSchema.StepDuplicatingSystem} :
+    ToolSearchResidualBoundaryCatalog Sys := by
+  exact tool_search_exact_inventory_implies_boundary_catalog (Sys := Sys)
+    tool_search_fragment_exact_inventory
+
+end ToolSearchFragmentCoverageResidualBoundaryReach

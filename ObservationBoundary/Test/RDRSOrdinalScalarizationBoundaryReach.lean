@@ -1,0 +1,10 @@
+import ObservationBoundary.Meta.RDRSOrdinalScalarizationBoundary
+
+namespace ObservationBoundary.Test.RDRSOrdinalScalarizationBoundaryReach
+
+#check @ObservationBoundary.RDRSOrdinalScalarizationBoundary.supersededBy
+#check @ObservationBoundary.RDRSOrdinalScalarizationBoundary.rdrs_ordinal_scalarization_boundary_shim_marker
+#check @ObservationBoundary.RDRSPathOrderDichotomy.pathOrderAtlasRows_length
+#check @ObservationBoundary.RDRSAlgebraicInterpretationAtlas.rdrs_algebraic_interpretation_layer_closed
+
+end ObservationBoundary.Test.RDRSOrdinalScalarizationBoundaryReach

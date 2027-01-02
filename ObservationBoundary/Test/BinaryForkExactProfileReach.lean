@@ -1,0 +1,306 @@
+import ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile
+
+/-! Declaration, axiom, and semantic-instance checks for the binary-fork profile. -/
+
+set_option autoImplicit false
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportScope
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportScope
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportData
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportData
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.semanticProfile_invariant_under_relationIso
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.semanticProfile_invariant_under_relationIso
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryWitnessAdequacy
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryWitnessAdequacy
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryWitnessAdequacy_rank
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryWitnessAdequacy_rank
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.forkARS
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.forkARS
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.forkARS_fintype
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.forkARS_fintype
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawScope
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawScope
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedScope
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedScope
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawCloses
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawCloses
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.raw_coverable
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.raw_coverable
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedCloses
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedCloses
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensed_coverable
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensed_coverable
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawData
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawData
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedData
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedData
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.raw_repairCandidates_exact
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.raw_repairCandidates_exact
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.raw_repair_cover_exact
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.raw_repair_cover_exact
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.raw_repair_cost_exact
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.raw_repair_cost_exact
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawExactProfile
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawExactProfile
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedExactProfile
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedExactProfile
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.raw_binaryWitness_rank
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.raw_binaryWitness_rank
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensed_binaryWitness_rank
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensed_binaryWitness_rank
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryFork_raw_profile_exact
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryFork_raw_profile_exact
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryFork_licensed_profile_exact
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryFork_licensed_profile_exact
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryFork_profile_drop_exact
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryFork_profile_drop_exact
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.raw_profile_cost_injective
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.raw_profile_cost_injective
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.same_relation_different_repair_cost_profiles
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.same_relation_different_repair_cost_profiles
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.licensedIso
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.licensedIso
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.rawData
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.rawData
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.licensedData
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.licensedData
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryForkPresentation_profile_drop_exact
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryForkPresentation_profile_drop_exact
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.canonicalPresentation
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.canonicalPresentation
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.fintype
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.fintype
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryForkPresentation_profile_exact_unconditional
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryForkPresentation_profile_exact_unconditional
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawDefectAdequacy
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawDefectAdequacy
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedDefectAdequacy
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedDefectAdequacy
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawRepairSemantics
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawRepairSemantics
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedRepairSemantics
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedRepairSemantics
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryWitnessModel
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryWitnessModel
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryWitnessModel_adequate_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryWitnessModel_adequate_iff
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawWitnessLanguageAdequacy
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawWitnessLanguageAdequacy
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedWitnessLanguageAdequacy
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedWitnessLanguageAdequacy
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.optimalBinaryCode
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.optimalBinaryCode
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.optimalPrefixCode
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.optimalPrefixCode
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.optimalPrefixCode_injective
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.optimalPrefixCode_injective
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.optimalPrefixCode_prefixFree
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.optimalPrefixCode_prefixFree
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawAlternativeCarrier
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawAlternativeCarrier
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedAlternativeCarrier
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedAlternativeCarrier
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawMorphism
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawMorphism
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licenseMorphism
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licenseMorphism
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawSemanticAdequacy
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.rawSemanticAdequacy
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedSemanticAdequacy
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.licensedSemanticAdequacy
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.certified_same_relation_different_prices
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.certified_same_relation_different_prices
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.mk
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.mk
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.rawIso
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.rawIso
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.licensed
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.licensed
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.licensed_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.licensed_iff
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.joinable_transport_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.joinable_transport_iff
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.normalizing_transport
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.normalizing_transport
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.imageRelation
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.imageRelation
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.imageRelationIso
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.imageRelationIso
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportDefectAdequacy
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportDefectAdequacy
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.peakResolved_image_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.peakResolved_image_iff
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportRepairSemantics
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportRepairSemantics
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportWitnessLanguageAdequacy
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportWitnessLanguageAdequacy
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportAlternativeCarrier
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportAlternativeCarrier
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportSemanticAdequacy
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportSemanticAdequacy
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.decodeBinaryCode
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.decodeBinaryCode
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.decodeBinaryCode_encode
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.decodeBinaryCode_encode
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportedBinaryCode
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportedBinaryCode
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportedBinaryDecode
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportedBinaryDecode
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportedBinaryCode_eq_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportedBinaryCode_eq_iff
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportedBinaryDecode_encode
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.transportedBinaryDecode_encode
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.licensed_sub_raw
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.licensed_sub_raw
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.rawMorphism
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.rawMorphism
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.licenseMorphism
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.licenseMorphism
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.rawSemanticAdequacy
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.rawSemanticAdequacy
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.licensedSemanticAdequacy
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.BinaryForkPresentation.licensedSemanticAdequacy
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryForkPresentation_certified_profiles
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.binaryForkPresentation_certified_profiles
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.steps_map
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.steps_map
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.steps_pull
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.steps_pull
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.reach_map
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.reach_map
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.reach_pull
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.reach_pull
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.normalForm_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.normalForm_iff
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.terminalEquiv
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.terminalEquiv
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.terminalFintype
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.terminalFintype
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.terminal_card
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.terminal_card
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.licensedEmbedding
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.licensedEmbedding
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.localARS
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.localARS
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.localFintype
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.localFintype
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.presentation
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.presentation
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ambientBinaryFork_profile_exact
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ambientBinaryFork_profile_exact
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ambientBinaryFork_terminal_counts
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ambientBinaryFork_terminal_counts
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ko7AmbientARS
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ko7AmbientARS
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ko7AmbientBinaryFork
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ko7AmbientBinaryFork
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ko7_binaryFork_profile_recovery
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ko7_binaryFork_profile_recovery
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ko7_binaryFork_ambient_terminals
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ko7_binaryFork_ambient_terminals
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.mk
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.mk
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.map
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.map
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.step_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.step_iff
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.forward_closed
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.ClosedRelationEmbedding.forward_closed
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.mk
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.mk
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.raw
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.raw
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.licensed
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.licensed
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.licensed_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.licensed_iff
+#check @ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.licensed_sub_raw
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile.AmbientBinaryFork.licensed_sub_raw
+
+namespace ObservationBoundary.Test.BinaryForkExactProfileReach
+
+open ObservationBoundary.Meta.OperationalInexpressibility.BinaryForkExactProfile
+open ObservationBoundary.Meta.LicensedBoundaryCalculus
+open ObservationBoundary.Meta.DistinctionBoundary.Quantitative
+open ObservationBoundary.Meta.DistinctionBoundary.MinimalFork
+
+noncomputable section
+
+example (cost : Nat) : semanticProfile (rawData cost) = rawExactProfile cost :=
+  binaryFork_raw_profile_exact cost
+
+example (cost : Nat) : semanticProfile (licensedData cost) = licensedExactProfile :=
+  binaryFork_licensed_profile_exact cost
+
+example : (rawData 0).scope = (rawData 1).scope ∧
+    semanticProfile (rawData 0) ≠ semanticProfile (rawData 1) :=
+  same_relation_different_repair_cost_profiles
+
+example (cost : Nat) : SemanticAdequacyCertificate.{0, 0, 0, 0, 0, 0} rawMorphism (rawData cost) :=
+  rawSemanticAdequacy cost
+
+example (cost : Nat) : SemanticAdequacyCertificate.{0, 0, 0, 0, 0, 0} licenseMorphism (licensedData cost) :=
+  licensedSemanticAdequacy cost
+
+example : ¬ Nonempty ({x // x ∈ terminalSupport Fork3Step .source} ↪ BitWord 0) := by
+  intro h
+  have hle := witnessRank_le_of_adequate
+    (binaryWitnessAdequacy {x // x ∈ terminalSupport Fork3Step .source}) h
+  rw [raw_binaryWitness_rank] at hle
+  omega
+
+example : Nonempty ({x // x ∈ terminalSupport Fork3Step .source} ↪ BitWord 1) := by
+  have h := witnessRank_adequate
+    (binaryWitnessAdequacy {x // x ∈ terminalSupport Fork3Step .source})
+  rw [raw_binaryWitness_rank] at h
+  exact h
+
+example : witnessRank (binaryWitnessAdequacy Empty) = 0 := by
+  rw [binaryWitnessAdequacy_rank]
+  norm_num [Nat.clog]
+
+example : witnessRank (binaryWitnessAdequacy (Fin 4)) = 2 := by
+  rw [binaryWitnessAdequacy_rank]
+  norm_num [Nat.clog]
+
+example : semanticProfile (canonicalPresentation.rawData 7) = rawExactProfile 7 ∧
+    semanticProfile (canonicalPresentation.licensedData 7) = licensedExactProfile :=
+  binaryForkPresentation_profile_drop_exact canonicalPresentation 7
+
+universe u
+example {A : ARS.{u}} (P : BinaryForkPresentation A) (cost : Nat) :
+    letI : Fintype A.Carrier := P.fintype
+    semanticProfile (P.rawData cost) = rawExactProfile cost ∧
+      semanticProfile (P.licensedData cost) = licensedExactProfile :=
+  binaryForkPresentation_profile_exact_unconditional P cost
+
+example {A : ARS.{u}} (P : AmbientBinaryFork A) :
+    letI := P.raw.terminalFintype .source
+    Fintype.card {y // Reach A.step (P.raw.map .source) y ∧
+      ObservationBoundary.Meta.DistinctionBoundary.Quantitative.NormalForm A.step y} = 2 :=
+  (ambientBinaryFork_terminal_counts P).1
+
+example :
+    letI : Fintype {y : ObservationBoundary.Trace // Reach ObservationBoundary.Step (.eqW .void .void) y ∧
+      ObservationBoundary.Meta.DistinctionBoundary.Quantitative.NormalForm ObservationBoundary.Step y} :=
+      ko7AmbientBinaryFork.raw.terminalFintype .source
+    Fintype.card {y : ObservationBoundary.Trace // Reach ObservationBoundary.Step (.eqW .void .void) y ∧
+      ObservationBoundary.Meta.DistinctionBoundary.Quantitative.NormalForm ObservationBoundary.Step y} = 2 :=
+  ko7_binaryFork_ambient_terminals.1
+
+example {A : ARS.{u}} (P : AmbientBinaryFork A)
+    (y : {t // Reach A.step (P.raw.map .source) t ∧
+      ObservationBoundary.Meta.DistinctionBoundary.Quantitative.NormalForm A.step t}) :
+    transportedBinaryDecode (P.raw.terminalEquiv .source)
+      (transportedBinaryCode (P.raw.terminalEquiv .source) y) = some y :=
+  transportedBinaryDecode_encode (P.raw.terminalEquiv .source) y
+
+end
+end ObservationBoundary.Test.BinaryForkExactProfileReach

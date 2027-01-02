@@ -1,0 +1,52 @@
+import ObservationBoundary.Meta.MutualDuplication_FiniteSchema_BuilderMapping
+
+namespace MutualDuplicationFiniteSchemaBuilderMappingReach
+
+open ObservationBoundary
+
+#check ObservationBoundary.MutualDuplicationFiniteSchema.FiniteCycleBuilderMapping.SearchCertificate
+#check ObservationBoundary.MutualDuplicationFiniteSchema.FiniteCycleBuilderMapping.SearchCertificate.toBuilder
+#check ObservationBoundary.MutualDuplicationFiniteSchema.FiniteCycleBuilderMapping.SearchCertificate.StepCtx
+#check ObservationBoundary.MutualDuplicationFiniteSchema.FiniteCycleBuilderMapping.SearchCertificate.GlobalOrientsCtx
+#check ObservationBoundary.MutualDuplicationFiniteSchema.FiniteCycleBuilderMapping.SearchCertificate.KCycleAffineAt
+#check ObservationBoundary.MutualDuplicationFiniteSchema.FiniteCycleBuilderMapping.SearchCertificate.KCycleAffineAtZero
+#check ObservationBoundary.MutualDuplicationFiniteSchema.FiniteCycleBuilderMapping.SearchCertificate.cycle_realized_at
+#check ObservationBoundary.MutualDuplicationFiniteSchema.FiniteCycleBuilderMapping.SearchCertificate.no_global_orients_ctx_additive
+#check ObservationBoundary.MutualDuplicationFiniteSchema.FiniteCycleBuilderMapping.SearchCertificate.no_global_orients_ctx_affine_of_unbounded_at
+#check ObservationBoundary.MutualDuplicationFiniteSchema.FiniteCycleBuilderMapping.SearchCertificate.no_global_orients_ctx_affine_of_unbounded
+
+#check ObservationBoundary.MutualDuplicationFiniteSchema.Constructors.TwoRuleData.toSearchCertificate
+#check ObservationBoundary.MutualDuplicationFiniteSchema.Constructors.TwoRuleData.toSearchCertificate_toBuilder_eq
+#check ObservationBoundary.MutualDuplicationFiniteSchema.Constructors.ThreeRuleData.toSearchCertificate
+#check ObservationBoundary.MutualDuplicationFiniteSchema.Constructors.ThreeRuleData.toSearchCertificate_toBuilder_eq
+
+#check ObservationBoundary.MutualDuplicationFiniteSchema.KCycleSystem.twoRuleWitnessSearchCertificate
+#check ObservationBoundary.MutualDuplicationFiniteSchema.KCycleSystem.threeRuleWitnessSearchCertificate
+#check ObservationBoundary.MutualDuplicationFiniteSchema.KCycleSystem.twoRuleWitnessSearchCertificate_toBuilder_eq
+#check ObservationBoundary.MutualDuplicationFiniteSchema.KCycleSystem.threeRuleWitnessSearchCertificate_toBuilder_eq
+
+example :
+    Relation.TransGen
+      (ObservationBoundary.MutualDuplicationFiniteSchema.FiniteCycleBuilderMapping.SearchCertificate.StepCtx
+        ObservationBoundary.MutualDuplicationFiniteSchema.KCycleSystem.twoRuleWitnessSearchCertificate)
+      (ObservationBoundary.MutualDuplicationFiniteSchema.KCycleSchema.cycleSource
+        ObservationBoundary.MutualDuplicationFiniteSchema.KCycleSystem.twoRuleWitnessSearchCertificate.toBuilder.toKCycleSystem.toKCycleSchema
+        0
+        ObservationBoundary.MutualDuplicationCase.AltTerm.base
+        ObservationBoundary.MutualDuplicationCase.AltTerm.base
+        ObservationBoundary.MutualDuplicationCase.AltTerm.base)
+      (ObservationBoundary.MutualDuplicationFiniteSchema.KCycleSchema.cycleTarget
+        ObservationBoundary.MutualDuplicationFiniteSchema.KCycleSystem.twoRuleWitnessSearchCertificate.toBuilder.toKCycleSystem.toKCycleSchema
+        0
+        ObservationBoundary.MutualDuplicationCase.AltTerm.base
+        ObservationBoundary.MutualDuplicationCase.AltTerm.base
+        ObservationBoundary.MutualDuplicationCase.AltTerm.base) := by
+  exact
+    ObservationBoundary.MutualDuplicationFiniteSchema.FiniteCycleBuilderMapping.SearchCertificate.cycle_realized_at
+      ObservationBoundary.MutualDuplicationFiniteSchema.KCycleSystem.twoRuleWitnessSearchCertificate
+      0
+      ObservationBoundary.MutualDuplicationCase.AltTerm.base
+      ObservationBoundary.MutualDuplicationCase.AltTerm.base
+      ObservationBoundary.MutualDuplicationCase.AltTerm.base
+
+end MutualDuplicationFiniteSchemaBuilderMappingReach

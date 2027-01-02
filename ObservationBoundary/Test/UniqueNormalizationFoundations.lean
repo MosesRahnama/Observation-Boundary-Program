@@ -1,0 +1,1524 @@
+import ObservationBoundary.Meta.UniqueNormalization.NormalizationCore
+import ObservationBoundary.Meta.UniqueNormalization.NormalizationDomains
+import ObservationBoundary.Meta.UniqueNormalization.NormalFormSaturation
+import ObservationBoundary.Meta.UniqueNormalization.NormalizerRealization
+import ObservationBoundary.Meta.UniqueNormalization.NormalizerForests
+import ObservationBoundary.Meta.UniqueNormalization.ConservativePolicies
+import ObservationBoundary.Meta.UniqueNormalization.NormalizerTransport
+import ObservationBoundary.Meta.UniqueNormalization.NormalizerTRS
+import ObservationBoundary.Meta.UniqueNormalization.NormalizationExamples
+
+/-!
+# Complete declaration and axiom reach for the normalization foundation
+
+The paired commands expose complete types and the axiom inventory of every
+named public declaration in the dedicated foundation modules. Compilation
+and current-artifact receipts, recorded separately, establish the result.
+-/
+
+set_option autoImplicit false
+set_option pp.universes true
+set_option pp.explicit true
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Star
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Star
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Conv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Conv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Subrel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Subrel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.NF
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.NF
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Normalizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Normalizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.WN
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.WN
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.UNR
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.UNR
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.UNC
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.UNC
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.CR
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.CR
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.NFP
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.NFP
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.SN
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.SN
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.star_mono
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.star_mono
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.star_map
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.star_map
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conv_of_star
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conv_of_star
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conv_mono
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conv_mono
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conv_map
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conv_map
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conv_of_join
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conv_of_join
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.nf_star_eq
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.nf_star_eq
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.star_from_nf_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.star_from_nf_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalizes_of_nf
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalizes_of_nf
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalizes_backward
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalizes_backward
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.star_first
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.star_first
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.star_invariant
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.star_invariant
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conv_invariant
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conv_invariant
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.unr_of_unc
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.unr_of_unc
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.cr_of_wn_unr
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.cr_of_wn_unr
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.join_trans
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.join_trans
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.join_of_conv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.join_of_conv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.unc_of_cr
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.unc_of_cr
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.nfp_of_cr
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.nfp_of_cr
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.cr_iff_unc_of_wn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.cr_iff_unc_of_wn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.cr_iff_unr_of_wn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.cr_iff_unr_of_wn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.acc_normalizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.acc_normalizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.wn_of_sn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.wn_of_sn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sn_subrel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sn_subrel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sn_irrefl
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sn_irrefl
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.empty_wn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.empty_wn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.empty_cr
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.empty_cr
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.empty_sn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.empty_sn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.cr_of_reachable_invariant
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.cr_of_reachable_invariant
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.idempotent_of_reachable_invariant
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.idempotent_of_reachable_invariant
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sn_no_two_cycle
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sn_no_two_cycle
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ConvertsToNF
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ConvertsToNF
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.HereditarilyNormalizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.HereditarilyNormalizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.NormalizingCarrier
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.NormalizingCarrier
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.NormalizingCore
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.NormalizingCore
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ForwardInvariant
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ForwardInvariant
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.CRAt
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.CRAt
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ReflectsNormalizingConversion
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ReflectsNormalizingConversion
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.core_star_lift
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.core_star_lift
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.core_star_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.core_star_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.core_conv_project
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.core_conv_project
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.core_nf_of_nf
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.core_nf_of_nf
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.core_wn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.core_wn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.core_nf_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.core_nf_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.core_unr_of_unr
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.core_unr_of_unr
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.unr_of_core_unr
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.unr_of_core_unr
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.unr_iff_core_cr
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.unr_iff_core_cr
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.NormalFormCarrier
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.NormalFormCarrier
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.chosenNF
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.chosenNF
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.chosenNF_reaches
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.chosenNF_reaches
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.chosenNF_unique
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.chosenNF_unique
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.chosenNF_step
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.chosenNF_step
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.chosenNF_eq_iff_core_conv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.chosenNF_eq_iff_core_conv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.core_reflection_of_unc
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.core_reflection_of_unc
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.unc_iff_core_cr_and_reflection
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.unc_iff_core_cr_and_reflection
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.core_reflection_iff_unc
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.core_reflection_iff_unc
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.core_conv_iff_of_unc
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.core_conv_iff_of_unc
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.convertsToNF_of_normalizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.convertsToNF_of_normalizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.convertsToNF_of_conv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.convertsToNF_of_conv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.convertsToNF_conv_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.convertsToNF_conv_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.hereditary_normalizes_self
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.hereditary_normalizes_self
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.hereditary_forward_star
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.hereditary_forward_star
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.hereditary_forward_invariant
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.hereditary_forward_invariant
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.forwardInvariant_star
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.forwardInvariant_star
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.hereditary_greatest
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.hereditary_greatest
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalizes_conv_iff_of_forward_invariant
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalizes_conv_iff_of_forward_invariant
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.hereditary_eq_normalizes_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.hereditary_eq_normalizes_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.hereditary_iff_normalizes_and_crAt
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.hereditary_iff_normalizes_and_crAt
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalizes_eq_convertsToNF_of_nfp
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalizes_eq_convertsToNF_of_nfp
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.nfp_iff_normalizes_eq_convertsToNF
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.nfp_iff_normalizes_eq_convertsToNF
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.nfp_iff_hereditary_eq_normalizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.nfp_iff_hereditary_eq_normalizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.nf_hereditarily_normalizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.nf_hereditarily_normalizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ConvertibleCarrier
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ConvertibleCarrier
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ConvertibleRestriction
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ConvertibleRestriction
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.classNF
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.classNF
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.classNF_converts
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.classNF_converts
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.classNF_unique
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.classNF_unique
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.classNF_eq_iff_conv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.classNF_eq_iff_conv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.classNF_eq_self_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.classNF_eq_self_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.classLabel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.classLabel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.classLabel_eq_iff_conv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.classLabel_eq_iff_conv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.classLabel_fixed_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.classLabel_fixed_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.classLabel_idempotent
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.classLabel_idempotent
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conversionSetoid
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conversionSetoid
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ambientNormalSetoid
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ambientNormalSetoid
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.CoreQuotient
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.CoreQuotient
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.AmbientNormalQuotient
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.AmbientNormalQuotient
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalizingToConvertible
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalizingToConvertible
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormToCoreQuotient
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormToCoreQuotient
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.coreToAmbientQuotient
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.coreToAmbientQuotient
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormToAmbientQuotient
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormToAmbientQuotient
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.quotient_maps_compose
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.quotient_maps_compose
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormToCoreQuotient_surjective
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormToCoreQuotient_surjective
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.coreToAmbientQuotient_surjective
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.coreToAmbientQuotient_surjective
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormToAmbientQuotient_surjective
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormToAmbientQuotient_surjective
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormToCoreQuotient_injective_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormToCoreQuotient_injective_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.coreToAmbientQuotient_injective_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.coreToAmbientQuotient_injective_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormToAmbientQuotient_injective_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormToAmbientQuotient_injective_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormCoreEquiv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormCoreEquiv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.coreAmbientEquiv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.coreAmbientEquiv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormAmbientEquiv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormAmbientEquiv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Saturate
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Saturate
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_extensive
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_extensive
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_nf_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_nf_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_conv_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_conv_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_mono
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_mono
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_idempotent
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_idempotent
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_greatest
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_greatest
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_trans
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_trans
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_self_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_self_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_star_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_star_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_pair_comparable
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_pair_comparable
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_join_one_step
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_join_one_step
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_cr_iff_unc
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_cr_iff_unc
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.unc_iff_exists_confluent_extension
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.unc_iff_exists_confluent_extension
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_map
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_map
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_normalizes_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_normalizes_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_convertsToNF_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_convertsToNF_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_hereditary_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_hereditary_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_sn_iff_empty
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_sn_iff_empty
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.SameNormalFormReductions
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.SameNormalFormReductions
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.NonnormalNFP
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.NonnormalNFP
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.same_nf_reductions_sat_iff_nonnormal_nfp
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.same_nf_reductions_sat_iff_nonnormal_nfp
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.nfp_iff_unc_and_nonnormal_nfp
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.nfp_iff_unc_and_nonnormal_nfp
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.nfp_iff_unc_and_same_nf_reductions_sat
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.nfp_iff_unc_and_same_nf_reductions_sat
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.same_nf_reductions_sat_iff_nfp
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.same_nf_reductions_sat_iff_nfp
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.same_nf_reductions_sat_iff_domains_equal
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.same_nf_reductions_sat_iff_domains_equal
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.SourceSupport
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.SourceSupport
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sourceSupport_iff_not_nf
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sourceSupport_iff_not_nf
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.RelationSignature
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.RelationSignature
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.SignatureLE
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.SignatureLE
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.relationSigma
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.relationSigma
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.relationGamma
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.relationGamma
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.signatureLE_refl
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.signatureLE_refl
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.signatureLE_trans
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.signatureLE_trans
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.signatureLE_antisymm
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.signatureLE_antisymm
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.relationSigma_mono
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.relationSigma_mono
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.relationGamma_mono
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.relationGamma_mono
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.relation_adjunction
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.relation_adjunction
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.relationGammaSigma
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.relationGammaSigma
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.relation_adjunction_unit
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.relation_adjunction_unit
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.relation_adjunction_counit
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.relation_adjunction_counit
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_le_iff_signature_le
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sat_le_iff_signature_le
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.MaxRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.MaxRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.cr
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.cr
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.reaches
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.reaches
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.normal
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.normal
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.wn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.wn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.idem
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.idem
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.step_invariant
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.step_invariant
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.subrel_maxRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.subrel_maxRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.nf_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.nf_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.conv_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.conv_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_of_subrel_maxRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_of_subrel_maxRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.maxRel_realizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.maxRel_realizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_realizes_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_realizes_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.empty_realizes_id
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.empty_realizes_id
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.empty_realizes_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.empty_realizes_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_normalizer_iff_wn_cr
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_normalizer_iff_wn_cr
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.star_invariant
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.star_invariant
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.conv_invariant
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.conv_invariant
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.nf_star_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.nf_star_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_normalizer_unique
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_normalizer_unique
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_mono
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_mono
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_of_sn_subrel_maxRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_of_sn_subrel_maxRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_union_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_union_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_iUnion
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_iUnion
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_iInter_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_iInter_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_nonempty_iInter_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_nonempty_iInter_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_intersection_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_intersection_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.AllowedRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.AllowedRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.subrel_allowed
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Realizes.subrel_allowed
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.allowed_realizes_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.allowed_realizes_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_realizes_subrel_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_realizes_subrel_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.RootFree
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.RootFree
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Exits
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Exits
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.AllCuts
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.AllCuts
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FiberCuts
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FiberCuts
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.exits_of_star
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.exits_of_star
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.root_reach_iff_cuts
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.root_reach_iff_cuts
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.root_reach_iff_fiber_cuts
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.root_reach_iff_fiber_cuts
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_iff_cuts
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_iff_cuts
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_iff_fiber_cuts
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_iff_fiber_cuts
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.not_realizes_iff_closed_rootFree
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.not_realizes_iff_closed_rootFree
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.PathLen
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.PathLen
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.PathLen.toStar
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.PathLen.toStar
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.PathLen.mono
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.PathLen.mono
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.PathLen.map
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.PathLen.map
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.PathLen.snoc
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.PathLen.snoc
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.star_iff_exists_pathLen
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.star_iff_exists_pathLen
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.pathLen_zero_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.pathLen_zero_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.PathLen.first
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.PathLen.first
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.RootDistance
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.RootDistance
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rootDistance_spec
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rootDistance_spec
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rootDistance_le
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rootDistance_le
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rootDistance_eq_zero_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rootDistance_eq_zero_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ShortestRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ShortestRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.shortestRel_subrel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.shortestRel_subrel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rootDistance_step_le
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rootDistance_step_le
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.shortestRel_successor
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.shortestRel_successor
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.shortestRel_sn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.shortestRel_sn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.shortestRel_realizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.shortestRel_realizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.shortest_path_preserved
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.shortest_path_preserved
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rootDistance_shortest_eq
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rootDistance_shortest_eq
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.shortestRel_idempotent
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.shortestRel_idempotent
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.PathLen.distance_eq
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.PathLen.distance_eq
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.shortest_complete_length
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.shortest_complete_length
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.shortest_path_to_normal_length
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.shortest_path_to_normal_length
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FunctionalRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FunctionalRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.MinimalRealizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.MinimalRealizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.LeastRealizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.LeastRealizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_functional_realization_subrel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_functional_realization_subrel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.minimalRealizes_of_functional
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.minimalRealizes_of_functional
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.minimalRealizes_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.minimalRealizes_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_minimal_realization_subrel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_minimal_realization_subrel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.functional_realizes_subrel_shortest
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.functional_realizes_subrel_shortest
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.functional_realizes_sn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.functional_realizes_sn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.MinimalRealizes.sn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.MinimalRealizes.sn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.minimalRealizes_iff_unique_successor
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.minimalRealizes_iff_unique_successor
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.LeastRealizes.minimal
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.LeastRealizes.minimal
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.leastRealizes_unique
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.leastRealizes_unique
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.RootStar
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.RootStar
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rootStar_realizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rootStar_realizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rootStar_functional
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rootStar_functional
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rootStar_minimal
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rootStar_minimal
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rootStar_sn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rootStar_sn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rootStar_irrefl
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rootStar_irrefl
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FibersAtMostTwo
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FibersAtMostTwo
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.fibersAtMostTwo_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.fibersAtMostTwo_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rootStar_subrel_of_fibersAtMostTwo
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rootStar_subrel_of_fibersAtMostTwo
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rootStar_least
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rootStar_least
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Reroute
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Reroute
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.reroute_realizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.reroute_realizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.no_common_realization_rootStar_reroute
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.no_common_realization_rootStar_reroute
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.LeastRealizes.nonroot_unique
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.LeastRealizes.nonroot_unique
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.LeastRealizes.small_fibers
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.LeastRealizes.small_fibers
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_leastRealizes_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_leastRealizes_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.leastRealizes_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.leastRealizes_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.edgeSourceEquiv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.edgeSourceEquiv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.functional_realizes_edge_count
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.functional_realizes_edge_count
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.MinimalRealizes.edge_count
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.MinimalRealizes.edge_count
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.saturate_realizes_eq_maxRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.saturate_realizes_eq_maxRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.saturate_realizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.saturate_realizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.saturate_shortest_eq_maxRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.saturate_shortest_eq_maxRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rootDistance_maxRel_nonfixed
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rootDistance_maxRel_nonfixed
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.shortestRel_maxRel_eq_rootStar
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.shortestRel_maxRel_eq_rootStar
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.shortestRel_saturate_eq_rootStar
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.shortestRel_saturate_eq_rootStar
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.maxRel_eq_rootStar_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.maxRel_eq_rootStar_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.saturate_shortest_commute_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.saturate_shortest_commute_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.convertible_saturate_eq_maxRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.convertible_saturate_eq_maxRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.convertible_saturate_realizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.convertible_saturate_realizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.nf_subrel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.nf_subrel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.retained_normalizing_paths_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.retained_normalizing_paths_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conservative_deletion
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conservative_deletion
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conservative_deletion_realizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conservative_deletion_realizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.terminating_deletion_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.terminating_deletion_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.DeletionPolicy
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.DeletionPolicy
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Redex
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Redex
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Successors
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Successors
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.PolicyRows
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.PolicyRows
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.deletion_policy_iff_realizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.deletion_policy_iff_realizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policyToRows
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policyToRows
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policyFromRows
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policyFromRows
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policyRowsEquiv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policyRowsEquiv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policy_rows_subrel_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policy_rows_subrel_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.fullPolicy
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.fullPolicy
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policyUnion
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policyUnion
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policy_union_le_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policy_union_le_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policyIntersection
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policyIntersection
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policy_common_lower_bound_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policy_common_lower_bound_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policyInf
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policyInf
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policy_le_inf_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policy_le_inf_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.MinimalPolicy
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.MinimalPolicy
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.LeastPolicy
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.LeastPolicy
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policyKeepAt
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policyKeepAt
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.minimal_policy_iff_functional
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.minimal_policy_iff_functional
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_least_policy_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_least_policy_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.PolicyChoices
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.PolicyChoices
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policyFromChoices
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policyFromChoices
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policyFromChoices_step_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policyFromChoices_step_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policyFromChoices_minimal
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policyFromChoices_minimal
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.choosePolicySuccessor
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.choosePolicySuccessor
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.choosePolicySuccessor_mem
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.choosePolicySuccessor_mem
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.minimalPoliciesEquivChoices
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.minimalPoliciesEquivChoices
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.minimalPolicyEdgeSourceEquiv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.minimalPolicyEdgeSourceEquiv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.deletionPolicyOrder
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.deletionPolicyOrder
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policyRowsOrder
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policyRowsOrder
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policyRowsOrderIso
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policyRowsOrderIso
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_minimal_policy_below
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_minimal_policy_below
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.redexFintype
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.redexFintype
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.successorsFintype
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.successorsFintype
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policyRowsFintype
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policyRowsFintype
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.deletionPolicyFintype
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.deletionPolicyFintype
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.policyChoicesFintype
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.policyChoicesFintype
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.card_nonempty_subsets
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.card_nonempty_subsets
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.deletion_policy_count
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.deletion_policy_count
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.minimal_deletion_policy_count
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.minimal_deletion_policy_count
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.minimal_deletion_policy_edge_count
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.minimal_deletion_policy_edge_count
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.SameSCC
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.SameSCC
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.SinkSCC
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.SinkSCC
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.sinkSCC_iff_return
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.sinkSCC_iff_return
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.finite_reaches_sinkSCC
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.finite_reaches_sinkSCC
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.finite_realizes_iff_sinkSCC
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.finite_realizes_iff_sinkSCC
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.RuleUnion
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.RuleUnion
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.SafeRule
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.SafeRule
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.CutRule
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.CutRule
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.HitsRuleCuts
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.HitsRuleCuts
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rule_family_realizes_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rule_family_realizes_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.safe_rule_family_realizes_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.safe_rule_family_realizes_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.safe_rule_family_greatest
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.safe_rule_family_greatest
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rule_family_feasible_iff_safe
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rule_family_feasible_iff_safe
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.MinimalRuleFamily
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.MinimalRuleFamily
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.minimal_rule_family_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.minimal_rule_family_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_minimum_rule_cost
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_minimum_rule_cost
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.minimal_rule_family_iff_transversal
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.minimal_rule_family_iff_transversal
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_minimum_rule_cost_finite
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_minimum_rule_cost_finite
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_minimal_rule_family
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.exists_minimal_rule_family
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.singleton_rule_selection_realizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.singleton_rule_selection_realizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.singleton_rule_family_minimal
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.singleton_rule_family_minimal
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.BundledRuleControl.loopBundle
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.BundledRuleControl.loopBundle
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.BundledRuleControl.minimal_bundle_with_loop
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.BundledRuleControl.minimal_bundle_with_loop
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.BundledRuleControl.duplicateBundle
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.BundledRuleControl.duplicateBundle
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.BundledRuleControl.duplicate_selection_same_relation
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.BundledRuleControl.duplicate_selection_same_relation
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.BundledRuleControl.duplicate_minima_incomparable
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.BundledRuleControl.duplicate_minima_incomparable
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.BundledRuleControl.splitBundle
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.BundledRuleControl.splitBundle
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.BundledRuleControl.minimal_bundle_sizes_differ
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.BundledRuleControl.minimal_bundle_sizes_differ
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conservative_deletion_common_normalizer
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conservative_deletion_common_normalizer
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.terminating_base_policy_normalizer
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.terminating_base_policy_normalizer
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Attained
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Attained
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.attained
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.attained
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.attained_surjective
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.attained_surjective
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.image_decoder_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.image_decoder_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.identity_decoder_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.identity_decoder_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.observation_equiv_fixed
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.observation_equiv_fixed
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.invariant_adequacy_iff_kernel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.invariant_adequacy_iff_kernel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normal_form_decoder_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normal_form_decoder_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.invariant_normal_form_decoder_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.invariant_normal_form_decoder_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normal_form_ambient_replacement_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normal_form_ambient_replacement_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.chosenNF_of_normal
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.chosenNF_of_normal
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormObservationEquiv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormObservationEquiv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormObservationEquiv_apply
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalFormObservationEquiv_apply
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.unc_of_normalized_transport
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.unc_of_normalized_transport
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.cr_of_normalized_transport
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.cr_of_normalized_transport
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Conjugate
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Conjugate
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ConjugateMap
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ConjugateMap
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_apply
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_apply
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_star
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_star
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_conv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_conv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_nf
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_nf
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_saturate
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_saturate
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_cr
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_cr
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_acc
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_acc
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_sn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_sn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_subrel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_subrel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.relationConjugacy
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.relationConjugacy
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_realizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_realizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_map_eq
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_map_eq
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugacy_symm
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugacy_symm
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_conjugate_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.realizes_conjugate_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.realizationConjugacy
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.realizationConjugacy
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_max_rel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_max_rel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_pathLen
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_pathLen
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_rootDistance
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_rootDistance
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_shortestRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_shortestRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_rootDistance_of_intertwining
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_rootDistance_of_intertwining
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_shortestRel_of_intertwining
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_shortestRel_of_intertwining
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_functional
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_functional
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_minimalRealizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_minimalRealizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_leastRealizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_leastRealizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_exists_leastRealizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.conjugate_exists_leastRealizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.OperationClosed
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.OperationClosed
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.maxRel_operation_closed_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.maxRel_operation_closed_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.maxRel_operation_closed
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.maxRel_operation_closed
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.operation_closed_on_restriction
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.operation_closed_on_restriction
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.TermContext
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.TermContext
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.TermContext.plug
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.TermContext.plug
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.termContext_step
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.termContext_step
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rewriting_step_subst
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rewriting_step_subst
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.maxRel_context
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.maxRel_context
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.maxRel_substitution
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.maxRel_substitution
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.normalized_substitution
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.normalized_substitution
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.NoFreshVars
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.NoFreshVars
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.RuleNoFreshVars
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.RuleNoFreshVars
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.noFreshVars_substitution
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.noFreshVars_substitution
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.noFreshVars_arg
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.noFreshVars_arg
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.noFreshVars_context
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.noFreshVars_context
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.noFreshVars_step
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.noFreshVars_step
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.VarMaxRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.VarMaxRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.step_subrel_varMaxRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.step_subrel_varMaxRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.varMaxRel_realizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.varMaxRel_realizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.varMaxRel_greatest
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.varMaxRel_greatest
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.varMaxRel_context
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.varMaxRel_context
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.varMaxRel_substitution
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.varMaxRel_substitution
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.RuleInstance
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.RuleInstance
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rewriting_step_mono
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rewriting_step_mono
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rewriting_rule_self
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rewriting_rule_self
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ruleInstance_self
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ruleInstance_self
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.rewriting_step_iff_ruleUnion
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.rewriting_step_iff_ruleUnion
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ruleInstance_subrel_iff_of_closed
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ruleInstance_subrel_iff_of_closed
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ruleInstance_safe_iff_of_closed
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ruleInstance_safe_iff_of_closed
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ruleInstance_safe_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ruleInstance_safe_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.trs_rule_side_safety
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.trs_rule_side_safety
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.trs_realizes_iff_rule_cuts
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.trs_realizes_iff_rule_cuts
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.trs_extension_realizes_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.trs_extension_realizes_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ruleAdmission
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ruleAdmission
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ruleAdmission_spec_of_closed
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ruleAdmission_spec_of_closed
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.ruleAdmission_spec
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.ruleAdmission_spec
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.admittedRules
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.admittedRules
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.mem_admittedRules
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.mem_admittedRules
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.admittedRules_extension_realizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.admittedRules_extension_realizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.erasingRule
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.erasingRule
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.erasingTRS
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.erasingTRS
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.groundSource
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.groundSource
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.openTarget
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.openTarget
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.commonResult
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.commonResult
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.erasingRule_noFreshVars
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.erasingRule_noFreshVars
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.erasingTRS_noFreshVars
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.erasingTRS_noFreshVars
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.groundSource_step
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.groundSource_step
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.openTarget_step
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.openTarget_step
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.saturation_fresh_variable
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.saturation_fresh_variable
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.saturation_not_variable_preserving
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.saturation_not_variable_preserving
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.saturation_no_ordinary_presentation
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.FreshVariableControl.saturation_no_ordinary_presentation
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.decidableNF
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.decidableNF
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.Five
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.Five
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fiveRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fiveRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.five_transitive
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.five_transitive
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.five_star_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.five_star_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.five_nf_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.five_nf_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.five_unr
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.five_unr
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.five_not_unc
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.five_not_unc
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.Three
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.Three
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escapeRel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escapeRel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_transitive
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_transitive
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_star_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_star_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_nf_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_nf_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_normalizes_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_normalizes_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_unc
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_unc
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_conv_root
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_conv_root
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_not_wn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_not_wn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_not_nfp
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_not_nfp
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_not_cr
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_not_cr
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletionBase
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletionBase
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletion_same_nf
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletion_same_nf
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletion_base_wn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletion_base_wn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletion_base_unc
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletion_base_unc
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletion_base_cr
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletion_base_cr
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletion_subrel
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletion_subrel
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletion_same_conv
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletion_same_conv
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletion_control
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.deletion_control
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.directRoot
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.directRoot
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain_nf_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain_nf_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain_root_predecessor_unique
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain_root_predecessor_unique
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.direct_root_paths
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.direct_root_paths
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain_root_paths
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain_root_paths
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.direct_root_sn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.direct_root_sn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain_sn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain_sn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.star_chain_same_normalizer
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.star_chain_same_normalizer
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.reverseChain
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.reverseChain
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.reverse_chain_paths
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.reverse_chain_paths
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.reverse_chain_sn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.reverse_chain_sn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.opposite_chains_same_normalizer
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.opposite_chains_same_normalizer
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.terminating_realizations_union_not_sn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.terminating_realizations_union_not_sn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.star_chain_not_graph_isomorphic
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.star_chain_not_graph_isomorphic
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_wn
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_wn
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_not_nfp
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_not_nfp
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_all_descendants_normalize
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_all_descendants_normalize
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_hereditarily_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_hereditarily_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_normalizes_exact
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_normalizes_exact
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_converts_to_nf
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_converts_to_nf
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_three_domains
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_three_domains
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_step_map_does_not_preserve_normalizing_carrier
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.escape_step_map_does_not_preserve_normalizing_carrier
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_domains_equal_without_nfp
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_domains_equal_without_nfp
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_nonnormal_nfp
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_nonnormal_nfp
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_sat_iff
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_sat_iff
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_same_nf_reductions_sat
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_same_nf_reductions_sat
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_saturation_control
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.fork_saturation_control
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chainRank
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chainRank
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain_rank_step
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain_rank_step
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain_path_rank
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain_path_rank
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain_rootDistance
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.chain_rootDistance
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.shortcut
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.shortcut
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.shortcut_rootDistance_a
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.shortcut_rootDistance_a
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.shortcut_rootDistance_b
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.shortcut_rootDistance_b
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.shortcut_realizes
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.shortcut_realizes
+
+#check @ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.shortestRel_nonmonotone_control
+#print axioms ObservationBoundary.Meta.UniqueNormalization.Normalization.Examples.shortestRel_nonmonotone_control

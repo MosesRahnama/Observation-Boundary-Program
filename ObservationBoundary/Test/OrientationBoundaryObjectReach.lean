@@ -1,0 +1,81 @@
+import ObservationBoundary.Meta.Methods.OrientationClosure.OrientationBoundaryObject
+
+set_option autoImplicit false
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.orientationBoundary_eq
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.orientationBoundary_eq
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.orienters_carrier_independent
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.orienters_carrier_independent
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.orientationBoundary_allCarriers_eq
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.orientationBoundary_allCarriers_eq
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.counter_mem_orienters
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.counter_mem_orienters
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.payload_not_mem_orienters
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.payload_not_mem_orienters
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.const_not_mem_orienters
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.const_not_mem_orienters
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.exists_cell
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.exists_cell
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.cell_unique
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.cell_unique
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.barrier_cell_excludes
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.barrier_cell_excludes
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.growthCell_spec
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.growthCell_spec
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.growthCell_eq_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.growthCell_eq_iff
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.orienters
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.orienters
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.payloadBlindCounterStrict
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.payloadBlindCounterStrict
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.GrowthCell
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.GrowthCell
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.InCell
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.InCell
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.growthCell
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.growthCell
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.not_wrapUnbounded_and_wrapBounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.not_wrapUnbounded_and_wrapBounded
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.not_gainBounded_and_gainUnbounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.not_gainBounded_and_gainUnbounded
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.GrowthCell.barrier
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.GrowthCell.barrier
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.GrowthCell.costUnboundedGainUnbounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.GrowthCell.costUnboundedGainUnbounded
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.GrowthCell.costBoundedGainBounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.GrowthCell.costBoundedGainBounded
+
+#check @ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.GrowthCell.costBoundedGainUnbounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject.GrowthCell.costBoundedGainUnbounded
+
+/-! ## Non-vacuity controls at the carriers `Bool` and `Nat` -/
+
+open ObservationBoundary.Meta.BoundaryGeneral.DirectMeasureGrammarClosure
+open ObservationBoundary.Methods.OrientationClosure.OrientationBoundaryObject
+
+/-- Both sides of the boundary are inhabited at `Bool`. -/
+example : MeasureExpr.counter ∈ orienters Bool ∧ MeasureExpr.payload ∉ orienters Bool :=
+  ⟨counter_mem_orienters Bool, payload_not_mem_orienters Bool⟩
+
+/-- The orienters at `Bool` and at `Nat` agree. -/
+example : orienters Bool = orienters Nat := orienters_carrier_independent Bool Nat

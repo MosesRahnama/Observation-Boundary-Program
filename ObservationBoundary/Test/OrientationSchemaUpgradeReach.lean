@@ -1,0 +1,55 @@
+import ObservationBoundary.Meta.MatrixBarrierTropicalContextClosure_Schema
+import ObservationBoundary.Meta.DependencyPairs_Normalization
+import ObservationBoundary.Meta.ContextClosed_Nonconfluence
+import ObservationBoundary.Meta.RootStrategyNormalization
+import ObservationBoundary.Meta.RDRSCoverageEvidenceLedger
+
+open ObservationBoundary.StepDuplicating.StepDuplicatingSchema
+open ObservationBoundary.Methods.AlgebraicInterpretationRows
+
+#check @projection_orients_dup_step
+#print axioms projection_orients_dup_step
+#check @projection_violates_wrap_subterm1
+#print axioms projection_violates_wrap_subterm1
+#check @projection_violates_wrap_subterm2
+#print axioms projection_violates_wrap_subterm2
+#check @freeProjectionRank
+#print axioms freeProjectionRank
+#check @ObservationBoundary.CompositionalImpossibility.dpProjectionRank
+#print axioms ObservationBoundary.CompositionalImpossibility.dpProjectionRank
+#check @unitAffineNatEval
+#print axioms unitAffineNatEval
+#check @unitAffineNatMeasure
+#print axioms unitAffineNatMeasure
+#check @unitAffineNatMeasure_nonconstant
+#print axioms unitAffineNatMeasure_nonconstant
+#check @unitRationalAffine
+#print axioms unitRationalAffine
+#check @unitRealAffine
+#print axioms unitRealAffine
+#check @unitRationalAffine_nonconstant
+#print axioms unitRationalAffine_nonconstant
+#check @unitRealAffine_nonconstant
+#print axioms unitRealAffine_nonconstant
+#check @LinearPolyQRowClaim
+#print axioms LinearPolyQRowClaim
+#check @LinearPolyRRowClaim
+#print axioms LinearPolyRRowClaim
+#check @linearPolyQ_row_anchor
+#print axioms linearPolyQ_row_anchor
+#check @linearPolyR_row_anchor
+#print axioms linearPolyR_row_anchor
+#check @ObservationBoundary.RDRSCoverageLedger.Evidence.rationalAffineInterpretation
+#print axioms ObservationBoundary.RDRSCoverageLedger.Evidence.rationalAffineInterpretation
+#check @ObservationBoundary.RDRSCoverageLedger.Evidence.realAffineInterpretation
+#print axioms ObservationBoundary.RDRSCoverageLedger.Evidence.realAffineInterpretation
+#check @ObservationBoundary.RDRSCoverageLedger.Evidence.rowClaim_of_interpretation
+#print axioms ObservationBoundary.RDRSCoverageLedger.Evidence.rowClaim_of_interpretation
+#check @ObservationBoundary.RDRSCoverageLedger.Evidence.anchorInstance_of_rowClaim
+#print axioms ObservationBoundary.RDRSCoverageLedger.Evidence.anchorInstance_of_rowClaim
+#check @ObservationBoundary.RDRSCoverageLedger.Evidence.theoremBackedRows_count
+#print axioms ObservationBoundary.RDRSCoverageLedger.Evidence.theoremBackedRows_count
+#check @ObservationBoundary.RDRSCoverageLedger.Evidence.curatedRows_count
+#print axioms ObservationBoundary.RDRSCoverageLedger.Evidence.curatedRows_count
+#check @ObservationBoundary.RDRSCoverageLedger.Evidence.rdrs_coverage_evidence_ledger_closed
+#print axioms ObservationBoundary.RDRSCoverageLedger.Evidence.rdrs_coverage_evidence_ledger_closed

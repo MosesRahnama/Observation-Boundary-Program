@@ -1,0 +1,36 @@
+import ObservationBoundary.Meta.ToolSearchFragmentCoverage_ListAudit
+
+namespace ToolSearchFragmentCoverageListAuditReach
+
+#check ObservationBoundary.ToolSearchFragmentCoverageListAudit.theoremBackedToolSearchFamilies
+#check ObservationBoundary.ToolSearchFragmentCoverageListAudit.residualToolSearchFamilies
+#check ObservationBoundary.ToolSearchFragmentCoverageListAudit.theoremBackedToolSearchFamilies_complete
+#check ObservationBoundary.ToolSearchFragmentCoverageListAudit.theoremBackedToolSearchFamilies_status_covered
+#check ObservationBoundary.ToolSearchFragmentCoverageListAudit.theoremBackedToolSearchFamilies_have_certificate
+#check ObservationBoundary.ToolSearchFragmentCoverageListAudit.residualToolSearchFamilies_complete
+#check ObservationBoundary.ToolSearchFragmentCoverageListAudit.residualToolSearchFamilies_status_residual
+#check ObservationBoundary.ToolSearchFragmentCoverageListAudit.tool_search_fragment_audit_catalog
+
+open ObservationBoundary.ToolSearchFragmentCoverage
+open ObservationBoundary.ToolSearchFragmentCoverageStatus
+open ObservationBoundary.ToolSearchFragmentCoveragePerFamily
+open ObservationBoundary.ToolSearchFragmentCoverageListAudit
+
+example : ToolSearchFragmentFamily.matrixTropicalFixedRow ∈ theoremBackedToolSearchFamilies := by
+  exact theoremBackedToolSearchFamilies_complete _
+
+example {Sys : ObservationBoundary.StepDuplicating.StepDuplicatingSchema.StepDuplicatingSystem} :
+    coveredFragmentFamilyStatus ToolSearchFragmentFamily.directAffine = CoverageStatus.covered
+      ∧ familyCoveredByCertificate Sys ToolSearchFragmentFamily.directAffine := by
+  exact ⟨theoremBackedToolSearchFamilies_status_covered _ (theoremBackedToolSearchFamilies_complete _),
+    theoremBackedToolSearchFamilies_have_certificate (Sys := Sys) _
+      (theoremBackedToolSearchFamilies_complete _)⟩
+
+example : ResidualFragmentFamily.unrestrictedNonlinearDirect ∈ residualToolSearchFamilies := by
+  exact residualToolSearchFamilies_complete _
+
+example : residualFragmentFamilyStatus ResidualFragmentFamily.unrestrictedMatrixClasses =
+    CoverageStatus.residualExclusion := by
+  exact residualToolSearchFamilies_status_residual _ (residualToolSearchFamilies_complete _)
+
+end ToolSearchFragmentCoverageListAuditReach

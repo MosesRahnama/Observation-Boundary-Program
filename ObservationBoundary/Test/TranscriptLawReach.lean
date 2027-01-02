@@ -1,0 +1,82 @@
+import ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw
+
+set_option autoImplicit false
+
+/-! Paired checks for every public declaration of TranscriptLaw. -/
+
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptMass
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptMass
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptMass_nonneg
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptMass_nonneg
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeMass
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeMass
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeMass_nonneg
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeMass_nonneg
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.stoppedMass_eq_transcript_add_active
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.stoppedMass_eq_transcript_add_active
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcript_add_active_eq_prior
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcript_add_active_eq_prior
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.historySet_tendsto_atTop
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.historySet_tendsto_atTop
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcript_sum_le_prior
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcript_sum_le_prior
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptMass_summable
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptMass_summable
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptTotal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptTotal
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcript_sum_tendsto
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcript_sum_tendsto
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptTotal_le_prior
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptTotal_le_prior
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeMass_eq
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeMass_eq
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeMass_antitone
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeMass_antitone
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeMass_tendsto
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeMass_tendsto
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptTotal_eq_prior_of_stops
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptTotal_eq_prior_of_stops
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptUncertainty
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptUncertainty
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeUncertainty
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeUncertainty
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.massUncertainty_transcript
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.massUncertainty_transcript
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptUncertainty_term_nonneg
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptUncertainty_term_nonneg
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeUncertainty_nonneg
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeUncertainty_nonneg
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.massUncertainty_stopped_split
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.massUncertainty_stopped_split
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptUncertainty_sum_le
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptUncertainty_sum_le
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptUncertainty_summable
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptUncertainty_summable
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptUncertainty_tendsto
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptUncertainty_tendsto
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptUncertainty_le_entropy
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptUncertainty_le_entropy
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.terminalMI_eq_transcript_sub_active
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.terminalMI_eq_transcript_sub_active
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.tailUncertainty
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.tailUncertainty
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeUncertainty_tendsto
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeUncertainty_tendsto
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.tail_nonneg
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.tail_nonneg
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.informationLimit_eq_transcript
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.informationLimit_eq_transcript
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.entropy_le_logb_card
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.entropy_le_logb_card
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.historyUncertainty_le
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.historyUncertainty_le
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeUncertainty_le_activeMass
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.activeUncertainty_le_activeMass
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.tail_eq_zero_of_stops
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.tail_eq_zero_of_stops
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptInformation
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.transcriptInformation
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.informationLimit_eq_transcriptInformation
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.informationLimit_eq_transcriptInformation
+#check @ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.conditionalInformationLimit_eq_transcript
+#print axioms ObservationBoundary.Meta.BoundaryObserver.TranscriptLaw.conditionalInformationLimit_eq_transcript

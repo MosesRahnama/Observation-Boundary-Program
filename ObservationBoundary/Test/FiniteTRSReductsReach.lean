@@ -1,0 +1,26 @@
+import ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts
+
+/-! Full reach and axiom coverage for the `FiniteTRSReducts` module. Permanent. -/
+
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.eqOn_vars_of_apply_eq
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.rootReducts
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.reducts
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.reductsList
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.reducts_var
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.reducts_app
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.reductsList_nil
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.reductsList_cons
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.mem_rootReducts_iff
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.mem_reductsList_iff
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.mem_reducts_iff
+#check @ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.freshTRS_infinitely_branching
+
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.eqOn_vars_of_apply_eq
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.reducts_var
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.reducts_app
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.reductsList_nil
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.reductsList_cons
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.mem_rootReducts_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.mem_reductsList_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.mem_reducts_iff
+#print axioms ObservationBoundary.Meta.OperationalInexpressibility.FiniteTRSReducts.freshTRS_infinitely_branching

@@ -1,0 +1,40 @@
+import ObservationBoundary.Meta.Methods.OrientationClosure.NewCallCriterion
+
+set_option autoImplicit false
+
+#check ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.termination_iff_new_calls
+#check ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.original_iff
+#check ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.exact_links
+#check ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.repeat_fails
+
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.Rules
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.Step
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.Below
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.Below.refl
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.Below.trans
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.Step.outer
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.Path
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.Inherited
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.Link
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.Back
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.Safe
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.lift_path
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.descend
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.simulate
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.links_of_termination
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.safe_below
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.Protected
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.assemble
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.safe_call
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.termination_of_links
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.termination_iff_new_calls
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.repeatHead
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.empty_has_no_call
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.repeat_fails
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.original
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.original_step
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.original_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.original_shape
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.below_size
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.original_link
+#print axioms ObservationBoundary.Methods.OrientationClosure.NewCallCriterion.exact_links

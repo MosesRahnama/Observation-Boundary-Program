@@ -1,0 +1,62 @@
+import ObservationBoundary.Meta.Methods.OrientationClosure.ControlCatalog
+
+/-! # ControlCatalog reach and axiom check -/
+
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.unitSchema
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.unitSchema
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.singleton_schema_control
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.singleton_schema_control
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.payload_mul_counter_classified
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.payload_mul_counter_classified
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.zero_smul_payload_control
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.zero_smul_payload_control
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.counter_recoding_orients
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.counter_recoding_orients
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.AscendingStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.AscendingStep
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.ascendingStep_not_wellFounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.ascendingStep_not_wellFounded
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.rational_shrinking_control
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.rational_shrinking_control
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.LoopExtStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.LoopExtStep
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.LoopExtStep.root
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.LoopExtStep.root
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.LoopExtStep.loop
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.LoopExtStep.loop
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.added_self_loop_keeps_barrier
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.added_self_loop_keeps_barrier
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.added_self_loop_loses_termination
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.added_self_loop_loses_termination
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.LinearExtStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.LinearExtStep
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.LinearExtStep.zero
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.LinearExtStep.zero
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.LinearExtStep.linear
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.LinearExtStep.linear
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.linearExtSize
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.linearExtSize
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.linearExtSize_unbounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.linearExtSize_unbounded
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.dropped_dup_rule_loses_barrier
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.dropped_dup_rule_loses_barrier
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.alteredSuccRule
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.alteredSuccRule
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.alteredTRS
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.alteredTRS
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.altered_source_certificate_fails
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.altered_source_certificate_fails
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.FanStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.FanStep
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.FanStep.fan
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.FanStep.fan
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.FanStep.down
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.FanStep.down
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.fan_acc_some
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.fan_acc_some
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.fan_wellFounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.fan_wellFounded
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.fan_no_natRank
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.fan_no_natRank
+#check @ObservationBoundary.Methods.OrientationClosure.ControlCatalog.empty_system_boundary
+#print axioms ObservationBoundary.Methods.OrientationClosure.ControlCatalog.empty_system_boundary

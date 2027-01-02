@@ -1,0 +1,20 @@
+import ObservationBoundary.Meta.Methods.OrientationClosure.MethodDataFactoring
+
+/-! # MethodDataFactoring reach and axiom check -/
+
+#check @ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.MethodData
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.MethodData
+#check @ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.MethodLaws
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.MethodLaws
+#check @ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.MethodResult
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.MethodResult
+#check @ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.methodData_laws_result_factor
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.methodData_laws_result_factor
+#check @ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.methodData_factor_of_interpretation
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.methodData_factor_of_interpretation
+#check @ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.methodData_rows_have_factor
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.methodData_rows_have_factor
+#check @ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.methodData_coverage_count
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.methodData_coverage_count
+#check @ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.methodData_rows_eq
+#print axioms ObservationBoundary.Methods.OrientationClosure.MethodDataFactoring.methodData_rows_eq

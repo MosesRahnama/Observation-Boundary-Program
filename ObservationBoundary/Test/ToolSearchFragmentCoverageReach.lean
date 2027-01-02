@@ -1,0 +1,19 @@
+import ObservationBoundary.Meta.ToolSearchFragmentCoverage
+
+namespace ToolSearchFragmentCoverageReach
+
+#check ObservationBoundary.ToolSearchFragmentCoverage.ToolSearchFragmentFamily
+#check ObservationBoundary.ToolSearchFragmentCoverage.ToolSearchFragmentFamily.directAdditive
+#check ObservationBoundary.ToolSearchFragmentCoverage.ToolSearchFragmentFamily.matrixTropicalRowSum
+#check ObservationBoundary.ToolSearchFragmentCoverage.direct_scalar_fragment_coverage_catalog
+#check ObservationBoundary.ToolSearchFragmentCoverage.extended_direct_fragment_coverage_catalog
+#check ObservationBoundary.ToolSearchFragmentCoverage.matrix_projection_fragment_coverage_catalog
+#check ObservationBoundary.ToolSearchFragmentCoverage.tool_search_fragment_coverage_catalog
+
+open ObservationBoundary.ToolSearchFragmentCoverage
+
+example : ToolSearchFragmentFamily := .extendedMaxPlus
+
+example : ToolSearchFragmentFamily := .matrixArcticRowSum
+
+end ToolSearchFragmentCoverageReach

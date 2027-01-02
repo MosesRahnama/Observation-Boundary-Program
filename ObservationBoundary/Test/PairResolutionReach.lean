@@ -1,0 +1,84 @@
+import ObservationBoundary.Meta.BoundaryObserver.PairResolution
+
+set_option autoImplicit false
+
+/-! Paired checks for every public declaration of PairResolution. -/
+
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.row
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.row
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeatProtocol
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeatProtocol
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeatProtocol_pairMenu
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeatProtocol_pairMenu
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeatProtocol_stop
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeatProtocol_stop
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeatProtocol_stop_false
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeatProtocol_stop_false
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.likelihood
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.likelihood
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.likelihood_true
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.likelihood_true
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.likelihood_false
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.likelihood_false
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.likelihood_nil
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.likelihood_nil
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.likelihood_append
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.likelihood_append
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.likelihood_nonneg
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.likelihood_nonneg
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.prefixMass_repeat
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.prefixMass_repeat
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.stoppedMass_repeat
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.stoppedMass_repeat
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeat_cost
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeat_cost
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.bhattacharyya
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.bhattacharyya
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.bhattacharyya_nonneg
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.bhattacharyya_nonneg
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.one_sub_bhattacharyya
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.one_sub_bhattacharyya
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.discrimination_term_le_two_sq
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.discrimination_term_le_two_sq
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.discrimination_le_four_one_sub_bhattacharyya
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.discrimination_le_four_one_sub_bhattacharyya
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.bhattacharyya_le_one_sub_quarter_discrimination
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.bhattacharyya_le_one_sub_quarter_discrimination
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.bhattacharyya_le_one
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.bhattacharyya_le_one
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.mapDecoder
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.mapDecoder
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.likelihood_rejected_le_min
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.likelihood_rejected_le_min
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.min_le_sqrt_mul
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.min_le_sqrt_mul
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.sqrt_likelihood_mul
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.sqrt_likelihood_mul
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.bhattacharyya_level
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.bhattacharyya_level
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeat_error_le
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeat_error_le
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.discrimination_le_four
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.discrimination_le_four
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeat_error_le_discrimination
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeat_error_le_discrimination
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeat_error_le_exp
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeat_error_le_exp
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeat_information
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeat_information
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeat_target
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.repeat_target
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.pair_resolution_two_sided
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.pair_resolution_two_sided
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.deterministicRow
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.deterministicRow
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.deterministicRow_mass
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.deterministicRow_mass
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.bhattacharyya_deterministic_split
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.bhattacharyya_deterministic_split
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.bhattacharyya_deterministic_merged
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.bhattacharyya_deterministic_merged
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.split_pair_one_reading
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.split_pair_one_reading
+#check @ObservationBoundary.Meta.BoundaryObserver.PairResolution.merged_pair_no_information
+#print axioms ObservationBoundary.Meta.BoundaryObserver.PairResolution.merged_pair_no_information

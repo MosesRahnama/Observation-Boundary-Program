@@ -1,0 +1,84 @@
+import ObservationBoundary.Meta.Methods.OrientationClosure.InterpretationLaws
+
+/-!
+# InterpretationLaws reach and axiom check
+
+Paired declaration reach and axiom checks for `InterpretationLaws.lean`.
+-/
+
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.eval
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.eval
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.eval_var
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.eval_var
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.eval_zero
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.eval_zero
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.eval_succ
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.eval_succ
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.eval_wrap
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.eval_wrap
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.eval_recur
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.eval_recur
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.eval_subst
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.eval_subst
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.RootRuleOrients
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.RootRuleOrients
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.eval_rootStep_decreases
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.eval_rootStep_decreases
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.eval_plug_strict
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.eval_plug_strict
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.eval_contextStep_decreases
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.eval_contextStep_decreases
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.contextStep_reverse_wellFounded
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.contextStep_reverse_wellFounded
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.substituted_rootStep_decreases
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.substituted_rootStep_decreases
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.mk
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.mk
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.zero
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.zero
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.succ
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.succ
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.wrap
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.wrap
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.recur
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.Interpretation.recur
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws.mk
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws.mk
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws.succ
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws.succ
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws.wrapLeft
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws.wrapLeft
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws.wrapRight
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws.wrapRight
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws.recurBase
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws.recurBase
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws.recurStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws.recurStep
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws.recurCounter
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.StrictContextLaws.recurCounter
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws.mk
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws.mk
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws.succ
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws.succ
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws.wrapLeft
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws.wrapLeft
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws.wrapRight
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws.wrapRight
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws.recurBase
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws.recurBase
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws.recurStep
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws.recurStep
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws.recurCounter
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.WeakContextLaws.recurCounter
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.RootRuleOrients.mk
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.RootRuleOrients.mk
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.RootRuleOrients.recurZero
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.RootRuleOrients.recurZero
+#check @ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.RootRuleOrients.recurSucc
+#print axioms ObservationBoundary.Methods.OrientationClosure.InterpretationLaws.RootRuleOrients.recurSucc

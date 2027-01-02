@@ -1,0 +1,58 @@
+import ObservationBoundary.Meta.Methods.OrientationClosure.IncrementCost
+
+/-!
+# IncrementCost reach and axiom check
+
+Paired declaration reach and axiom checks for `IncrementCost.lean`.
+-/
+
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.iterate
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.iterate
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.iterate_zero
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.iterate_zero
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.iterate_succ
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.iterate_succ
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.nat_wrapper_orientation_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.nat_wrapper_orientation_iff
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.ordered_wrapper_orientation_iff
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.ordered_wrapper_orientation_iff
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.Attained
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.Attained
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.no_uniform_orientation_of_bounded_increment_unbounded_cost
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.no_uniform_orientation_of_bounded_increment_unbounded_cost
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.nat_one_step_lower_bound_of_orientation
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.nat_one_step_lower_bound_of_orientation
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.iterated_cost_lower_bound
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.iterated_cost_lower_bound
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.geomSum
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.geomSum
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.geomSum_zero
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.geomSum_zero
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.geomSum_succ
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.geomSum_succ
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.geomSum_one
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.geomSum_one
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.geomSum_zero_multiplier
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.geomSum_zero_multiplier
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.iterated_affine_lower_bound
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.iterated_affine_lower_bound
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.affine_one_specialization
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.affine_one_specialization
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.truncated_subtraction_misuse_control
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.truncated_subtraction_misuse_control
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.twoStepRecursor
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.twoStepRecursor
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.unitCost
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.unitCost
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.identityCost
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.identityCost
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.successorCost
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.successorCost
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.coupledRecursor
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.coupledRecursor
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.boundedCost_control
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.boundedCost_control
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.coupledIncrement_control
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.coupledIncrement_control
+#check @ObservationBoundary.Methods.OrientationClosure.IncrementCost.collapsedPayloadSet_control
+#print axioms ObservationBoundary.Methods.OrientationClosure.IncrementCost.collapsedPayloadSet_control

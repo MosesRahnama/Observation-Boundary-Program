@@ -1,0 +1,236 @@
+import ObservationBoundary.Meta.BoundaryObserver.FairReadingBound
+import ObservationBoundary.Meta.BoundaryObserver.ErasureReading
+import ObservationBoundary.Meta.BoundaryObserver.DeterministicConflictGraph
+import ObservationBoundary.Meta.BoundaryObserver.DemandComplex
+import ObservationBoundary.Meta.BoundaryObserver.RecordChoiceOrbit
+import ObservationBoundary.Meta.BoundaryObserver.RiceBoundary
+import ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability
+import ObservationBoundary.Meta.BoundaryObserver.KernelCases
+import ObservationBoundary.Meta.BoundaryObserver.BoundaryPole
+import ObservationBoundary.Meta.BoundaryObserver.Boundary
+import ObservationBoundary.Meta.BoundaryObserver.CountedRecursionLaws
+import ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem
+
+set_option autoImplicit false
+set_option pp.fullNames true
+set_option pp.universes true
+
+/-!
+# Mathematics-only Boundary Theorem reach
+V1 L1, L2, L3 (Gödel), L4 and L5 and the complete 24-conjunct core goal.
+No rewriting-instance or Kernel imports are allowed in this reach.
+Each public math-core declaration is checked with an exactly paired axiom query.
+-/
+
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.selfLoop
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.selfLoop
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.selfLoop_return
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.selfLoop_return
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.selfLoop_infinite_seq
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.selfLoop_infinite_seq
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.constantRun
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.constantRun
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.constantRun_pass
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.constantRun_pass
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.constantRun_merged_pair
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.constantRun_merged_pair
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.constantRun_determines_only_constants
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.constantRun_determines_only_constants
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.constantRun_observed_not_determined
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.constantRun_observed_not_determined
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.content
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.content
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.counter
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.counter
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.observed
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.observed
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.Pass
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.Pass
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.decidablePass
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.decidablePass
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.counter_decreases
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.counter_decreases
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.pass_chain_counter
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.pass_chain_counter
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.pass_no_infinite_seq
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.pass_no_infinite_seq
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.pass_transGen_counter
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.pass_transGen_counter
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.pass_no_return
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.pass_no_return
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.pass_wellFounded
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.pass_wellFounded
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.content_constant_along_pass
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.content_constant_along_pass
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.content_measure_constant
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.content_measure_constant
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.counter_orients
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.counter_orients
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.orienting_measure_not_content_determined
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.orienting_measure_not_content_determined
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.counter_not_content_determined
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.counter_not_content_determined
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.observed_determined_by_counter
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.observed_determined_by_counter
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.observed_eq_iff_zero_iff
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.observed_eq_iff_zero_iff
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.observed_not_content_determined
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.observed_not_content_determined
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.passes_reach_zero
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.passes_reach_zero
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.run_length_eq_counter
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.run_length_eq_counter
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.counter_least_coordinate
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.counter_least_coordinate
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.counter_is_coordinate
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.counter_is_coordinate
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.leftEntropy
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.leftEntropy
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.leftEntropy_eq
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.leftEntropy_eq
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.content_leaves_log
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.content_leaves_log
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.counter_leaves_zero
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.counter_leaves_zero
+#check @ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.one_pass_one_bit
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecursorDecidability.one_pass_one_bit
+#check @ObservationBoundary.Meta.BoundaryObserver.KernelCases.formula_ne_not
+#print axioms ObservationBoundary.Meta.BoundaryObserver.KernelCases.formula_ne_not
+#check @ObservationBoundary.Meta.BoundaryObserver.KernelCases.godel_merged_pair
+#print axioms ObservationBoundary.Meta.BoundaryObserver.KernelCases.godel_merged_pair
+#check @ObservationBoundary.Meta.BoundaryObserver.KernelCases.godel_side_symbol_iff
+#print axioms ObservationBoundary.Meta.BoundaryObserver.KernelCases.godel_side_symbol_iff
+#check @ObservationBoundary.Meta.BoundaryObserver.KernelCases.godel_restriction
+#print axioms ObservationBoundary.Meta.BoundaryObserver.KernelCases.godel_restriction
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.Reading
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.Reading
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.RecordDetermined
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.RecordDetermined
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.readingDiscrimination
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.readingDiscrimination
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.pairState
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.pairState
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.RecordPoleGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.RecordPoleGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.BoundaryZeroSetGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.BoundaryZeroSetGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.RecordProtocolPoleGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.RecordProtocolPoleGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.recordPoleGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.recordPoleGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.boundaryZeroSetGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.boundaryZeroSetGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.recordProtocolPoleGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.recordProtocolPoleGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.leastRepeatCost
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.leastRepeatCost
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.PoleOrderOneGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.PoleOrderOneGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.poleOrderOneGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.poleOrderOneGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.PoleResidueGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.PoleResidueGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.poleResidueGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.poleResidueGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.GodelPoleGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.GodelPoleGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.godelPoleGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.godelPoleGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.GodelSideSymbolGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.GodelSideSymbolGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.godelSideSymbolGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.godelSideSymbolGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.DiagonalWalkGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.DiagonalWalkGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.diagonalWalkGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.diagonalWalkGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.DiagonalUnionGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.DiagonalUnionGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.diagonalUnionGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.diagonalUnionGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.OrientationPoleGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.OrientationPoleGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.orientationPoleGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.orientationPoleGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.booleanTestRow
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.booleanTestRow
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.CounterSideSymbolGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.CounterSideSymbolGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.counterSideSymbolGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.counterSideSymbolGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.RecursionClauseGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.RecursionClauseGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.recursionClauseGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.recursionClauseGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.TwoPointGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.TwoPointGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.twoPointGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryPole.twoPointGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.Boundary.FactorsThroughRecordRange
+#print axioms ObservationBoundary.Meta.BoundaryObserver.Boundary.FactorsThroughRecordRange
+#check @ObservationBoundary.Meta.BoundaryObserver.Boundary.recordDetermined_iff_range_factor
+#print axioms ObservationBoundary.Meta.BoundaryObserver.Boundary.recordDetermined_iff_range_factor
+#check @ObservationBoundary.Meta.BoundaryObserver.Boundary.boundary_three_descriptions
+#print axioms ObservationBoundary.Meta.BoundaryObserver.Boundary.boundary_three_descriptions
+#check @ObservationBoundary.Meta.BoundaryObserver.Boundary.same_record_nontrivial_control
+#print axioms ObservationBoundary.Meta.BoundaryObserver.Boundary.same_record_nontrivial_control
+#check @ObservationBoundary.Meta.BoundaryObserver.Boundary.unequal_record_separating_reading_control
+#print axioms ObservationBoundary.Meta.BoundaryObserver.Boundary.unequal_record_separating_reading_control
+#check @ObservationBoundary.Meta.BoundaryObserver.CountedRecursionLaws.countedRecursion_adaptive_zero_information
+#print axioms ObservationBoundary.Meta.BoundaryObserver.CountedRecursionLaws.countedRecursion_adaptive_zero_information
+#check @ObservationBoundary.Meta.BoundaryObserver.CountedRecursionLaws.countedRecursion_one_pass_bit
+#print axioms ObservationBoundary.Meta.BoundaryObserver.CountedRecursionLaws.countedRecursion_one_pass_bit
+#check @ObservationBoundary.Meta.BoundaryObserver.CountedRecursionLaws.countedRecursion_passes_logb_two
+#print axioms ObservationBoundary.Meta.BoundaryObserver.CountedRecursionLaws.countedRecursion_passes_logb_two
+#check @ObservationBoundary.Meta.BoundaryObserver.CountedRecursionLaws.Laws
+#print axioms ObservationBoundary.Meta.BoundaryObserver.CountedRecursionLaws.Laws
+#check @ObservationBoundary.Meta.BoundaryObserver.CountedRecursionLaws.countedRecursion_laws
+#print axioms ObservationBoundary.Meta.BoundaryObserver.CountedRecursionLaws.countedRecursion_laws
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.KinematicClauseGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.KinematicClauseGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.kinematicClause
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.kinematicClause
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.PlaceOrbitClauseGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.PlaceOrbitClauseGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.placeOrbitClause
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.placeOrbitClause
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.ApexCoreGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.ApexCoreGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.apexCoreGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.apexCoreGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.BoundaryTheoremCoreGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.BoundaryTheoremCoreGoal
+#check @ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.boundaryTheoremCoreGoal
+#print axioms ObservationBoundary.Meta.BoundaryObserver.BoundaryTheorem.boundaryTheoremCoreGoal
+
+/-! Fair-reading bounds and erasure-reading recovery results, with axiom footprints. -/
+#check @ObservationBoundary.Meta.BoundaryObserver.FairReadingBound.sq_div_two_le_log_two_sub_binEntropy
+#print axioms ObservationBoundary.Meta.BoundaryObserver.FairReadingBound.sq_div_two_le_log_two_sub_binEntropy
+#check @ObservationBoundary.Meta.BoundaryObserver.FairReadingBound.fair_reading_pinsker
+#print axioms ObservationBoundary.Meta.BoundaryObserver.FairReadingBound.fair_reading_pinsker
+#check @ObservationBoundary.Meta.BoundaryObserver.FairReadingBound.fair_information_pos_iff
+#print axioms ObservationBoundary.Meta.BoundaryObserver.FairReadingBound.fair_information_pos_iff
+#check @ObservationBoundary.Meta.BoundaryObserver.ErasureReading.exclusive_outputs_recovery
+#print axioms ObservationBoundary.Meta.BoundaryObserver.ErasureReading.exclusive_outputs_recovery
+#check @ObservationBoundary.Meta.BoundaryObserver.ErasureReading.nested_rows_no_zeroError_finite_cost
+#print axioms ObservationBoundary.Meta.BoundaryObserver.ErasureReading.nested_rows_no_zeroError_finite_cost
+#check @ObservationBoundary.Meta.BoundaryObserver.ErasureReading.exists_zeroError_finite_cost_iff
+#print axioms ObservationBoundary.Meta.BoundaryObserver.ErasureReading.exists_zeroError_finite_cost_iff
+#check @ObservationBoundary.Meta.BoundaryObserver.DeterministicConflictGraph.fiberGraph_isCompleteMultipartite
+#print axioms ObservationBoundary.Meta.BoundaryObserver.DeterministicConflictGraph.fiberGraph_isCompleteMultipartite
+#check @ObservationBoundary.Meta.BoundaryObserver.DeterministicConflictGraph.deterministic_chromaticNumber_eq
+#print axioms ObservationBoundary.Meta.BoundaryObserver.DeterministicConflictGraph.deterministic_chromaticNumber_eq
+#check @ObservationBoundary.Meta.BoundaryObserver.DeterministicConflictGraph.deterministic_identity_place_bound
+#print axioms ObservationBoundary.Meta.BoundaryObserver.DeterministicConflictGraph.deterministic_identity_place_bound
+#check @ObservationBoundary.Meta.BoundaryObserver.RecordChoiceOrbit.recordChoice_conj
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecordChoiceOrbit.recordChoice_conj
+#check @ObservationBoundary.Meta.BoundaryObserver.RecordChoiceOrbit.recordChoice_stabilizer_iff
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RecordChoiceOrbit.recordChoice_stabilizer_iff
+#check @ObservationBoundary.Meta.BoundaryObserver.RiceBoundary.bounded_records_union_determines_eval
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RiceBoundary.bounded_records_union_determines_eval
+#check @ObservationBoundary.Meta.BoundaryObserver.RiceBoundary.bounded_records_finer_than_eval
+#print axioms ObservationBoundary.Meta.BoundaryObserver.RiceBoundary.bounded_records_finer_than_eval
+#check @UniversalObservation.Demand.licensed_selector_least_alphabet
+#print axioms UniversalObservation.Demand.licensed_selector_least_alphabet
+#check @UniversalObservation.Demand.maximal_licensed_iff_insert
+#print axioms UniversalObservation.Demand.maximal_licensed_iff_insert

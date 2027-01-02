@@ -1,0 +1,9 @@
+import ObservationBoundary.Meta.RDRSTupleInterpretationBoundary
+
+namespace ObservationBoundary.Test.RDRSTupleInterpretationBoundaryReach
+
+#check @ObservationBoundary.RDRSTupleInterpretationBoundary.supersededBy
+#check @ObservationBoundary.RDRSTupleInterpretationBoundary.rdrs_tuple_interpretation_boundary_shim_marker
+#check @ObservationBoundary.RDRSAlgebraicInterpretationAtlas.rdrs_algebraic_interpretation_layer_closed
+
+end ObservationBoundary.Test.RDRSTupleInterpretationBoundaryReach
