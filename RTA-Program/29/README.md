@@ -10,7 +10,7 @@ The [earlier answer of 23 December 2026](https://github.com/Okidoki9903/unsolved
 | Theorem 1, ground test and failure without invariance | [TerminationPreservers.lean](TerminationPreservers.lean) | `greatest_ground`, `universal_test`, `no_greatest` |
 | Lemmas 2 and 3 | TerminationPreservers.lean | `proper_safe`, `safe_ne`, `forbidden`, `reverse_ground` |
 | Lemma 4, the coding substitution and the reverse rule | TermSeparation.lean | `seed_color`, `codes`, `evaluate_root`, `rule_sn`, `separation` |
-| Finite colors, Proposition 5, Corollary 6, renaming and encompassment examples | [Paper](Rahnama_RTA_29.pdf) | Written proofs |
+| Finite colors, Proposition 5, Corollary 6, Proposition 7, renaming and encompassment examples | [Paper](Rahnama_RTA_29.pdf) | Written proofs |
 
 The first file uses Lean 4.22.0-rc4 and Std. The second imports the first. The following commands check both in the paper directory under a POSIX shell.
 

@@ -79,6 +79,11 @@ a ground term. Without constants there are no groundings to test,
 so even \(x,x\) passes. Section~\ref{sec:codes} constructs a terminating
 reverse rule using only symbols of the given signature.
 Section~\ref{sec:finite} gives a direct test in the case with constants.
+Adjoining fresh constants would change the class of rewrite relations
+against which safety is tested. The argument below keeps the original
+signature. Under the literal substitution condition, the observation
+on the problem page that strict subterm does not suffice applies to
+signatures with one constant and at least one positive-arity symbol.
 The proofs use at most one rule to refute safety. Thus the characterization
 also holds if \(R\) ranges over finite rewrite systems, including the
 empty system.
@@ -161,6 +166,8 @@ the same on both sides.
 
 \begin{proof}
 The proof assigns a color and a positive integer weight to each term.
+The method is a form of semantic labelling~\cite{Zan}. The codes
+below supply the labels without extending the signature.
 Each operation computes the color from the colors of its arguments.
 It adds the weights of its arguments and multiplies the sum by a
 positive integer that depends only on the symbol and the argument
@@ -276,7 +283,10 @@ remain unchanged.
 
 \section{A finite test for the ground case}\label{sec:finite}
 
-The condition on all groundings has a short syntactic form. The height
+Failure of the ground test is an existential condition involving equality
+and the subterm relation. For example, in the algebra of lists the
+decision procedure of Venkataraman~\cite{Ven} applies. The result below
+gives a direct list of all exceptions for any ranked signature. The height
 of a variable or a constant is zero. The height of a composite term is
 one plus the greatest height of its children. Write \(\operatorname{ht}\)
 for this function.
@@ -395,8 +405,9 @@ is safe for the same reason. Together the two pairs form a cycle, even
 with the empty rewrite relation. This proves the last assertion of
 Theorem~\ref{thm:main}, as in~\cite{Prior}.
 
-A second example works even if the added relations must be closed under
-renaming. Take a constant \(a\) and a binary symbol \(f\). The pairs
+The earlier answer~\cite{Prior} also proves that strict encompassment is
+safe but need not be maximal. It excludes a greatest relation closed
+under renaming in the presence of two unary symbols. For a different example take a constant \(a\) and a binary symbol \(f\). The pairs
 \[
              f(a,x)\longrightarrow f(y,a)
              \qquad (x,y\text{ variables})
@@ -412,8 +423,12 @@ context permitted. Write \(s\,E\,t\) if \(s\) encompasses \(t\) and
 \(t\) does not encompass \(s\). The relation \(E\) terminates.
 Along a step the number of nodes cannot increase. At equal size the
 context is empty and the substitution sends each occurring variable
-to a variable. A strict step then increases the number of distinct
-variables, bounded by the common size.
+to a variable or a constant, since both have one node. The number
+of distinct variables in \(s\) is at most the number in \(t\).
+Equality would force a bijection between the two sets of occurring
+variables. Its inverse would make \(t\) encompass \(s\). Thus each
+strict step of equal size increases the number of distinct variables,
+bounded by that size.
 
 For completeness, \(E\) is safe. In a mixed chain, keep a context
 and a substitution so that the current term, instantiated and put
@@ -432,6 +447,48 @@ None steps from a variable either, since grounding all variables by
 can reach only variables, and from variables it has no step. Thus
 after the first new pair at most one more step is possible.
 
+\section{Splitting repeated variables}\label{sec:split}
+
+The remark on the problem page has an interpretation under a weaker
+closure condition. Fix a family \(K\) of substitutions containing the
+identity. Require the following for each \(s\,S\,t\).
+\[
+  \exists\kappa\in K\quad\forall\sigma\qquad
+          s\sigma\ S\ (t\kappa)\sigma .
+\]
+Only the right side receives the preliminary substitution. For instance,
+a map from variables to variables may identify two new names before
+the common substitution.
+
+\begin{proposition}\label{prop:split}
+Under this condition the greatest safe relation is
+\[
+     s\,G_K\,t\quad\Longleftrightarrow\quad
+     \exists\kappa\in K\quad s\,G\,(t\kappa).
+\]
+\end{proposition}
+\begin{proof}
+The identity puts \(G\) inside \(G_K\). Invariance of \(G\) then
+gives the required closure of \(G_K\). For safety, start a proposed
+infinite chain with the identity substitution \(\rho\). Keep \(\rho\)
+on a rewrite step. For a step \(s\,G_K\,t\), choose \(\kappa\) with \(s\,G\,(t\kappa)\),
+use \(s\rho\,G\,(t\kappa)\rho\) and change the substitution to
+\(x\mapsto(x\kappa)\rho\) at the target. This gives an infinite chain
+in the union with \(G\), a contradiction.
+
+For the reverse inclusion let \(S\) be safe and satisfy the displayed
+closure. The pairs \(u,v\) such that \(u\sigma\,S\,v\sigma\) for all
+\(\sigma\) form an invariant subrelation of \(S\), hence lie in \(G\).
+For each \(s\,S\,t\) the closure supplies such a pair \(s,t\kappa\).
+Thus \(S\) lies in \(G_K\).
+\end{proof}
+
+Take \(K\) to be all maps from variables to variables. In the cases
+in which \(G\) is strict subterm descent, the test for \(G_K\) selects
+a proper subterm, permits different occurrences of one variable to
+receive different names, and preserves the distinction between different
+original variables. The map \(\kappa\) recovers their original names.
+
 \section{Formal proof}
 
 The two Lean~4 files use the standard library. In
@@ -448,7 +505,8 @@ Lemma~\ref{lem:code}. Theorem \path{greatest_bare} proves the case
 without constants. Theorem \path{greatest} combines the two cases.
 The syntactic test, the additional lifting condition, the finite
 restriction of the colors, and the examples on renaming and
-encompassment have written proofs above.
+encompassment have written proofs above. Proposition~\ref{prop:split}
+also has a written proof.
 
 \noindent\href{https://github.com/MosesRahnama/Observation-Boundary-Program/tree/main/RTA-Program/29}{Paper, Lean files and reproduction instructions on GitHub.}
 
@@ -469,5 +527,15 @@ In \emph{The RTA List of Open Problems}.
 Public \href{https://github.com/Okidoki9903/unsolved-science/pull/5050}{submission 5050},
 23 December 2026.
 \href{https://github.com/sntntHb/rta-open-problem-29-termination-preserving-relations-lean4}{Mathematical report and Lean source}.
+\bibitem{Zan}
+H.~Zantema. Termination of term rewriting by semantic labelling.
+\emph{Fundamenta Informaticae} 24, 89\textendash{}105, 1995.
+\href{https://doi.org/10.3233/FI-1995-24124}{doi:10.3233/FI-1995-24124}.
+
+\bibitem{Ven}
+K.~N.~Venkataraman. Decidability of the purely existential fragment
+of the theory of term algebras.
+\emph{Journal of the ACM} 34(2), 492\textendash{}510, 1987.
+\href{https://doi.org/10.1145/23005.24037}{doi:10.1145/23005.24037}.
 \end{thebibliography}
 \end{document}
