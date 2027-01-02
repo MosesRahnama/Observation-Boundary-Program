@@ -15,21 +15,25 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\owner}{Moses Rahnama}
 \title{\vspace{-1.4em}A negative answer to RTA Problem 49\\[3pt]
-\large Unbounded overlap depth in completion of two unary equations}
+\large Depth bounds for completion with size-decreasing rules}
 \author{\owner\\[2pt]\normalsize Mina Analytics\\[-1pt]
 \small\href{mailto:moses@minaanalytics.com}{\texttt{moses@minaanalytics.com}}}
 \date{January 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-Problem~49 on the RTA list has a negative answer. Ordinary completion of
+An earlier answer to Problem~49 disproves a proposed threshold for
+infinite completion. The example here uses rules that remove one
+symbol at each step. Ordinary completion of
 the two unary equations \(AC(x)=C(x)\) and \(CDD(x)=DC(x)\) adds a new
 rule at each positive overlap depth. With the same ordering and the same
 strategy, a depth bound \(d\) stops the run after \(d\) additions.
-Every rule shortens its input by one symbol. The first omitted overlap
+The first omitted overlap
 gives a shortest term with two distinct normal forms for the truncated
 system. A Lean~4 proof checks the overlap classification, the normalized
 rule additions and the stopping law for every \(d\).
+A second construction gives, for each \(k\geq0\), two equations for
+which the run is infinite if and only if the bound is at least \(k\).
 \end{abstract}
 
 \section{A fixed strategy}
@@ -38,7 +42,21 @@ Miki Hermann asked in December 1991 whether an infinite run of ordinary
 completion has a threshold beyond which every finite overlap-depth cutoff still
 gives an infinite run~\cite{Hermann49}. The depth is measured in the
 left side into which the other rule overlaps. The root has depth zero.
-Only the generation of critical pairs is restricted.
+The cutoff restricts only the generation of pairs from overlaps.
+
+The public answer by \texttt{sntntHb} on 23 December 2026~\cite{Prior}
+gives an infinite run that stops under every finite cutoff. One of its
+two input rules exchanges two unary symbols. Here both input rules
+and every derived rule shorten their words by one symbol. This gives
+the shortest failure of confluence at each cutoff and an obstruction
+to finite presentations by shortening rules.
+
+The summary on the problem page asks a different question, about the
+existence of \emph{some} cutoff that stops completion. The earlier
+answer also treats this reading, with a unary example that diverges
+for every bound at least two. The same equation occurs in
+Hermann's catalogue~\cite[Example~3.8]{Vademecum}. Section~\ref{sec:threshold}
+gives every possible least bound for divergence, including zero.
 
 Let \(A,C,D\) be unary symbols and \(e\) a constant. A word \(U\) stands
 for \(U(x)\), with the outermost symbol first. Thus \(AC\) stands for
@@ -58,10 +76,10 @@ The input equations orient as
 \]
 The strategy orients the two input equations first. It processes overlaps
 of left sides at nonvariable positions, with variables renamed apart.
-It reduces both sides of a critical pair to normal form, deletes equal
+It reduces the two branches to normal form, deletes equal
 sides and orients unequal sides by the fixed order. All unequal pairs in this run are comparable. It interreduces the
 rules after each addition. These are the ordinary completion operations
-of~\cite[Section~3]{HMSW}. For definiteness, a queue takes each new
+of~\cite[Section~3 and Definitions~6.2 and~6.3]{HMSW}. A queue takes each new
 ordered pair of rules once, including self-pairs, in order of insertion.
 The positions are scanned by increasing depth. Normalization takes the
 leftmost redex, breaking ties by insertion order. The bounded procedure
@@ -99,8 +117,8 @@ For \(i=n\), the right branch is normal in \(R_n\). The resulting
 unequal pair orients as \(P_{n+1}\). In particular, there is just
 one overlap in \(R_n\) that can supply a new rule. Its depth is \(n+1\).
 
-The queue is finite at the start of each stage. The queue reaches
-the productive one whenever its depth is permitted. It inserts the
+At the start of each stage the queue is finite. If the bound permits
+the productive overlap, the queue reaches it. It inserts the
 new rule and the two resulting families of ordered pairs involving it.
 Each queued comparison has only a finite number of predecessors, since new
 entries go to the back. This proves fairness of the unrestricted run. No rule ever disappears. Induction gives the unrestricted
@@ -142,23 +160,70 @@ The normality and noncontainment arguments apply to the whole union.
 \end{proof}
 
 \begin{corollary}\label{cor:finite}
-No finite convergent system of strictly length-decreasing word rules on
-this alphabet presents the same congruence.
+No finite convergent system of word rules on this alphabet presents
+the same congruence if every rule reduces length.
 \end{corollary}
 
 \begin{proof}
 An \(R_\infty\)-normal word has minimum length in its congruence class.
 Every equivalent word reduces to it. Each proper factor of \(AD^iC\)
 is such a normal word. Yet \(AD^iC\) is equivalent to the shorter
-\(D^iC\). In any convergent presentation by strictly shortening word
+\(D^iC\). In any convergent presentation by shortening word
 rules, \(AD^iC\) must therefore admit a step. No proper factor can
 admit one. The presentation must have \(AD^iC\) itself as a left side
 for every \(i\).
 \end{proof}
 
-In particular, the observation consisting of the unjoinable critical
-overlaps through depth \(d\) is empty for both \(R_d\) and \(R_\infty\).
+In particular, the list of unjoinable overlaps through depth \(d\) is empty for both \(R_d\) and \(R_\infty\).
 Only the latter is confluent. The missing information appears at depth \(d+1\).
+
+\section{A prescribed depth for every new rule}\label{sec:threshold}
+
+\begin{theorem}\label{thm:threshold}
+For each \(k\geq0\) there are two left-linear equations and a
+reduction order for which the same completion strategy runs forever
+with cutoff \(d\) if and only if \(d\geq k\). Every oriented rule
+decreases term size. In particular, at \(k=0\) no cutoff stops the run.
+\end{theorem}
+
+\begin{proof}
+Take a binary symbol \(F\), unary symbols \(u,h\) and a constant \(a\).
+Use the two equations underlying \(P,Q_0\) below.
+\[
+ \begin{aligned}
+ P&:\ F(h(h(x)),y)\longrightarrow F(x,h(y)),\\
+ Q_i&:\ u^k(F(x,h^i(a)))\longrightarrow a\qquad(i\geq0).
+ \end{aligned}
+\]
+The order compares term sizes for every assignment of positive
+integer sizes to the variables. Each symbol contributes one in addition
+to the sizes of its arguments. Rule \(P\) removes one node and
+\(Q_i\) removes at least one. This comparison is well founded and
+closed under contexts and substitution.
+
+At stage \(n\) the rules are \(P,Q_0,\ldots,Q_n\). No left side
+begins with \(h\) or \(a\). In the tower of \(u\)'s a shorter suffix
+cannot match or unify with a full tower, since the next symbols
+would be \(F\) and \(u\). The ground terms \(h^i(a)\) distinguish
+the \(Q_i\). Rule \(P\) cannot reduce the \(F\) in the left side
+of \(Q_i\) because its first argument is a variable.
+The right side of \(P\) is normal, even at \(k=0\), since \(h(y)\)
+does not match a ground pattern \(h^i(a)\). No interreduction applies.
+
+Apart from trivial root overlaps, the only peak comes from unifying
+the left side of \(P\) with the \(F\)-subterm of \(Q_i\) at depth \(k\).
+At \(k=0\) either order of this root overlap gives the same pair.
+The peak is
+\[
+ a\ \xleftarrow{\ Q_i\ }\ u^k(F(h(h(x)),h^i(a)))
+ \ \xrightarrow{\ P\ }\ u^k(F(x,h^{i+1}(a))).
+\]
+For \(i<n\) the right branch reduces to \(a\) by \(Q_{i+1}\).
+For \(i=n\) both branches are normal, so their equation gives
+\(Q_{n+1}\). With \(d<k\) the queue empties at stage zero.
+With \(d\geq k\) it reaches the next peak at each stage, by the
+same queue argument as in Theorem~\ref{thm:answer}.
+\end{proof}
 
 \section{Formalization}
 
@@ -176,8 +241,9 @@ normalized pairs at permitted positions. The longer side is always the
 inner reduct in the productive case. The declarations \path{extend_iff}
 and \path{answer} give the stage transitions and the two runs of
 Theorem~\ref{thm:answer}. The queue argument, the interpretation as
-first-order completion, Proposition~\ref{prop:short} and
-Corollary~\ref{cor:finite} are proved above on paper.
+first-order completion, Proposition~\ref{prop:short},
+Corollary~\ref{cor:finite} and Theorem~\ref{thm:threshold} have
+written proofs above.
 
 \noindent\href{https://github.com/MosesRahnama/Observation-Boundary-Program/tree/main/RTA-Program/49}{Source, proof and reproduction instructions on GitHub.}
 
@@ -192,10 +258,22 @@ Problem~49, December 1991.
 In \emph{The RTA List of Open Problems}.
 \url{https://www.cs.tau.ac.il/~nachum/rtaloop/problems/49.html}.
 
+\bibitem{Prior}
+\texttt{sntntHb}.
+\emph{Depth-bounded completion for RTA Problem 49}.
+Public \href{https://github.com/Okidoki9903/unsolved-science/pull/5045}{submission 5045},
+23 December 2026.
+\href{https://github.com/sntntHb/rta-open-problem-49-depth-bounded-completion-lean4}{Mathematical report and Lean source}.
+
+\bibitem{Vademecum}
+M.~Hermann.
+\emph{Vademecum of divergent term rewriting systems}.
+\href{https://www.lix.polytechnique.fr/~hermann/publications/vademecum.pdf}{Author's copy}, Examples~3.6 and~3.8.
+
 \bibitem{HMSW}
 N.~Hirokawa, A.~Middeldorp, C.~Sternagel and S.~Winkler.
 Abstract completion, formalized.
-\emph{Logical Methods in Computer Science} 15(3), 19:1--19:42, 2019.
+\emph{Logical Methods in Computer Science} 15(3), 19:1\textendash{}19:42, 2019.
 \href{https://doi.org/10.23638/LMCS-15(3:19)2019}{doi:10.23638/LMCS-15(3:19)2019}.
 \end{thebibliography}
 \end{document}
